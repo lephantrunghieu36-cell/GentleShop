@@ -1,0 +1,392 @@
+﻿@using GentleShop.Models
+@model GentleShop.ViewModels.ImportCreateViewModel
+
+@{
+    ViewData["Title"] = "Tạo phiếu nhập kho";
+    var products = ViewBag.Products;
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Tạo phiếu nhập kho</h4>
+                    </div>
+
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Employee" asp-controller="Home" asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Employee" asp-controller="Variant" asp-action="Index">
+                                    Quản lý nhập kho
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active">
+                                Tạo phiếu nhập kho
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <form asp-area="Employee"
+              asp-controller="Variant"
+              asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="card-box mb-30">
+                <div class="pd-20">
+                    <h4 class="text-blue h4">Thông tin phiếu nhập</h4>
+                    <p class="mb-0">Thông tin nhà cung cấp, kho tiếp nhận và ghi chú.</p>
+                </div>
+
+                <div class="pd-20 pt-0">
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>
+                                    Nhà cung cấp <span class="text-danger">*</span>
+                                </label>
+
+                                <select asp-for="SupplierId"
+                                        asp-items="ViewBag.Suppliers"
+                                        class="form-control">
+                                    <option value="">-- Chọn nhà cung cấp --</option>
+                                </select>
+
+                                <span asp-validation-for="SupplierId"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label asp-for="Note">Ghi chú</label>
+                                <textarea asp-for="Note"
+                                          class="form-control"
+                                          rows="3"
+                                          placeholder="Nhập ghi chú cho phiếu nhập..."></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box mb-30">
+                <div class="pd-20 d-flex justify-content-between align-items-center flex-wrap">
+                    <div>
+                        <h4 class="text-blue h4">Chi tiết sản phẩm nhập kho</h4>
+                        <p class="mb-0">
+                            Mỗi dòng tương ứng với một thiết bị có IMEI riêng.
+                        </p>
+                    </div>
+
+                    <button type="button" id="addDetail"
+                            class="btn btn-primary mt-2 mt-md-0">
+                        <i class="dw dw-add"></i> Thêm sản phẩm
+                    </button>
+                </div>
+
+                <div class="pd-20 pt-0">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover" id="detailTable">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th style="min-width:190px">Sản phẩm</th>
+                                    <th style="min-width:150px">Phiên bản / cấu hình</th>
+                                    <th style="min-width:150px">IMEI</th>
+                                    <th style="min-width:140px">Giá nhập</th>
+                                    <th style="min-width:140px">Giá bán</th>
+                                    <th style="min-width:150px">Bắt đầu bảo hành</th>
+                                    <th style="min-width:150px">Kết thúc bảo hành</th>
+                                    <th style="min-width:140px">Thành tiền</th>
+                                    <th style="min-width:70px">Xóa</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="detailBody">
+                                @for (int i = 0; i < Model.Details.Count; i++)
+                                {
+                                    <tr class="detail-row">
+                                        <td>
+                                            <select name="Details[@i].ProductId"
+                                                    class="form-control product-select" required>
+                                                <option value="">-- Chọn sản phẩm --</option>
+                                                @foreach (var product in products)
+                                                {
+                                                    <option value="@product.Id"
+                                                            selected="@(Model.Details[i].ProductId == (int)product.Id)">
+                                                        @product.Name
+                                                    </option>
+                                                }
+                                            </select>
+                                            <span class="text-danger field-validation"
+                                                  data-field="ProductId"></span>
+                                        </td>
+
+                                        <td>
+                                            <input name="Details[@i].Variant"
+                                                   value="@Model.Details[i].Variant"
+                                                   class="form-control"
+                                                   placeholder="Ví dụ: RAM 16GB / SSD 512GB" />
+                                        </td>
+
+                                        <td>
+                                            <input name="Details[@i].Imei"
+                                                   value="@Model.Details[i].Imei"
+                                                   class="form-control"
+                                                   placeholder="Nhập IMEI"
+                                                   required />
+                                            <span class="text-danger field-validation"
+                                                  data-field="Imei"></span>
+                                        </td>
+
+                                        <td>
+                                            <input name="Details[@i].ImportPrice"
+                                                   value="@Model.Details[i].ImportPrice"
+                                                   type="number" min="0.01" step="0.01"
+                                                   class="form-control import-price"
+                                                   required />
+                                        </td>
+
+                                        <td>
+                                            <input name="Details[@i].SalePrice"
+                                                   value="@Model.Details[i].SalePrice"
+                                                   type="number" min="0" step="0.01"
+                                                   class="form-control sale-price"
+                                                   required />
+                                        </td>
+
+                                        <td>
+                                            <input name="Details[@i].WarrantyStart"
+                                                   value="@(Model.Details[i].WarrantyStart?.ToString("yyyy-MM-dd"))"
+                                                   type="date"
+                                                   class="form-control warranty-start" />
+                                        </td>
+
+                                        <td>
+                                            <input name="Details[@i].WarrantyEnd"
+                                                   value="@(Model.Details[i].WarrantyEnd?.ToString("yyyy-MM-dd"))"
+                                                   type="date"
+                                                   class="form-control warranty-end" />
+                                        </td>
+
+                                        <td class="text-right font-weight-bold text-danger subtotal">
+                                            0đ
+                                        </td>
+
+                                        <td class="text-center">
+                                            <button type="button"
+                                                    class="btn btn-sm btn-danger remove-detail"
+                                                    title="Xóa dòng">
+                                                <i class="dw dw-delete-3"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <small class="text-muted">
+                        Thành tiền mỗi dòng = Giá nhập - Chiết khấu + Thuế.
+                        Mỗi thiết bị cần có IMEI riêng.
+                    </small>
+                </div>
+            </div>
+
+            <!-- TỔNG TIỀN -->
+            <div class="card-box mb-30">
+                <div class="pd-20">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h5 class="mb-1">Tổng số sản phẩm:</h5>
+                            <h3 class="text-primary mb-0">
+                                <span id="totalItems">0</span> thiết bị
+                            </h3>
+                        </div>
+
+                        <div class="col-md-6 text-md-right mt-3 mt-md-0">
+                            <span class="text-muted d-block">Tổng giá trị phiếu nhập</span>
+                            <h2 class="text-danger font-weight-bold mb-0"
+                                id="grandTotal">
+                                0đ
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NÚT THAO TÁC -->
+            <div class="card-box mb-30">
+                <div class="pd-20 d-flex justify-content-end flex-wrap">
+                    <a asp-area="Employee"
+                       asp-controller="Variant"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary mr-2 mb-2">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-primary mb-2">
+                        <i class="dw dw-diskette"></i>
+                        Lưu phiếu nhập kho
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- TEMPLATE DÒNG SẢN PHẨM -->
+<template id="detailTemplate">
+    <tr class="detail-row">
+        <td>
+            <select name="Details[__index__].ProductId"
+                    class="form-control product-select" required>
+                <option value="">-- Chọn sản phẩm --</option>
+                @foreach (var product in products)
+                {
+                    <option value="@product.Id">@product.Name</option>
+                }
+            </select>
+            <span class="text-danger field-validation" data-field="ProductId"></span>
+        </td>
+
+        <td>
+            <input name="Details[__index__].Variant"
+                   class="form-control"
+                   placeholder="Ví dụ: RAM 16GB / SSD 512GB" />
+        </td>
+
+        <td>
+            <input name="Details[__index__].Imei"
+                   class="form-control"
+                   placeholder="Nhập IMEI"
+                   required />
+            <span class="text-danger field-validation" data-field="Imei"></span>
+        </td>
+
+        <td>
+            <input name="Details[__index__].ImportPrice"
+                   type="number" min="0.01" step="0.01"
+                   class="form-control import-price" value="0" required />
+        </td>
+
+        <td>
+            <input name="Details[__index__].SalePrice"
+                   type="number" min="0" step="0.01"
+                   class="form-control sale-price" value="0" required />
+        </td>
+
+
+        <td>
+            <input name="Details[__index__].WarrantyStart"
+                   type="date" class="form-control warranty-start" />
+        </td>
+
+        <td>
+            <input name="Details[__index__].WarrantyEnd"
+                   type="date" class="form-control warranty-end" />
+        </td>
+
+        <td class="text-right font-weight-bold text-danger subtotal">0đ</td>
+
+        <td class="text-center">
+            <button type="button" class="btn btn-sm btn-danger remove-detail">
+                <i class="dw dw-delete-3"></i>
+            </button>
+        </td>
+    </tr>
+</template>
+
+
+<script>
+    const detailBody = document.getElementById("detailBody");
+    const detailTemplate = document.getElementById("detailTemplate");
+
+    function formatCurrency(value) {
+        return new Intl.NumberFormat("vi-VN").format(value) + "đ";
+    }
+
+    function updateTotal() {
+        let grandTotal = 0;
+        let totalItems = 0;
+
+        document.querySelectorAll(".detail-row").forEach(row => {
+            const importPrice = parseFloat(row.querySelector(".import-price")?.value) || 0;
+
+            const subtotal = Math.max(0, importPrice);
+
+            row.querySelector(".subtotal").textContent = formatCurrency(subtotal);
+
+            grandTotal += subtotal;
+            totalItems++;
+        });
+
+        document.getElementById("grandTotal").textContent = formatCurrency(grandTotal);
+        document.getElementById("totalItems").textContent = totalItems;
+    }
+
+    function reindexRows() {
+        detailBody.querySelectorAll(".detail-row").forEach((row, index) => {
+            row.querySelectorAll("[name]").forEach(input => {
+                input.name = input.name.replace(
+                    /Details\[\d+\]/g,
+                    `Details[${index}]`
+                );
+            });
+        });
+    }
+
+    document.getElementById("addDetail").addEventListener("click", function () {
+        const index = detailBody.querySelectorAll(".detail-row").length;
+
+        const html = detailTemplate.innerHTML.replaceAll("__index__", index);
+
+        detailBody.insertAdjacentHTML("beforeend", html);
+
+        updateTotal();
+    });
+
+    detailBody.addEventListener("click", function (event) {
+        const button = event.target.closest(".remove-detail");
+
+        if (!button) return;
+
+        const rows = detailBody.querySelectorAll(".detail-row");
+
+        if (rows.length <= 1) {
+            alert("Phiếu nhập phải có ít nhất một sản phẩm.");
+            return;
+        }
+
+        button.closest(".detail-row").remove();
+
+        reindexRows();
+        updateTotal();
+    });
+
+    detailBody.addEventListener("input", function (event) {
+        if (event.target.matches(".import-price")) {
+            updateTotal();
+        }
+    });
+
+    updateTotal();
+</script>

@@ -18,12 +18,6 @@ namespace GentleShop.Models
         [StringLength(255)]
         public string? Imei { get; set; }
 
-        [Column(TypeName = "decimal(10,2)")]
-        public decimal Discount { get; set; } = 0;
-
-        [Column(TypeName = "decimal(10,2)")]
-        public decimal Tax { get; set; } = 0;
-
         [Column(TypeName = "decimal(12,2)")]
         public decimal Subtotal { get; set; }
 

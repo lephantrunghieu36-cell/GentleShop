@@ -126,9 +126,6 @@ namespace GentleShop.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<decimal>("Discount")
-                        .HasColumnType("decimal(10,2)");
-
                     b.Property<string>("Imei")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
@@ -144,9 +141,6 @@ namespace GentleShop.Migrations
 
                     b.Property<decimal>("Subtotal")
                         .HasColumnType("decimal(12,2)");
-
-                    b.Property<decimal>("Tax")
-                        .HasColumnType("decimal(10,2)");
 
                     b.Property<DateTime?>("WarrantyEnd")
                         .HasColumnType("datetime2");
@@ -412,8 +406,6 @@ namespace GentleShop.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-                    b.Property<int>("WarehouseId")
-                        .HasColumnType("int");
 
                     b.Property<DateTime?>("WarrantyEnd")
                         .HasColumnType("datetime2");

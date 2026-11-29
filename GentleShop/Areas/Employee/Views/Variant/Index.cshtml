@@ -1,0 +1,306 @@
+﻿@model IEnumerable<GentleShop.ViewModels.InventoryIndexViewModel>
+@Html.AntiForgeryToken()
+@{
+    ViewData["Title"] = "Danh sách tồn kho";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Danh sách tồn kho</h4>
+                    </div>
+
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Employee"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                Tồn kho
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <div class="col-md-6 col-sm-12 text-right">
+                    <a asp-area="Employee"
+                       asp-controller="Variant"
+                       asp-action="Create"
+                       class="btn btn-primary">
+                        <i class="dw dw-add"></i> Tạo phiếu nhập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="card-box mb-30">
+            <div class="pd-20">
+                <h4 class="text-blue h4">Danh sách tồn kho</h4>
+            </div>
+
+            <div class="pb-20">
+                <table class="data-table table stripe hover nowrap">
+
+                    <thead>
+                        <tr>
+                            <th class="table-plus">STT</th>
+                            <th>Sản phẩm</th>
+                            <th>Thương hiệu</th>
+                            <th>Phiên bản</th>
+                            <th>IMEI</th>
+                            <th>Giá nhập</th>
+                            <th>Giá bán</th>
+                            <th>Bảo hành</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @{
+                            int index = 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="table-plus">
+                                    @index
+                                </td>
+
+                                <td>
+                                    <div class="d-flex align-items-center"
+                                         style="min-width:220px;">
+
+                                        @if (!string.IsNullOrEmpty(item.Thumbnail))
+                                        {
+                                            <img src="@item.Thumbnail"
+                                                 alt="@item.ProductName"
+                                                 style="width:55px;height:55px;object-fit:cover;border-radius:6px;margin-right:12px;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="d-flex align-items-center justify-content-center"
+                                                 style="width:55px;height:55px;background:#f0f0f0;border-radius:6px;margin-right:12px;">
+                                                <i class="dw dw-image"
+                                                   style="font-size:22px;color:#999;"></i>
+                                            </div>
+                                        }
+
+                                        <div>
+                                            <strong>@item.ProductName</strong>
+                                            <div class="text-muted" style="font-size:12px;">
+                                                @item.CategoryName
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @(item.BrandName ?? "Chưa phân loại")
+                                </td>
+
+                                <td>
+                                    @(item.Variant ?? "-")
+                                </td>
+
+                                <td>
+                                    <span class="text-muted">
+                                        @(item.Imei ?? "Chưa có IMEI")
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <strong>
+                                        @item.ImportPrice.ToString("N0") đ
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <div class="sale-price-display"
+                                         id="price-display-@item.Id"
+                                         onclick="showPriceEditor(@item.Id)"
+                                         style="cursor:pointer; min-width:130px;">
+
+                                        <strong class="text-primary">
+                                            @item.SalePrice.ToString("N0") đ
+                                        </strong>
+
+                                        <i class="fa fa-pencil ml-1 text-muted"
+                                           style="font-size:12px;"></i>
+                                    </div>
+
+                                    <form asp-area="Employee"
+                                          asp-controller="Variant"
+                                          asp-action="UpdateSalePrice"
+                                          method="post"
+                                          id="price-form-@item.Id"
+                                          style="display:none; min-width:190px;">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@item.Id" />
+
+                                        <div class="input-group input-group-sm">
+                                            <input type="number"
+                                                   name="salePrice"
+                                                   class="form-control"
+                                                   min="1"
+                                                   step="any"
+                                                   value="@item.SalePrice"
+                                                   required />
+
+                                            <div class="input-group-append">
+                                                <button type="submit"
+                                                        class="btn btn-success"
+                                                        title="Lưu giá">
+                                                    <i class="fa fa-check"></i>
+                                                </button>
+
+                                                <button type="button"
+                                                        class="btn btn-secondary"
+                                                        onclick="hidePriceEditor(@item.Id)"
+                                                        title="Hủy">
+                                                    <i class="fa fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </td>
+
+                                <td>
+                                    @if (item.WarrantyStart.HasValue &&
+                                         item.WarrantyEnd.HasValue)
+                                    {
+                                        <div>
+                                            @item.WarrantyStart.Value.ToString("dd/MM/yyyy")
+                                        </div>
+                                        <div class="text-muted" style="font-size:12px;">
+                                            đến @item.WarrantyEnd.Value.ToString("dd/MM/yyyy")
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Chưa cập nhật</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (item.Status == "available")
+                                    {
+                                        <span class="badge badge-success">
+                                            Còn hàng
+                                        </span>
+                                    }
+                                    else if (item.Status == "sold")
+                                    {
+                                        <span class="badge badge-danger">
+                                            Đã bán
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">
+                                            @item.Status
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+
+                            index++;
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="10" class="text-center text-muted py-4">
+                                    <i class="dw dw-box"
+                                       style="font-size:35px;"></i>
+
+                                    <p class="mt-2 mb-0">
+                                        Không tìm thấy thiết bị nào trong kho.
+                                    </p>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/vendors/scripts/core.js"></script>
+<script src="~/vendors/scripts/script.min.js"></script>
+<script src="~/vendors/scripts/process.js"></script>
+<script src="~/vendors/scripts/layout-settings.js"></script>
+<script src="~/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+<script src="~/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+<script src="~/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+<script src="~/src/plugins/datatables/js/dataTables.buttons.min.js"></script>
+<script src="~/src/plugins/datatables/js/buttons.bootstrap4.min.js"></script>
+<script src="~/src/plugins/datatables/js/buttons.print.min.js"></script>
+<script src="~/src/plugins/datatables/js/buttons.html5.min.js"></script>
+<script src="~/src/plugins/datatables/js/buttons.flash.min.js"></script>
+<script src="~/src/plugins/datatables/js/pdfmake.min.js"></script>
+<script src="~/src/plugins/datatables/js/vfs_fonts.js"></script>
+<script>
+    $(document).ready(function () {
+        if ($.fn.dataTable.isDataTable('.data-table')) {
+            $('.data-table').DataTable().destroy();
+        }
+
+        $('.data-table').DataTable({
+            responsive: true,
+            autoWidth: false,
+        });
+    });
+</script>
+
+<script>
+    function showPriceEditor(id) {
+        document.getElementById('price-display-' + id).style.display = 'none';
+        document.getElementById('price-form-' + id).style.display = 'block';
+
+        const input = document.querySelector(
+            '#price-form-' + id + ' input[name="salePrice"]'
+        );
+
+        input.focus();
+        input.select();
+    }
+
+    function hidePriceEditor(id) {
+        document.getElementById('price-display-' + id).style.display = 'block';
+        document.getElementById('price-form-' + id).style.display = 'none';
+    }
+</script>

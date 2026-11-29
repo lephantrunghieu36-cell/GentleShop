@@ -10,7 +10,6 @@ namespace GentleShop.Models
 
         public int ProductId { get; set; }
 
-        public int WarehouseId { get; set; }
 
         [Column(TypeName = "decimal(10,2)")]
         public decimal ImportPrice { get; set; }
