@@ -1,0 +1,406 @@
+﻿@model GentleShop.ViewModels.CartModel
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <div class="relative overflow-hidden bg-slate-950 rounded-3xl p-8 lg:p-10 mb-8 shadow-lg">
+        <div class="absolute inset-0 z-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1600&q=80"
+                 alt="Cart Banner"
+                 class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-amber-300 bg-amber-400/10 rounded-full border border-amber-300/30 mb-2">
+                    Giỏ hàng của bạn
+                </span>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    Danh sách sản phẩm đã chọn
+                </h1>
+
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Kiểm tra sản phẩm và giá bán trước khi tiến hành đặt hàng
+                </p>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl transition-all no-underline self-start sm:self-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+                <span>Tiếp tục mua sắm</span>
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["CartSuccess"] != null)
+    {
+        <div class="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm">
+            <i class="fa fa-check-circle mr-2"></i>
+            @TempData["CartSuccess"]
+        </div>
+    }
+
+    @if (TempData["CartError"] != null)
+    {
+        <div class="mb-5 p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-700 text-sm">
+            <i class="fa fa-exclamation-circle mr-2"></i>
+            @TempData["CartError"]
+        </div>
+    }
+
+    @if (Model.Items.Any())
+    {
+        <div id="cart-filled-state"
+             class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- DANH SÁCH SẢN PHẨM -->
+            <div class="lg:col-span-8 space-y-4">
+
+                <!-- CHỌN TẤT CẢ -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 px-5 py-3.5 flex items-center justify-between shadow-sm">
+
+                    <label class="inline-flex items-center gap-3 cursor-pointer select-none">
+                        <input type="checkbox"
+                               id="select-all-items"
+                               checked
+                               class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+
+                        <span class="text-xs sm:text-sm font-bold text-slate-800">
+                            Chọn tất cả
+                            (<span id="cart-count-label">@Model.Items.Count</span> sản phẩm)
+                        </span>
+                    </label>
+
+                    <form asp-controller="Cart"
+                          asp-action="Clear"
+                          method="post"
+                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa toàn bộ giỏ hàng?');">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="text-xs font-bold text-rose-600 hover:text-rose-700 hover:underline transition-colors">
+                            Xóa tất cả
+                        </button>
+                    </form>
+                </div>
+
+                <!-- CÁC SẢN PHẨM -->
+                @foreach (var item in Model.Items)
+                {
+                    <div class="cart-item bg-white rounded-3xl border border-slate-200/80 hover:border-indigo-500/40 p-4 sm:p-5 shadow-sm transition-all flex flex-col sm:flex-row gap-5"
+                         data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+
+                        <div class="flex items-start sm:items-center gap-3">
+
+                            <input type="checkbox"
+                                   checked
+                                   class="item-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer mt-1 sm:mt-0" />
+
+                            <a asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@item.ProductId"
+                               class="w-28 h-20 sm:w-32 sm:h-24 rounded-2xl bg-slate-100 overflow-hidden shrink-0 block">
+
+                                @if (!string.IsNullOrEmpty(item.Thumbnail))
+                                {
+                                    <img src="@item.Thumbnail"
+                                         alt="@item.ProductName"
+                                         class="w-full h-full object-contain" />
+                                }
+                                else
+                                {
+                                    <div class="w-full h-full flex items-center justify-center text-slate-300">
+                                        <i class="fa fa-image text-3xl"></i>
+                                    </div>
+                                }
+                            </a>
+                        </div>
+
+                        <div class="flex-1 flex flex-col justify-between gap-3">
+
+                            <div class="flex items-start justify-between gap-3">
+
+                                <div>
+                                    <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase bg-slate-100 text-slate-700 rounded-md">
+                                        GentleShop
+                                    </span>
+
+                                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 hover:text-indigo-600 transition-colors mt-2">
+                                        <a asp-controller="Product"
+                                           asp-action="Details"
+                                           asp-route-id="@item.ProductId"
+                                           class="no-underline text-inherit">
+                                            @item.ProductName
+                                        </a>
+                                    </h2>
+
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span class="px-2 py-1 rounded-md bg-indigo-50 text-[10px] font-semibold text-indigo-600">
+                                            @item.Variant
+                                        </span>
+
+                                        <span class="px-2 py-1 rounded-md bg-slate-100 text-[10px] font-semibold text-slate-600">
+                                            Còn trong giỏ hàng
+                                        </span>
+                                    </div>
+
+                                    <p class="text-xs text-slate-400 mt-2">
+                                        Mã thiết bị: #@item.ProductVariantId
+                                    </p>
+                                </div>
+
+                                <!-- XÓA SẢN PHẨM -->
+                                <form asp-controller="Cart"
+                                      asp-action="Remove"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="variantId"
+                                           value="@item.ProductVariantId" />
+
+                                    <button type="submit"
+                                            title="Xóa sản phẩm"
+                                            class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors">
+
+                                        <svg class="w-4 h-4"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke="currentColor"
+                                             stroke-width="2">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- GIÁ VÀ SỐ LƯỢNG -->
+                            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+
+                                <div class="inline-flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200/70">
+                                    <span class="w-7 h-7 rounded-lg bg-white text-slate-700 text-sm flex items-center justify-center shadow-sm">
+                                        1
+                                    </span>
+
+                                    <span class="px-3 text-xs font-bold text-slate-600">
+                                        Số lượng
+                                    </span>
+                                </div>
+
+                                <div class="text-right">
+                                    <div class="item-subtotal text-base font-extrabold text-red-600">
+                                        @item.Price.ToString("N0")đ
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <!-- TÓM TẮT ĐƠN HÀNG -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-6">
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm">
+
+                    <h2 class="text-lg font-extrabold text-slate-900 pb-4 border-b border-slate-100">
+                        Tóm tắt đơn hàng
+                    </h2>
+
+                    <div class="py-4 space-y-3 text-xs sm:text-sm border-b border-slate-100">
+
+                        <div class="flex items-center justify-between text-slate-600">
+                            <span>
+                                Tạm tính
+                                (<span id="selected-qty-label">@Model.TotalQuantity</span> sản phẩm)
+                            </span>
+
+                            <span id="cart-subtotal"
+                                  class="font-bold text-slate-900">
+                                @Model.TotalAmount.ToString("N0")đ
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-slate-600">
+                            <span>Phí vận chuyển</span>
+                            <span class="font-bold text-emerald-600">Miễn phí</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-slate-600">
+                            <span>Ưu đãi thành viên</span>
+                            <span class="font-bold text-slate-900">0đ</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 pb-6 flex items-baseline justify-between">
+
+                        <span class="text-sm font-extrabold text-slate-900">
+                            Tổng thanh toán
+                        </span>
+
+                        <div class="text-right">
+                            <div id="cart-total"
+                                 class="text-xl sm:text-2xl font-extrabold text-red-600">
+                                @Model.TotalAmount.ToString("N0")đ
+                            </div>
+
+                            <span class="text-[11px] text-slate-400">
+                                (Đã bao gồm VAT)
+                            </span>
+                        </div>
+                    </div>
+
+                    <a asp-controller="Order"
+                       asp-action="Checkout"
+                       id="checkout-button"
+                       class="w-full py-3.5 px-4 bg-slate-900 hover:bg-indigo-600 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 no-underline">
+
+                        <span>Tiến hành đặt hàng</span>
+
+                        <svg class="w-4 h-4"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.2">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-[11px] text-slate-500">
+
+                        <div class="flex items-center gap-2">
+                            <i class="fa fa-check text-emerald-500"></i>
+                            <span>Kiểm tra máy trước khi thanh toán</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <i class="fa fa-check text-emerald-500"></i>
+                            <span>Bảo hành chính hãng toàn quốc</span>
+                        </div>
+
+                    </div>
+                </div>
+            </aside>
+        </div>
+    }
+    else
+    {
+        <!-- GIỎ HÀNG TRỐNG -->
+        <div id="cart-empty-state"
+             class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center shadow-sm">
+
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+            </div>
+
+            <h2 class="text-xl font-extrabold text-slate-900">
+                Giỏ hàng đang trống
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                Khám phá các mẫu laptop chính hãng mới nhất để thêm vào giỏ hàng của bạn.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="inline-flex items-center justify-center gap-2 mt-6 px-7 py-3 bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition-all no-underline">
+                Khám phá ngay
+            </a>
+        </div>
+    }
+
+</div>
+
+<script>
+    function formatVND(amount) {
+        return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
+    }
+
+    function recalculateCart() {
+        const items = Array.from(document.querySelectorAll('.cart-item'));
+        const checkboxes = Array.from(document.querySelectorAll('.item-checkbox'));
+
+        let total = 0;
+        let quantity = 0;
+
+        items.forEach(item => {
+            const checkbox = item.querySelector('.item-checkbox');
+            const price = Number(item.dataset.price);
+
+            if (checkbox && checkbox.checked) {
+                total += price;
+                quantity += 1;
+            }
+        });
+
+        const selectAll = document.getElementById('select-all-items');
+
+        if (selectAll) {
+            selectAll.checked =
+                checkboxes.length > 0 &&
+                checkboxes.every(cb => cb.checked);
+
+            selectAll.indeterminate =
+                checkboxes.some(cb => cb.checked) &&
+                !checkboxes.every(cb => cb.checked);
+        }
+
+        const countLabel = document.getElementById('cart-count-label');
+        const quantityLabel = document.getElementById('selected-qty-label');
+        const subtotal = document.getElementById('cart-subtotal');
+        const totalElement = document.getElementById('cart-total');
+        const checkoutButton = document.getElementById('checkout-button');
+
+        if (countLabel) countLabel.textContent = items.length;
+        if (quantityLabel) quantityLabel.textContent = quantity;
+        if (subtotal) subtotal.textContent = formatVND(total);
+        if (totalElement) totalElement.textContent = formatVND(total);
+
+        if (checkoutButton) {
+            checkoutButton.classList.toggle('opacity-50', quantity === 0);
+            checkoutButton.classList.toggle('pointer-events-none', quantity === 0);
+        }
+    }
+
+    document.getElementById('select-all-items')?.addEventListener('change', function () {
+        document.querySelectorAll('.item-checkbox').forEach(cb => {
+            cb.checked = this.checked;
+        });
+
+        recalculateCart();
+    });
+
+    document.addEventListener('change', function (e) {
+        if (e.target.classList.contains('item-checkbox')) {
+            recalculateCart();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        recalculateCart();
+    });
+
+    recalculateCart();
+</script>

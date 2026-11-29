@@ -102,7 +102,7 @@ Admin
 - Groq API
 
 ### Database
-- MySQL
+- SQL Server
 
 ### External Services
 - Google Email Service

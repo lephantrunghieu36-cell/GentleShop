@@ -83,7 +83,7 @@
 
                                     <div class="flex flex-col">
 
-                                        <a asp-controller="Account"
+                                        <a asp-controller="Auth"
                                            asp-action="Profile"
                                            class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-semibold no-underline">
                                             Hồ sơ của tôi
@@ -149,10 +149,6 @@
                                 <circle cx="19" cy="21" r="1"></circle>
                                 <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
                             </svg>
-
-                            <span class="absolute -top-2 -right-2.5 flex items-center justify-center min-w-5 h-5 px-1.5 text-[10px] font-extrabold text-white bg-amber-500 rounded-full border-2 border-white">
-                                3
-                            </span>
                         </div>
 
                         <span class="text-[10px] font-bold text-slate-500 group-hover:text-red-600 mt-1 transition-colors">
@@ -170,15 +166,6 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-11 sm:h-12">
                     <div class="flex items-center gap-6 lg:gap-8 text-xs sm:text-sm font-bold overflow-x-auto no-scrollbar">
-                        <a href="products.html"
-                           class="flex items-center gap-2 text-red-600 uppercase tracking-wide cursor-pointer py-2 hover:opacity-85 transition-all shrink-0 select-none no-underline">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                <line x1="4" x2="20" y1="12" y2="12" />
-                                <line x1="4" x2="20" y1="6" y2="6" />
-                                <line x1="4" x2="20" y1="18" y2="18" />
-                            </svg>
-                            <span>Danh mục sản phẩm</span>
-                        </a>
                         <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-slate-700 uppercase tracking-wide">
                             <a href="index.html" class="text-red-600 transition-colors cursor-pointer py-1 no-underline">Trang chủ</a>
                             <a asp-controller="Product"
@@ -279,7 +266,224 @@
         </div>
     </div>
 </footer>
+<!-- Floating Inventory Chatbot Widget -->
+<div id="inventory-chatbot-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
 
+    <!-- Chat Drawer / Panel -->
+    <div id="chatbot-panel"
+         class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[400px] bg-white rounded-2xl border border-slate-200/90 shadow-2xl overflow-hidden flex flex-col transition-all duration-200">
+
+        <!-- Header -->
+        <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center font-extrabold text-xs text-white shrink-0">
+                    GS
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-sm font-bold tracking-tight text-white">Trợ lý tồn kho GentleShop</h3>
+                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Live
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Tra cứu số lượng máy, cấu hình &amp; gợi ý có sẵn</p>
+                </div>
+            </div>
+
+            <button type="button" onclick="toggleChatbotPanel()" title="Thu gọn"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Quick Prompts (Gợi ý câu hỏi nhanh về tồn kho) -->
+        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="sendQuickPrompt('Kiểm tra tồn kho ASUS ROG Strix G16')"
+                    class="px-2.5 py-1 rounded-full bg-white hover:bg-red-50 border border-slate-200 hover:border-red-200 text-[11px] font-semibold text-slate-700 hover:text-red-600 whitespace-nowrap transition-colors cursor-pointer">
+                Tồn kho ROG G16
+            </button>
+            <button type="button" onclick="sendQuickPrompt('Laptop văn phòng còn hàng dưới 25 triệu?')"
+                    class="px-2.5 py-1 rounded-full bg-white hover:bg-red-50 border border-slate-200 hover:border-red-200 text-[11px] font-semibold text-slate-700 hover:text-red-600 whitespace-nowrap transition-colors cursor-pointer">
+                Văn phòng &lt; 25tr
+            </button>
+            <button type="button" onclick="sendQuickPrompt('MacBook Air M3 còn bao nhiêu máy?')"
+                    class="px-2.5 py-1 rounded-full bg-white hover:bg-red-50 border border-slate-200 hover:border-red-200 text-[11px] font-semibold text-slate-700 hover:text-red-600 whitespace-nowrap transition-colors cursor-pointer">
+                MacBook Air M3
+            </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chatbot-messages" class="p-4 space-y-3.5 max-h-[380px] overflow-y-auto bg-slate-50/60 text-xs sm:text-sm">
+
+            <!-- Bot Welcome Message -->
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-red-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    GS
+                </div>
+                <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-xs px-3.5 py-2.5 shadow-2xs max-w-[85%] space-y-2">
+                    <p class="text-slate-700 leading-relaxed">
+                        Xin chào! Tôi có thể kiểm tra <span class="font-bold text-slate-900">số lượng tồn kho</span>, tình trạng phiên bản cấu hình và gợi ý mẫu laptop đang có sẵn tại <span class="font-bold text-red-600">GentleShop</span>.
+                    </p>
+                    <p class="text-[11px] text-slate-400">Vừa xong</p>
+                </div>
+            </div>
+
+            <!-- Sample User Message -->
+            <div class="flex justify-end">
+                <div class="bg-red-600 text-white rounded-2xl rounded-tr-xs px-3.5 py-2.5 shadow-2xs max-w-[85%]">
+                    <p class="leading-relaxed">ASUS ROG Strix G16 (2024) còn hàng không?</p>
+                    <p class="text-[10px] text-red-100/80 mt-1 text-right">19:52</p>
+                </div>
+            </div>
+
+            <!-- Sample Bot Inventory Response Card -->
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-red-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    GS
+                </div>
+                <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-xs p-3.5 shadow-2xs max-w-[88%] space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-slate-900 text-xs">ASUS ROG Strix G16 (2024)</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Còn 7 máy
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 space-y-1.5 text-[11px]">
+                        <div class="flex items-center justify-between text-slate-700">
+                            <span>i9-13980HX &bull; 16GB &bull; 512GB</span>
+                            <span class="font-bold text-emerald-700">Còn 5</span>
+                        </div>
+                        <div class="flex items-center justify-between text-slate-700">
+                            <span>i9-13980HX &bull; 32GB &bull; 1TB</span>
+                            <span class="font-bold text-amber-600">Còn 2</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-xs font-extrabold text-red-600">32.990.000đ</span>
+                        <a href="products.html" class="text-[11px] font-bold text-slate-800 hover:text-red-600 underline">
+                            Xem sản phẩm &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <form id="chatbot-form" onsubmit="handleChatbotSubmit(event)"
+              class="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2">
+            <input id="chatbot-input" type="text"
+                   placeholder="Nhập tên máy, hãng hoặc mức giá cần kiểm tra..."
+                   class="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-full focus:bg-white focus:border-red-500 outline-none text-slate-800 transition-all" />
+            <button type="submit" title="Gửi câu hỏi"
+                    class="w-9 h-9 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <button id="chatbot-toggle-btn" type="button" onclick="toggleChatbotPanel()"
+            class="group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white shadow-xl hover:shadow-2xl transition-all duration-200 cursor-pointer">
+        <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="text-xs sm:text-sm font-bold tracking-tight">Tư vấn tồn kho</span>
+    </button>
+</div>
+
+<script>
+    function toggleChatbotPanel() {
+        const panel = document.getElementById('chatbot-panel');
+        if (!panel) return;
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden')) {
+            const messages = document.getElementById('chatbot-messages');
+            if (messages) messages.scrollTop = messages.scrollHeight;
+            document.getElementById('chatbot-input')?.focus();
+        }
+    }
+
+    function appendUserBubble(text) {
+        const container = document.getElementById('chatbot-messages');
+        if (!container) return;
+        const now = new Date();
+        const timeStr = now.toTimeString().slice(0, 5);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `
+                <div class="bg-red-600 text-white rounded-2xl rounded-tr-xs px-3.5 py-2.5 shadow-2xs max-w-[85%]">
+                    <p class="leading-relaxed"></p>
+                    <p class="text-[10px] text-red-100/80 mt-1 text-right">${timeStr}</p>
+                </div>
+            `;
+        wrapper.querySelector('p').textContent = text;
+        container.appendChild(wrapper);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function appendBotPreviewCard(queryText) {
+        const container = document.getElementById('chatbot-messages');
+        if (!container) return;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex items-start gap-2.5';
+        wrapper.innerHTML = `
+                <div class="w-7 h-7 rounded-lg bg-red-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    GS
+                </div>
+                <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-xs p-3.5 shadow-2xs max-w-[88%] space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-slate-900 text-xs">Kết quả tồn kho mẫu</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Đang có sẵn
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed bot-query-note"></p>
+                    <div class="text-[11px] text-slate-400">Nối API tồn kho để trả số lượng thực tế</div>
+                </div>
+            `;
+        wrapper.querySelector('.bot-query-note').textContent =
+            `Đang tra cứu tồn kho cho: "${queryText}" (gợi ý: MacBook Air M3 còn 12 máy, MSI Prestige 14 Evo còn 4 máy).`;
+        container.appendChild(wrapper);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function sendQuickPrompt(promptText) {
+        const panel = document.getElementById('chatbot-panel');
+        if (panel && panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+        }
+        appendUserBubble(promptText);
+        appendBotPreviewCard(promptText);
+    }
+
+    function handleChatbotSubmit(event) {
+        event.preventDefault();
+        const input = document.getElementById('chatbot-input');
+        if (!input) return;
+        const text = input.value.trim();
+        if (!text) return;
+
+        input.value = '';
+        appendUserBubble(text);
+        appendBotPreviewCard(text);
+    }
+</script>
 </body>
 
 </html>

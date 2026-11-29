@@ -10,7 +10,6 @@ namespace GentleShop.Areas.Admin.Controllers
     public class UserController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly PasswordHasher<User> _passwordHasher = new();
         private readonly ILogger<UserController> _logger;
 
         private const int AdminRole = 0;
@@ -136,8 +135,11 @@ namespace GentleShop.Areas.Admin.Controllers
             user.Email = user.Email.Trim();
             user.CreatedAt = DateTime.Now;
 
-            user.Password = _passwordHasher.HashPassword(
-                user, password);
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(
+                password
+            );
+
+            user.Password = hashedPassword;
 
             _context.Users.Add(user);
             await _context.SaveChangesAsync();

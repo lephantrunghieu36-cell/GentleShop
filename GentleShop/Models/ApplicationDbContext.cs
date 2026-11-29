@@ -73,14 +73,14 @@ public partial class ApplicationDbContext : DbContext
             .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<ProductImage>()
-            .HasOne(pi => pi.Product)
-            .WithMany()
-            .HasForeignKey(pi => pi.ProductId)
-            .OnDelete(DeleteBehavior.Cascade);
+      .HasOne(pi => pi.Product)
+      .WithMany(p => p.ProductImages)
+      .HasForeignKey(pi => pi.ProductId)
+      .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<ProductVariant>()
             .HasOne(pv => pv.Product)
-            .WithMany()
+            .WithMany(p => p.ProductVariants)
             .HasForeignKey(pv => pv.ProductId)
             .OnDelete(DeleteBehavior.Restrict);
 

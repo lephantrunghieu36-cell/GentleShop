@@ -321,6 +321,205 @@
                 </div>
             </div>
 
+            <!-- DANH SÁCH SẢN PHẨM -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+                @foreach (var item in Model.Products)
+                {
+                    <div class="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg hover:border-red-200 transition-all duration-300">
+
+                        <!-- ẢNH SẢN PHẨM -->
+                        <div class="relative bg-slate-50 p-5">
+                            <a asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@item.Product.Id"
+                               class="block no-underline">
+
+                                @if (!string.IsNullOrEmpty(item.Product.Thumbnail))
+                                {
+                                    <img src="@item.Product.Thumbnail"
+                                         alt="@item.Product.Name"
+                                         class="w-full h-48 object-contain group-hover:scale-105 transition-transform duration-300" />
+                                }
+                                else
+                                {
+                                    <div class="w-full h-48 flex items-center justify-center">
+                                        <svg class="w-16 h-16 text-slate-300"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.5">
+                                            <rect x="3" y="4" width="18" height="13" rx="2" />
+                                            <path d="M8 21h8M12 17v4" />
+                                        </svg>
+                                    </div>
+                                }
+                            </a>
+
+                            <!-- NHÃN SẢN PHẨM -->
+                            <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                                @if (item.Product.IsFeatured)
+                                {
+                                    <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase">
+                                        Nổi bật
+                                    </span>
+                                }
+
+                                @if (item.Product.IsNew)
+                                {
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white text-[10px] font-extrabold uppercase">
+                                        Mới
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- THÔNG TIN SẢN PHẨM -->
+                        <div class="p-4">
+
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">
+                                    @(item.Product.Brand?.Name ?? "Chưa phân loại")
+                                </span>
+
+                                <span class="text-[11px] text-slate-400">
+                                    @(item.Product.Category?.Name ?? "Laptop")
+                                </span>
+                            </div>
+
+                            <a asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@item.Product.Id"
+                               class="block no-underline">
+
+                                <h3 class="font-extrabold text-sm text-slate-900 leading-relaxed line-clamp-2 min-h-[40px] group-hover:text-red-600 transition-colors">
+                                    @item.Product.Name
+                                </h3>
+                            </a>
+
+                            @if (!string.IsNullOrEmpty(item.Product.ShortDescription))
+                            {
+                                <p class="text-xs text-slate-500 mt-2 line-clamp-2 min-h-[32px]">
+                                    @item.Product.ShortDescription
+                                </p>
+                            }
+
+                            <!-- ĐÁNH GIÁ -->
+                            <div class="flex items-center gap-2 mt-3 text-xs">
+                                <div class="flex items-center text-amber-400">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <svg class="w-3.5 h-3.5"
+                                             viewBox="0 0 24 24"
+                                             fill="@(i <= Math.Round(item.Product.RatingAvg) ? "currentColor" : "none")"
+                                             stroke="currentColor"
+                                             stroke-width="1.5">
+                                            <path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                                        </svg>
+                                    }
+                                </div>
+
+                                <span class="font-bold text-slate-700">
+                                    @item.Product.RatingAvg.ToString("0.0")
+                                </span>
+
+                                <span class="text-slate-400">
+                                    (@item.Product.RatingCount đánh giá)
+                                </span>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+
+                                <div class="flex items-end justify-between gap-2">
+                                    <div>
+                                        <p class="text-[11px] text-slate-400 mb-1">
+                                            Giá bán
+                                        </p>
+
+                                        <div class="font-extrabold text-xl text-red-600">
+                                            @if (item.MinPrice == item.MaxPrice)
+                                            {
+                                                @item.MinPrice.ToString("N0")
+                                                <span class="text-sm">đ</span>
+                                            }
+                                            else
+                                            {
+                                                @item.MinPrice.ToString("N0")
+                                                <span class="text-sm"> - </span>
+                                                @item.MaxPrice.ToString("N0")
+                                                <span class="text-sm">đ</span>
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <span class="text-[11px] text-slate-400">
+                                        @item.VariantCount phiên bản
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center justify-between mt-3 text-[11px] text-slate-400">
+                                    <span>
+                                        <i class="fa fa-eye mr-1"></i>
+                                        @item.Product.ViewCount.ToString("N0") lượt xem
+                                    </span>
+
+                                    <span>
+                                        <i class="fa fa-shopping-bag mr-1"></i>
+                                        @item.Product.SoldCount.ToString("N0") đã bán
+                                    </span>
+                                </div>
+
+                                <a asp-controller="Product"
+                                   asp-action="Details"
+                                   asp-route-id="@item.Product.Id"
+                                   class="mt-4 w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-slate-900 hover:bg-red-600 text-white text-xs font-bold no-underline transition-colors">
+
+                                    <span>Xem chi tiết</span>
+
+                                    <svg class="w-4 h-4"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="2">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                    </svg>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @if (!Model.Products.Any())
+                {
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                        <svg class="w-16 h-16 mx-auto text-slate-300 mb-4"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="13" rx="2" />
+                            <path d="M8 21h8M12 17v4" />
+                        </svg>
+
+                        <h3 class="font-extrabold text-slate-800 text-lg">
+                            Không tìm thấy sản phẩm
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-2">
+                            Không có sản phẩm phù hợp với bộ lọc hiện tại.
+                        </p>
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           class="inline-flex mt-5 px-5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold no-underline hover:bg-red-700">
+                            Xóa bộ lọc
+                        </a>
+                    </div>
+                }
+
+            </div>
+
           <div class="pt-4 flex items-center justify-center gap-2">
             <span
               class="w-10 h-10 rounded-xl bg-red-600 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">1</span>

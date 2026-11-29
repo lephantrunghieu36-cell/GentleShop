@@ -20,10 +20,12 @@ namespace GentleShop.Controllers
             string? priceRange,
             string sort = "featured")
         {
+
             IQueryable<Product> baseQuery = _context.Products
                 .Where(p =>
                     p.Status == "active" &&
                     _context.ProductVariants.Any(v => v.ProductId == p.Id));
+
 
             var categories = await _context.Categories
                 .OrderBy(c => c.Name)
@@ -159,12 +161,26 @@ namespace GentleShop.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Details()
+        public async Task<IActionResult> Details(int id)
         {
-            var product = await _context.Products.FindAsync(1);
+            var product = await _context.Products
+                .Include(p => p.Brand)
+                .Include(p => p.Category)
+                .Include(p => p.ProductImages)
+                .FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null)
                 return NotFound();
+
+            var variants = await _context.ProductVariants
+                .Where(v => v.ProductId == id)
+                .OrderBy(v => v.SalePrice)
+                .ToListAsync();
+
+            ViewBag.Variants = variants;
+
+            product.ViewCount++;
+            await _context.SaveChangesAsync();
 
             return View(product);
         }

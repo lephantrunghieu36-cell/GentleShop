@@ -403,7 +403,6 @@ namespace GentleShop.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-
                     b.Property<DateTime?>("WarrantyEnd")
                         .HasColumnType("datetime2");
 
@@ -491,7 +490,7 @@ namespace GentleShop.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("User");
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("GentleShop.Models.Voucher", b =>
@@ -649,7 +648,7 @@ namespace GentleShop.Migrations
             modelBuilder.Entity("GentleShop.Models.ProductImage", b =>
                 {
                     b.HasOne("GentleShop.Models.Product", "Product")
-                        .WithMany()
+                        .WithMany("ProductImages")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -660,7 +659,7 @@ namespace GentleShop.Migrations
             modelBuilder.Entity("GentleShop.Models.ProductVariant", b =>
                 {
                     b.HasOne("GentleShop.Models.Product", "Product")
-                        .WithMany()
+                        .WithMany("ProductVariants")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -686,6 +685,13 @@ namespace GentleShop.Migrations
             modelBuilder.Entity("GentleShop.Models.Order", b =>
                 {
                     b.Navigation("OrderDetails");
+                });
+
+            modelBuilder.Entity("GentleShop.Models.Product", b =>
+                {
+                    b.Navigation("ProductImages");
+
+                    b.Navigation("ProductVariants");
                 });
 
             modelBuilder.Entity("GentleShop.Models.ProductVariant", b =>
