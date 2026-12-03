@@ -1,0 +1,266 @@
+﻿@model GentleShop.Models.Order
+
+@{
+    ViewData["Title"] = $"Hóa đơn #{Model.Code}";
+
+    var paymentMethodText = Model.PaymentMethod?.ToLower() switch
+    {
+        "vnpay" => "Thanh toán qua VNPay",
+        "cod" => "Thanh toán khi nhận hàng (COD)",
+        _ => Model.PaymentMethod ?? "COD"
+    };
+
+    var paymentStatusText = Model.PaymentStatus?.ToLower() switch
+    {
+        "paid" => "Đã thanh toán",
+        "failed" => "Thanh toán thất bại",
+        "refunded" => "Đã hoàn tiền",
+        _ => "Chờ thanh toán"
+    };
+
+    var paymentStatusBadgeClass = Model.PaymentStatus?.ToLower() switch
+    {
+        "paid" => "bg-emerald-50 text-emerald-700 border-emerald-200",
+        "failed" or "refunded" => "bg-rose-50 text-rose-700 border-rose-200",
+        _ => "bg-amber-50 text-amber-700 border-amber-200"
+    };
+
+    var orderStatusText = Model.Status?.ToLower() switch
+    {
+        "confirmed" => "Đã xác nhận",
+        "shipping" => "Đang giao hàng",
+        "completed" or "delivered" => "Hoàn tất",
+        "cancelled" => "Đã hủy",
+        _ => "Chờ xử lý"
+    };
+}
+
+<style>
+    @@media print {
+        body {
+            background: #ffffff !important;
+        }
+        .no-print {
+            display: none !important;
+        }
+        .print-shadow-none {
+            box-shadow: none !important;
+            border-color: #e2e8f0 !important;
+        }
+    }
+</style>
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    <div class="no-print flex flex-wrap items-center justify-between gap-4 mb-6">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl shadow-sm transition-all no-underline">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Về trang chủ</span>
+        </a>
+
+        <div class="flex items-center gap-3">
+            <a asp-controller="Order"
+               asp-action="Index"
+               class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl shadow-sm transition-all no-underline">
+                <span>Đơn hàng của tôi</span>
+            </a>
+
+            <button type="button"
+                    onclick="window.print()"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-indigo-600 rounded-xl shadow-md transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span>In hóa đơn</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- KHUNG HÓA ĐƠN CHÍNH -->
+    <div class="print-shadow-none bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+
+        <!-- HEADER HÓA ĐƠN -->
+        <div class="bg-slate-950 text-white p-8 sm:p-10">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-amber-300 bg-amber-400/10 rounded-full border border-amber-300/30 mb-3">
+                        Hóa đơn điện tử &bull; GentleShop
+                    </span>
+
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        HÓA ĐƠN ĐẶT HÀNG
+                    </h1>
+
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                        Mã đơn hàng: <span class="font-extrabold text-white">#@Model.Code</span>
+                    </p>
+                </div>
+
+                <div class="sm:text-right space-y-1.5 text-xs sm:text-sm">
+                    <div class="text-slate-300">
+                        Ngày tạo: <span class="font-bold text-white">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <div class="text-slate-300">
+                        Trạng thái đơn: <span class="font-bold text-amber-300">@orderStatusText</span>
+                    </div>
+                    <div class="pt-1">
+                        <span class="inline-block px-3 py-1 text-[11px] font-bold rounded-full border @paymentStatusBadgeClass">
+                            @paymentStatusText
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THÔNG TIN NGƯỜI BÁN & NGƯỜI NHẬN -->
+        <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-6 border-b border-slate-100">
+
+            <div class="p-5 rounded-2xl bg-slate-50/70 border border-slate-200/60">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
+                    Đơn vị bán hàng
+                </div>
+                <div class="text-sm font-extrabold text-slate-900">
+                    GentleShop Official Store
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                    Chuyên laptop &amp; thiết bị công nghệ chính hãng
+                </p>
+                <p class="text-xs text-slate-500 mt-1">
+                    Hotline: 1900 6868 &bull; support@gentleshop.vn
+                </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50/70 border border-slate-200/60">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
+                    Thông tin người nhận
+                </div>
+                <div class="text-sm font-extrabold text-slate-900">
+                    @Model.FullName
+                </div>
+                <p class="text-xs text-slate-600 mt-1">
+                    Điện thoại: <span class="font-semibold text-slate-800">@Model.Phone</span>
+                </p>
+                <p class="text-xs text-slate-600 mt-1">
+                    Địa chỉ: <span class="font-semibold text-slate-800">@(string.IsNullOrWhiteSpace(Model.Address) ? "Nhận tại cửa hàng / Chưa cập nhật" : Model.Address)</span>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="p-6 sm:p-10">
+            <h2 class="text-base font-extrabold text-slate-900 mb-4">
+                Chi tiết sản phẩm
+            </h2>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200/80">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                            <th class="py-3.5 px-4">#</th>
+                            <th class="py-3.5 px-4">Sản phẩm</th>
+                            <th class="py-3.5 px-4 text-right">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+                        {
+                            var index = 1;
+                            foreach (var detail in Model.OrderDetails)
+                            {
+                                var lineTotal = detail.Subtotal;
+                                <tr class="hover:bg-slate-50/50">
+                                    <td class="py-4 px-4 text-slate-400 font-semibold">@index</td>
+                                    <td class="py-4 px-4">
+                                        <div class="font-bold text-slate-900">@detail.ProductVariant.Product.Name</div>
+                                        @if (!string.IsNullOrWhiteSpace(detail.ProductVariant.Variant))
+                                        {
+                                            <div class="text-[11px] text-slate-500 mt-0.5">@detail.ProductVariant.Variant</div>
+                                        }
+                                    </td>
+                                    <td class="py-4 px-4 text-right font-extrabold text-slate-900">@lineTotal.ToString("N0")đ</td>
+                                </tr>
+                                index++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td class="py-4 px-4 text-slate-400 font-semibold">1</td>
+                                <td class="py-4 px-4">
+                                    <div class="font-bold text-slate-900">Đơn hàng #@Model.Code</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Chi tiết sản phẩm theo mã đơn hàng</div>
+                                </td>
+                                <td class="py-4 px-4 text-center font-bold text-slate-700">1</td>
+                                <td class="py-4 px-4 text-right text-slate-700">@Model.TotalPrice.ToString("N0")đ</td>
+                                <td class="py-4 px-4 text-right font-extrabold text-slate-900">@Model.TotalPrice.ToString("N0")đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/60">
+                        <div class="text-xs font-bold text-slate-700 mb-1">
+                            Phương thức thanh toán
+                        </div>
+                        <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+                            @paymentMethodText
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50/70 border border-slate-200/60">
+                        <div class="text-xs font-bold text-slate-700 mb-1">
+                            Ghi chú từ khách hàng
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            @(string.IsNullOrWhiteSpace(Model.Note) ? "Không có ghi chú." : Model.Note)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 p-6 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3 text-xs sm:text-sm">
+                    <div class="flex items-center justify-between text-slate-600">
+                        <span>Tạm tính</span>
+                        <span class="font-bold text-slate-900">@Model.TotalPrice.ToString("N0")đ</span>
+                    </div>
+
+                    <div class="flex items-center justify-between text-slate-600">
+                        <span>Phí vận chuyển</span>
+                        <span class="font-bold text-emerald-600">Miễn phí</span>
+                    </div>
+
+                    <div class="flex items-center justify-between text-slate-600">
+                        <span>Ưu đãi thành viên</span>
+                        <span class="font-bold text-slate-900">0đ</span>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-200 flex items-baseline justify-between">
+                        <span class="text-sm font-extrabold text-slate-900">Tổng thanh toán</span>
+                        <div class="text-right">
+                            <div class="text-xl sm:text-2xl font-extrabold text-red-600">
+                                @Model.TotalPrice.ToString("N0")đ
+                            </div>
+                            <span class="text-[11px] text-slate-400">(Đã bao gồm VAT)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>Cảm ơn bạn đã mua sắm tại GentleShop!</span>
+                <span>Cập nhật lần cuối: @Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+
+        </div>
+    </div>
+
+</div>

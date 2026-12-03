@@ -11,7 +11,7 @@ namespace GentleShop.Areas.Admin.Controllers
             return View();
         }
 
-        [HttpGet]
+        [HttpGet]   
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();

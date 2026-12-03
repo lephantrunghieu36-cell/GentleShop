@@ -1,0 +1,291 @@
+﻿@model IEnumerable<GentleShop.Models.Order>
+
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+    var currentStatus = Context.Request.Query["status"].ToString().ToLower();
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="relative overflow-hidden bg-slate-950 rounded-3xl p-8 lg:p-10 mb-8 shadow-lg">
+        <div class="absolute inset-0 z-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1600&q=80"
+                 alt="Order History Banner"
+                 class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-amber-300 bg-amber-400/10 rounded-full border border-amber-300/30 mb-2">
+                    Tài khoản của bạn
+                </span>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    Lịch sử đơn hàng
+                </h1>
+
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Theo dõi trạng thái xử lý, thanh toán và xem lại hóa đơn các đơn hàng đã đặt
+                </p>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl transition-all no-underline self-start sm:self-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+                <span>Tiếp tục mua sắm</span>
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["OrderSuccess"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm">
+            <i class="fa fa-check-circle mr-2"></i>
+            @TempData["OrderSuccess"]
+        </div>
+    }
+
+    @if (TempData["OrderError"] != null)
+    {
+        <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-700 text-sm">
+            <i class="fa fa-exclamation-circle mr-2"></i>
+            @TempData["OrderError"]
+        </div>
+    }
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-2 mb-6 shadow-sm flex flex-wrap gap-2">
+        <a asp-controller="Order"
+           asp-action="Index"
+           class="px-4 py-2 rounded-xl text-xs font-bold transition-all no-underline @(string.IsNullOrEmpty(currentStatus) ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100")">
+            Tất cả
+        </a>
+
+        <a asp-controller="Order"
+           asp-action="Index"
+           asp-route-status="pending"
+           class="px-4 py-2 rounded-xl text-xs font-bold transition-all no-underline @(currentStatus == "pending" ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100")">
+            Chờ xử lý
+        </a>
+
+        <a asp-controller="Order"
+           asp-action="Index"
+           asp-route-status="confirmed"
+           class="px-4 py-2 rounded-xl text-xs font-bold transition-all no-underline @(currentStatus == "confirmed" ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100")">
+            Đã xác nhận
+        </a>
+
+        <a asp-controller="Order"
+           asp-action="Index"
+           asp-route-status="shipping"
+           class="px-4 py-2 rounded-xl text-xs font-bold transition-all no-underline @(currentStatus == "shipping" ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100")">
+            Đang giao hàng
+        </a>
+
+        <a asp-controller="Order"
+           asp-action="Index"
+           asp-route-status="completed"
+           class="px-4 py-2 rounded-xl text-xs font-bold transition-all no-underline @(currentStatus == "completed" ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100")">
+            Hoàn tất
+        </a>
+
+        <a asp-controller="Order"
+           asp-action="Index"
+           asp-route-status="cancelled"
+           class="px-4 py-2 rounded-xl text-xs font-bold transition-all no-underline @(currentStatus == "cancelled" ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100")">
+            Đã hủy
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="space-y-4">
+            @foreach (var order in Model)
+            {
+                var statusKey = order.Status?.ToLower() ?? "pending";
+                var statusLabel = statusKey switch
+                {
+                    "confirmed" => "Đã xác nhận",
+                    "shipping" => "Đang giao hàng",
+                    "completed" or "delivered" => "Hoàn tất",
+                    "cancelled" => "Đã hủy",
+                    _ => "Chờ xử lý"
+                };
+
+                var statusBadgeClass = statusKey switch
+                {
+                    "confirmed" => "bg-sky-50 text-sky-700 border-sky-200",
+                    "shipping" => "bg-indigo-50 text-indigo-700 border-indigo-200",
+                    "completed" or "delivered" => "bg-emerald-50 text-emerald-700 border-emerald-200",
+                    "cancelled" => "bg-rose-50 text-rose-700 border-rose-200",
+                    _ => "bg-amber-50 text-amber-700 border-amber-200"
+                };
+
+                var paymentMethodLabel = order.PaymentMethod?.ToLower() switch
+                {
+                    "vnpay" => "VNPay",
+                    _ => "COD"
+                };
+
+                var paymentStatusKey = order.PaymentStatus?.ToLower() ?? "pending";
+                var paymentStatusLabel = paymentStatusKey switch
+                {
+                    "paid" => "Đã thanh toán",
+                    "failed" => "Thanh toán lỗi",
+                    "refunded" => "Đã hoàn tiền",
+                    _ => "Chưa thanh toán"
+                };
+
+                var paymentStatusClass = paymentStatusKey switch
+                {
+                    "paid" => "text-emerald-600",
+                    "failed" or "refunded" => "text-rose-600",
+                    _ => "text-amber-600"
+                };
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 hover:border-indigo-500/40 p-5 sm:p-6 shadow-sm transition-all">
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-2.5 py-1 text-xs font-extrabold bg-slate-900 text-white rounded-lg">
+                                #@order.Code
+                            </span>
+
+                            <span class="text-xs text-slate-500">
+                                Đặt ngày <strong class="text-slate-700">@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</strong>
+                            </span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 text-[11px] font-bold rounded-full border @statusBadgeClass">
+                                @statusLabel
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+
+                        <div class="md:col-span-7 space-y-1.5">
+                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+                                Người nhận: @order.FullName
+                                <span class="font-normal text-slate-400 mx-1.5">|</span>
+                                <span class="font-semibold text-slate-700">@order.Phone</span>
+                            </div>
+
+                            <p class="text-xs text-slate-500">
+                                Địa chỉ: @(string.IsNullOrWhiteSpace(order.Address) ? "Chưa cập nhật địa chỉ" : order.Address)
+                            </p>
+
+                            @if (!string.IsNullOrWhiteSpace(order.Note))
+                            {
+                                <p class="text-xs text-slate-400 italic">
+                                    Ghi chú: @order.Note
+                                </p>
+                            }
+                        </div>
+
+                        <div class="md:col-span-5 md:text-right space-y-1">
+                            <div class="text-xs text-slate-500">
+                                Thanh toán:
+                                <span class="font-bold text-slate-800">@paymentMethodLabel</span>
+                                &bull;
+                                <span class="font-bold @paymentStatusClass">@paymentStatusLabel</span>
+                            </div>
+
+                            @if (order.ReceivedAt.HasValue)
+                            {
+                                <div class="text-[11px] text-emerald-600 font-semibold">
+                                    Đã nhận hàng lúc @order.ReceivedAt.Value.ToString("dd/MM/yyyy HH:mm")
+                                </div>
+                            }
+
+                            <div class="pt-1">
+                                <span class="text-xs text-slate-500 mr-1.5">Tổng tiền:</span>
+                                <span class="text-lg sm:text-xl font-extrabold text-red-600">
+                                    @order.TotalPrice.ToString("N0")đ
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-[11px] text-slate-400">
+                            Cập nhật: @order.UpdatedAt.ToString("dd/MM/yyyy HH:mm")
+                        </span>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            @if (order.PaymentMethod?.ToLower() == "vnpay"
+                                 && paymentStatusKey == "pending"
+                                 && statusKey != "cancelled")
+                            {
+                                <a asp-controller="Order"
+                                   asp-action="RetryPayment"
+                                   asp-route-id="@order.Id"
+                                   class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all no-underline">
+                                    Thanh toán VNPay
+                                </a>
+                            }
+
+                            @if (statusKey == "pending")
+                            {
+                                <form asp-controller="Order"
+                                      asp-action="Cancel"
+                                      method="post"
+                                      class="inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@order.Id" />
+                                    <button type="submit"
+                                            class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50/60 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-all cursor-pointer">
+                                        Hủy đơn
+                                    </button>
+                                </form>
+                            }
+
+                            <a asp-controller="Order"
+                               asp-action="Invoice"
+                               asp-route-id="@order.Id"
+                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition-all no-underline">
+                                <span>Xem hóa đơn</span>
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center shadow-sm">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+            </div>
+
+            <h2 class="text-xl font-extrabold text-slate-900">
+                Chưa có đơn hàng nào
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                @(string.IsNullOrEmpty(currentStatus)
+                    ? "Bạn chưa có lịch sử đặt hàng nào tại GentleShop."
+                    : "Không tìm thấy đơn hàng nào ở trạng thái đã chọn.")
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="inline-flex items-center justify-center gap-2 mt-6 px-7 py-3 bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition-all no-underline">
+                Khám phá sản phẩm
+            </a>
+        </div>
+    }
+
+</div>
