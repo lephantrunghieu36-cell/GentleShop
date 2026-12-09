@@ -60,7 +60,7 @@ namespace GentleShop.Controllers
 
             if (existed)
             {
-                TempData["CartError"] = "Thiết bị này đã có trong giỏ hàng.";
+                TempData["CartError"] = "sản phẩm này đã có trong giỏ hàng.";
             }
             else
             {

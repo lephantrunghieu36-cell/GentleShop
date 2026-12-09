@@ -8,13 +8,10 @@ namespace GentleShop.Models
         [Key]
         public int Id { get; set; }
 
-        [Required]
         [StringLength(50)]
         public string Code { get; set; } = string.Empty;
 
         public int CustomerId { get; set; }
-
-        public int EmployeeId { get; set; }
 
         public int? VoucherId { get; set; }
 
@@ -53,9 +50,6 @@ namespace GentleShop.Models
 
         [ForeignKey("CustomerId")]
         public User? Customer { get; set; }
-
-        [ForeignKey("EmployeeId")]
-        public User? Employee { get; set; }
 
         [ForeignKey("VoucherId")]
         public Voucher? Voucher { get; set; }

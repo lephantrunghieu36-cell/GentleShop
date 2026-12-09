@@ -111,7 +111,7 @@ namespace GentleShop.Data
                 new()
                 {
                     Name = "HP",
-                    Description = "Thương hiệu máy tính và thiết bị công nghệ của Hoa Kỳ."
+                    Description = "Thương hiệu máy tính và sản phẩm công nghệ của Hoa Kỳ."
                 },
                 new()
                 {
@@ -131,12 +131,12 @@ namespace GentleShop.Data
                 new()
                 {
                     Name = "Acer",
-                    Description = "Thương hiệu máy tính và thiết bị điện tử."
+                    Description = "Thương hiệu máy tính và sản phẩm điện tử."
                 },
                 new()
                 {
                     Name = "MSI",
-                    Description = "Thương hiệu chuyên về laptop gaming và thiết bị hiệu năng cao."
+                    Description = "Thương hiệu chuyên về laptop gaming và sản phẩm hiệu năng cao."
                 }
             };
 

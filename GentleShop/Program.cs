@@ -1,5 +1,6 @@
 using GentleShop.Data;
 using GentleShop.Models;
+using GentleShop.Service;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +17,7 @@ builder.Services.AddAntiforgery(options =>
 });
 
 builder.Services.AddDistributedMemoryCache();
-
+builder.Services.AddHttpClient<MomoService>();
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(60);

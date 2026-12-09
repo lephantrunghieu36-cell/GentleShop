@@ -114,13 +114,6 @@ public partial class ApplicationDbContext : DbContext
             .HasForeignKey(o => o.CustomerId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        modelBuilder.Entity<Order>()
-            .HasOne(o => o.Employee)
-            .WithMany()
-            .HasForeignKey(o => o.EmployeeId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-      
 
         modelBuilder.Entity<Order>()
             .HasOne(o => o.Voucher)
