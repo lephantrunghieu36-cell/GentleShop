@@ -40,21 +40,6 @@
         </div>
     </div>
 
-    @if (TempData["OrderSuccess"] != null)
-    {
-        <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm">
-            <i class="fa fa-check-circle mr-2"></i>
-            @TempData["OrderSuccess"]
-        </div>
-    }
-
-    @if (TempData["OrderError"] != null)
-    {
-        <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-700 text-sm">
-            <i class="fa fa-exclamation-circle mr-2"></i>
-            @TempData["OrderError"]
-        </div>
-    }
 
     <div class="bg-white rounded-2xl border border-slate-200/80 p-2 mb-6 shadow-sm flex flex-wrap gap-2">
         <a asp-controller="Order"
@@ -217,18 +202,6 @@
                         </span>
 
                         <div class="flex flex-wrap items-center gap-2.5">
-                            @if (order.PaymentMethod?.ToLower() == "vnpay"
-                                 && paymentStatusKey == "pending"
-                                 && statusKey != "cancelled")
-                            {
-                                <a asp-controller="Order"
-                                   asp-action="RetryPayment"
-                                   asp-route-id="@order.Id"
-                                   class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all no-underline">
-                                    Thanh toán VNPay
-                                </a>
-                            }
-
                             @if (statusKey == "pending")
                             {
                                 <form asp-controller="Order"
@@ -280,7 +253,7 @@
                     : "Không tìm thấy đơn hàng nào ở trạng thái đã chọn.")
             </p>
 
-            <a asp-controller="Home"
+            <a asp-controller="Product"
                asp-action="Index"
                class="inline-flex items-center justify-center gap-2 mt-6 px-7 py-3 bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition-all no-underline">
                 Khám phá sản phẩm
