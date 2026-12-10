@@ -3,12 +3,32 @@
   "WorkspaceRootPath": "D:\\Documents\\GentleShop\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\service\\momoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\service\\momoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\order\\invoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\views\\order\\invoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\order\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\views\\order\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\viewmodels\\pendingpaymentcheckout.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\viewmodels\\pendingpaymentcheckout.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\service\\momoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\service\\momoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\models\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -21,14 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\models\\brand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\models\\brand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\order\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\views\\order\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -57,10 +69,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\order\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\views\\order\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\order\\invoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\views\\order\\invoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -101,10 +109,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|solutionrelative:gentleshop\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{656FB3A4-DDCD-233E-8C5C-ECE4B048525B}|GentleShop\\GentleShop.csproj|d:\\documents\\gentleshop\\gentleshop\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -306,11 +310,186 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Program.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Program.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Program.cs",
+              "RelativeToolTip": "GentleShop\\Program.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAcwDcAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T16:45:01.897Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "DbSeeder.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Data\\DbSeeder.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Data\\DbSeeder.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Data\\DbSeeder.cs",
+              "RelativeToolTip": "GentleShop\\Data\\DbSeeder.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAADwv1cAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T22:09:26.506Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\appsettings.json",
+              "RelativeDocumentMoniker": "GentleShop\\appsettings.json",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\appsettings.json",
+              "RelativeToolTip": "GentleShop\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-13T02:17:27.328Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Controllers\\CartController.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\CartController.cs",
+              "RelativeToolTip": "GentleShop\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAowHcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T08:55:32.924Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MomoService.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Service\\MomoService.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Service\\MomoService.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Service\\MomoService.cs",
+              "RelativeToolTip": "GentleShop\\Service\\MomoService.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAowC0AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T23:22:29.349Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Checkout.cshtml",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Checkout.cshtml",
+              "RelativeDocumentMoniker": "GentleShop\\Views\\Order\\Checkout.cshtml",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Checkout.cshtml",
+              "RelativeToolTip": "GentleShop\\Views\\Order\\Checkout.cshtml",
+              "ViewState": "AgIAADUBAAAAAAAAAAAAwD8BAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-02T23:56:49.38Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Brand.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Brand.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Models\\Brand.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Brand.cs",
+              "RelativeToolTip": "GentleShop\\Models\\Brand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T09:11:06.473Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Order.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Models\\Order.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Order.cs",
+              "RelativeToolTip": "GentleShop\\Models\\Order.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T09:13:05.568Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Controllers\\OrderController.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "GentleShop\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAN8BAAAAAAAAAAAjwOsBAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T23:59:38.302Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "GentleShop\\Views\\Product\\Index.cshtml",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "GentleShop\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAAUBAAAAAAAAAAAAABkBAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-17T22:17:30.956Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Invoice.cshtml",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Invoice.cshtml",
+              "RelativeDocumentMoniker": "GentleShop\\Views\\Order\\Invoice.cshtml",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Invoice.cshtml",
+              "RelativeToolTip": "GentleShop\\Views\\Order\\Invoice.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-03T00:01:00.252Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PendingPaymentCheckout.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\PendingPaymentCheckout.cs",
+              "RelativeDocumentMoniker": "GentleShop\\ViewModels\\PendingPaymentCheckout.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\PendingPaymentCheckout.cs",
+              "RelativeToolTip": "GentleShop\\ViewModels\\PendingPaymentCheckout.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAmwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T00:01:11.063Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "GentleShop\\Models\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Models\\ApplicationDbContext.cs",
+              "RelativeToolTip": "GentleShop\\Models\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAcwGMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T09:14:22.269Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "ProfileViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\ProfileViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\ProfileViewModel.cs",
@@ -323,147 +502,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Program.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Program.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Program.cs",
-              "RelativeToolTip": "GentleShop\\Program.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAcwDcAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T16:45:01.897Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "DbSeeder.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Data\\DbSeeder.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Data\\DbSeeder.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Data\\DbSeeder.cs",
-              "RelativeToolTip": "GentleShop\\Data\\DbSeeder.cs",
-              "ViewState": "AgIAAEoAAAAAAAAAAADwv1cAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T22:09:26.506Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\appsettings.json",
-              "RelativeDocumentMoniker": "GentleShop\\appsettings.json",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\appsettings.json",
-              "RelativeToolTip": "GentleShop\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-13T02:17:27.328Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "CartController.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\CartController.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Controllers\\CartController.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\CartController.cs",
-              "RelativeToolTip": "GentleShop\\Controllers\\CartController.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAAAowHcAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-29T08:55:32.924Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "MomoService.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Service\\MomoService.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Service\\MomoService.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Service\\MomoService.cs",
-              "RelativeToolTip": "GentleShop\\Service\\MomoService.cs",
-              "ViewState": "AgIAABoAAAAAAAAAAAAowCEAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-09T23:22:29.349Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Checkout.cshtml",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Checkout.cshtml",
-              "RelativeDocumentMoniker": "GentleShop\\Views\\Order\\Checkout.cshtml",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Checkout.cshtml",
-              "RelativeToolTip": "GentleShop\\Views\\Order\\Checkout.cshtml",
-              "ViewState": "AgIAADUBAAAAAAAAAAAAwEIBAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-02T23:56:49.38Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Brand.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Brand.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Models\\Brand.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Brand.cs",
-              "RelativeToolTip": "GentleShop\\Models\\Brand.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T09:11:06.473Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Order.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Order.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Models\\Order.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Order.cs",
-              "RelativeToolTip": "GentleShop\\Models\\Order.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T09:13:05.568Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Models\\ApplicationDbContext.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Models\\ApplicationDbContext.cs",
-              "RelativeToolTip": "GentleShop\\Models\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAAcwGMAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T09:14:22.269Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "OrderController.cs",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\OrderController.cs",
-              "RelativeDocumentMoniker": "GentleShop\\Controllers\\OrderController.cs",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\OrderController.cs",
-              "RelativeToolTip": "GentleShop\\Controllers\\OrderController.cs",
-              "ViewState": "AgIAAIMBAAAAAAAAAAAAwI0BAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-02T23:59:38.302Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "CategoryController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Controllers\\CategoryController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Controllers\\CategoryController.cs",
@@ -472,12 +511,11 @@
               "ViewState": "AgIAAC8AAAAAAAAAAAAIwDoAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-17T16:25:49.307Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 20,
               "Title": "Create.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Category\\Create.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Category\\Create.cshtml",
@@ -490,7 +528,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 10,
               "Title": "AuthController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Controllers\\AuthController.cs",
@@ -499,12 +537,11 @@
               "ViewState": "AgIAAKcAAAAAAAAAAAAIwL8AAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-29T07:09:07.109Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 18,
               "Title": "CheckoutViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\CheckoutViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\CheckoutViewModel.cs",
@@ -517,21 +554,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "Invoice.cshtml",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Invoice.cshtml",
-              "RelativeDocumentMoniker": "GentleShop\\Views\\Order\\Invoice.cshtml",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\Invoice.cshtml",
-              "RelativeToolTip": "GentleShop\\Views\\Order\\Invoice.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-03T00:01:00.252Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "History.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Order\\History.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Order\\History.cshtml",
@@ -544,7 +567,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 24,
               "Title": "Product.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Product.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\Product.cs",
@@ -557,7 +580,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 17,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Cart\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Cart\\Index.cshtml",
@@ -566,12 +589,11 @@
               "ViewState": "AgIAAPgAAAAAAAAAAAAcwAsBAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-11-29T08:53:33.755Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 19,
               "Title": "CartModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\CartModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\CartModel.cs",
@@ -584,7 +606,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 25,
               "Title": "Voucher.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Voucher.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\Voucher.cs",
@@ -597,7 +619,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 21,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Admin\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Admin\\Controllers\\HomeController.cs",
@@ -610,7 +632,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 22,
               "Title": "UserController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Admin\\Controllers\\UserController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Admin\\Controllers\\UserController.cs",
@@ -623,7 +645,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 23,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Home\\Index.cshtml",
@@ -636,7 +658,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 26,
               "Title": "ProductController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\ProductController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Controllers\\ProductController.cs",
@@ -649,20 +671,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Product\\Index.cshtml",
-              "RelativeDocumentMoniker": "GentleShop\\Views\\Product\\Index.cshtml",
-              "ToolTip": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Product\\Index.cshtml",
-              "RelativeToolTip": "GentleShop\\Views\\Product\\Index.cshtml",
-              "ViewState": "AgIAAAUBAAAAAAAAAAAAABkBAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-17T22:17:30.956Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "ProductVariant.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\ProductVariant.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\ProductVariant.cs",
@@ -675,7 +684,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 27,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Shared\\_Layout.cshtml",
@@ -688,7 +697,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 32,
               "Title": "Import.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Import.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\Import.cs",
@@ -701,7 +710,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 33,
               "Title": "ImportDetail.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\ImportDetail.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\ImportDetail.cs",
@@ -714,7 +723,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "ProductImage.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\ProductImage.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\ProductImage.cs",
@@ -727,7 +736,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 28,
               "Title": "Details.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Product\\Details.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Product\\Details.cshtml",
@@ -740,7 +749,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 29,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Controllers\\HomeController.cs",
@@ -753,7 +762,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 73,
+              "DocumentIndex": 74,
               "Title": "20261129084733_FixProductRelationships.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Migrations\\20261129084733_FixProductRelationships.cs",
               "RelativeDocumentMoniker": "GentleShop\\Migrations\\20261129084733_FixProductRelationships.cs",
@@ -766,7 +775,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 34,
               "Title": "Profile.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Auth\\Profile.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Auth\\Profile.cshtml",
@@ -779,7 +788,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 36,
               "Title": "VariantController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Controllers\\VariantController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Controllers\\VariantController.cs",
@@ -792,7 +801,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 37,
               "Title": "ProductController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Controllers\\ProductController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Controllers\\ProductController.cs",
@@ -805,7 +814,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 35,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Variant\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Variant\\Index.cshtml",
@@ -814,12 +823,11 @@
               "ViewState": "AgIAAJIAAAAAAAAAAAAowKQAAABCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-11-29T07:49:59.472Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 39,
               "Title": "Supplier.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Supplier.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\Supplier.cs",
@@ -832,7 +840,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 42,
               "Title": "ApplicationDbContextModelSnapshot.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Migrations\\ApplicationDbContextModelSnapshot.cs",
               "RelativeDocumentMoniker": "GentleShop\\Migrations\\ApplicationDbContextModelSnapshot.cs",
@@ -845,7 +853,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 41,
               "Title": "20261112093031_Init.Designer.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Migrations\\20261112093031_Init.Designer.cs",
               "RelativeDocumentMoniker": "GentleShop\\Migrations\\20261112093031_Init.Designer.cs",
@@ -858,7 +866,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 40,
               "Title": "Create.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Variant\\Create.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Variant\\Create.cshtml",
@@ -867,12 +875,11 @@
               "ViewState": "AgIAAIQAAAAAAAAAAADwv44AAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-11-29T07:50:01.444Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 38,
               "Title": "InventoryIndexViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\InventoryIndexViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\InventoryIndexViewModel.cs",
@@ -885,7 +892,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 43,
               "Title": "20261112093031_Init.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Migrations\\20261112093031_Init.cs",
               "RelativeDocumentMoniker": "GentleShop\\Migrations\\20261112093031_Init.cs",
@@ -898,7 +905,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 44,
               "Title": "ImportCreateViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\ImportCreateViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\ImportCreateViewModel.cs",
@@ -911,7 +918,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 45,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Shared\\_Layout.cshtml",
@@ -924,7 +931,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 48,
               "Title": "BrandController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Controllers\\BrandController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Controllers\\BrandController.cs",
@@ -937,7 +944,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 46,
               "Title": "Register.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Auth\\Register.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Auth\\Register.cshtml",
@@ -950,7 +957,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 51,
               "Title": "RegisterViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\RegisterViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\RegisterViewModel.cs",
@@ -963,7 +970,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 47,
               "Title": "Create.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Brand\\Create.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Brand\\Create.cshtml",
@@ -976,7 +983,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 52,
               "Title": "OrderDetail.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\OrderDetail.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\OrderDetail.cs",
@@ -989,7 +996,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 53,
               "Title": "Category.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\Category.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\Category.cs",
@@ -1002,7 +1009,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 49,
               "Title": "ProductFilterViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\ProductFilterViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\ProductFilterViewModel.cs",
@@ -1015,7 +1022,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 50,
               "Title": "ProductListItemViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\ProductListItemViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\ProductListItemViewModel.cs",
@@ -1028,7 +1035,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 57,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Admin\\Views\\User\\Edit.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Admin\\Views\\User\\Edit.cshtml",
@@ -1041,7 +1048,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 59,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Product\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Product\\Index.cshtml",
@@ -1054,7 +1061,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 54,
               "Title": "Login.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\Auth\\Login.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\Auth\\Login.cshtml",
@@ -1067,7 +1074,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 55,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\ViewModels\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "GentleShop\\ViewModels\\LoginViewModel.cs",
@@ -1080,7 +1087,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 56,
               "Title": "User.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Models\\User.cs",
               "RelativeDocumentMoniker": "GentleShop\\Models\\User.cs",
@@ -1093,7 +1100,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 61,
               "Title": "Create.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Admin\\Views\\User\\Create.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Admin\\Views\\User\\Create.cshtml",
@@ -1106,7 +1113,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 58,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Category\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Category\\Index.cshtml",
@@ -1119,7 +1126,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 60,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Brand\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Brand\\Index.cshtml",
@@ -1132,7 +1139,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 62,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Admin\\Views\\User\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Admin\\Views\\User\\Index.cshtml",
@@ -1145,7 +1152,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 64,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Home\\Index.cshtml",
@@ -1158,7 +1165,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 63,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Admin\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Admin\\Views\\Home\\Index.cshtml",
@@ -1171,7 +1178,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
+              "DocumentIndex": 65,
               "Title": "style.css",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\wwwroot\\css\\style.css",
               "RelativeDocumentMoniker": "GentleShop\\wwwroot\\css\\style.css",
@@ -1184,7 +1191,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 66,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Controllers\\HomeController.cs",
@@ -1197,7 +1204,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 68,
               "Title": "Create.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Product\\Create.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Product\\Create.cshtml",
@@ -1210,7 +1217,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 67,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Product\\Edit.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Product\\Edit.cshtml",
@@ -1223,7 +1230,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 69,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Category\\Edit.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Category\\Edit.cshtml",
@@ -1236,7 +1243,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
+              "DocumentIndex": 70,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\Brand\\Edit.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\Brand\\Edit.cshtml",
@@ -1249,7 +1256,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 72,
+              "DocumentIndex": 73,
               "Title": "_ViewStart.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Views\\_ViewStart.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Views\\_ViewStart.cshtml",
@@ -1262,7 +1269,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 70,
+              "DocumentIndex": 71,
               "Title": "_ViewStart.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Employee\\Views\\_ViewStart.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Employee\\Views\\_ViewStart.cshtml",
@@ -1275,7 +1282,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 71,
+              "DocumentIndex": 72,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "D:\\Documents\\GentleShop\\GentleShop\\Areas\\Admin\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "GentleShop\\Areas\\Admin\\Views\\Shared\\_Layout.cshtml",

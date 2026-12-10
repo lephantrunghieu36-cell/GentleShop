@@ -4,7 +4,10 @@ using GentleShop.Service;
 using GentleShop.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
+using System.Web;
 
 namespace GentleShop.Controllers
 {
@@ -16,14 +19,20 @@ namespace GentleShop.Controllers
 
         private readonly MomoService _momoService;
 
+        private readonly IConfiguration _configuration;
+
+        private const string PendingPaymentSessionKey = "PendingPaymentCheckout";
+
         public OrderController(
     ApplicationDbContext context,
     MomoService momoService,
-    ILogger<OrderController> logger)
+    ILogger<OrderController> logger,
+    IConfiguration configuration)
         {
             _context = context;
             _momoService = momoService;
             _logger = logger;
+            _configuration = configuration;
         }
         private CartModel GetCart()
         {
@@ -63,10 +72,11 @@ namespace GentleShop.Controllers
                 }
             };
 
-            var userId = HttpContext.Session.GetString("UserId");
+            var customerId = HttpContext.Session.GetInt32("UserId");
 
-            if (int.TryParse(userId, out int customerId))
+            if (customerId == null)
             {
+                return RedirectToAction("Login", "Auth");
             }
 
             return View(model);
@@ -77,11 +87,9 @@ namespace GentleShop.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Checkout(CheckoutViewModel model)
         {
-            _logger.LogInformation("========== CHECKOUT START ==========");
 
             try
             {
-                // 1. Kiểm tra giỏ hàng
                 var cart = GetCart();
 
                 _logger.LogInformation(
@@ -96,7 +104,6 @@ namespace GentleShop.Controllers
                     return RedirectToAction("Index", "Cart");
                 }
 
-                // 2. Kiểm tra Session
                 var customerId = HttpContext.Session.GetInt32("UserId");
 
                 _logger.LogInformation(
@@ -113,7 +120,6 @@ namespace GentleShop.Controllers
                     return RedirectToAction("Login", "Auth");
                 }
 
-                // 3. Kiểm tra ModelState
                 if (!ModelState.IsValid)
                 {
                     var errors = ModelState
@@ -173,7 +179,6 @@ namespace GentleShop.Controllers
                     return View(model);
                 }
 
-                // 5. Tạo transaction
                 await using var transaction =
                     await _context.Database.BeginTransactionAsync();
 
@@ -193,7 +198,6 @@ namespace GentleShop.Controllers
                         "Order total: {TotalPrice}",
                         totalPrice);
 
-                    // 6. Tạo Order
                     var order = new Order
                     {
                         Code = "GS" + DateTime.Now.ToString(
@@ -253,62 +257,109 @@ namespace GentleShop.Controllers
                     _logger.LogInformation(
                         "Database transaction committed.");
 
-                    // 7. MoMo
-                    if (order.PaymentMethod == "momo")
+
+                    if (model.Order.PaymentMethod == "momo" ||
+                        model.Order.PaymentMethod == "vnpay")
                     {
-                        _logger.LogInformation(
-                            "Starting MoMo payment for order {OrderCode}",
-                            order.Code);
+                        totalPrice = 0;
+                        var pendingItems = new List<PendingPaymentItem>();
+
+                        foreach (var item in cart.Items)
+                        {
+                            if (item.Quantity <= 0)
+                            {
+                                TempData["CheckoutError"] =
+                                    "Số lượng sản phẩm không hợp lệ.";
+
+                                model.Cart = cart;
+                                return View(model);
+                            }
+
+                            var variant = variants.First(v =>
+                                v.Id == item.ProductVariantId);
+
+                            totalPrice += variant.SalePrice * item.Quantity;
+
+                            pendingItems.Add(new PendingPaymentItem
+                            {
+                                ProductVariantId = variant.Id,
+                                Quantity = item.Quantity,
+                                UnitPrice = variant.SalePrice
+                            });
+                        }
+
+                        var orderCode =
+                            "GS" + DateTime.Now.ToString("yyyyMMddHHmmssfff")
+                            + Guid.NewGuid().ToString("N")[..6];
+
+                        var pending = new PendingPaymentCheckout
+                        {
+                            OrderCode = orderCode,
+                            CustomerId = customerId.Value,
+
+                            FullName = model.Order.FullName.Trim(),
+                            Phone = model.Order.Phone.Trim(),
+                            Address = model.Order.Address?.Trim(),
+                            Note = model.Order.Note?.Trim(),
+
+                            TotalPrice = totalPrice,
+                            PaymentMethod = model.Order.PaymentMethod,
+
+                            Items = pendingItems
+                        };
+
+                        HttpContext.Session.SetString(
+                            PendingPaymentSessionKey,
+                            JsonSerializer.Serialize(pending));
 
                         try
                         {
-                            var momoResult = await _momoService.CreatePayment(
-                                order.Code,
-                                (long)order.TotalPrice);
-
-                            _logger.LogInformation(
-                                "MoMo response: {Response}",
-                                momoResult.ToString());
-
-                            if (momoResult.TryGetProperty(
-                                "resultCode", out var resultCode) &&
-                                resultCode.GetInt32() == 0 &&
-                                momoResult.TryGetProperty(
-                                "payUrl", out var payUrl))
+                            if (pending.PaymentMethod == "momo")
                             {
-                                SaveCart(new CartModel());
+                                var momoResult = await _momoService.CreatePayment(
+                                    pending.OrderCode,
+                                    (long)pending.TotalPrice);
 
-                                _logger.LogInformation(
-                                    "Redirecting to MoMo payment URL.");
+                                if (momoResult.TryGetProperty(
+                                        "resultCode", out var resultCode) &&
+                                    resultCode.GetInt32() == 0 &&
+                                    momoResult.TryGetProperty(
+                                        "payUrl", out var payUrl))
+                                {
+                                    return Redirect(payUrl.GetString()!);
+                                }
 
-                                return Redirect(payUrl.GetString()!);
+                                throw new InvalidOperationException(
+                                    "MoMo không thể khởi tạo giao dịch.");
                             }
 
-                            _logger.LogWarning(
-                                "MoMo payment creation failed.");
+                            if (pending.PaymentMethod == "vnpay")
+                            {
+                                var paymentUrl = GenerateVNPayUrl(
+                                    pending.OrderCode,
+                                    pending.TotalPrice);
 
-                            TempData["CheckoutError"] =
-                                "Không thể tạo thanh toán MoMo. Vui lòng thử lại.";
-
-                            return RedirectToAction(
-                                nameof(CheckoutSuccess),
-                                new { id = order.Id });
+                                return Redirect(paymentUrl);
+                            }
                         }
                         catch (Exception ex)
                         {
                             _logger.LogError(
                                 ex,
-                                "MoMo payment exception for order {OrderCode}",
-                                order.Code);
+                                "Không thể khởi tạo thanh toán {PaymentMethod}",
+                                pending.PaymentMethod);
+
+                            HttpContext.Session.Remove(PendingPaymentSessionKey);
 
                             TempData["CheckoutError"] =
-                                "Không thể kết nối MoMo. Đơn hàng đã được tạo nhưng chưa thanh toán.";
+                                "Không thể khởi tạo thanh toán. Vui lòng thử lại.";
 
-                            return RedirectToAction(
-                                nameof(CheckoutSuccess),
-                                new { id = order.Id });
+                            model.Cart = cart;
+                            return View(model);
                         }
                     }
+
+
 
                     // 8. COD
                     SaveCart(new CartModel());
@@ -377,32 +428,328 @@ namespace GentleShop.Controllers
             return View(order);
         }
 
+
         [HttpGet]
         public async Task<IActionResult> MomoReturn()
         {
-            var resultCode = Request.Query["resultCode"].ToString();
-            var orderCode = Request.Query["orderId"].ToString();
-
-            var order = await _context.Orders
-                .FirstOrDefaultAsync(o => o.Code == orderCode);
-
-            if (order == null)
-                return NotFound();
-
-            if (resultCode == "0")
+            try
             {
+                var orderCode = Request.Query["orderId"].ToString();
+                var resultCode = Request.Query["resultCode"].ToString();
+
+                if (resultCode != "0")
+                {
+                    HttpContext.Session.Remove(PendingPaymentSessionKey);
+
+                    TempData["CheckoutError"] =
+                        "Thanh toán MoMo không thành công. Bạn có thể thử lại.";
+
+                    return RedirectToAction(nameof(Checkout));
+                }
+
+                var pendingJson = HttpContext.Session.GetString(
+                    PendingPaymentSessionKey);
+
+                if (string.IsNullOrEmpty(pendingJson))
+                    return BadRequest("Không tìm thấy thông tin thanh toán.");
+
+                var pending =
+                    JsonSerializer.Deserialize<PendingPaymentCheckout>(
+                        pendingJson);
+
+                if (pending == null ||
+                    pending.PaymentMethod != "momo" ||
+                    pending.OrderCode != orderCode)
+                {
+                    return BadRequest("Thông tin đơn hàng không hợp lệ.");
+                }
+
+                if (!long.TryParse(
+                    Request.Query["amount"],
+                    out var receivedAmount) ||
+                    receivedAmount != decimal.ToInt64(
+                        Math.Round(pending.TotalPrice, 0)))
+                {
+                    return BadRequest("Số tiền thanh toán không khớp.");
+                }
+
+                var order = await CreateOrderFromPendingPayment(pending);
+
+                SaveCart(new CartModel());
+                HttpContext.Session.Remove(PendingPaymentSessionKey);
+
                 TempData["OrderSuccess"] =
-                    "MoMo đã xử lý yêu cầu thanh toán. Đang xác nhận giao dịch.";
+                    "Thanh toán MoMo thành công! Đơn hàng đã được tạo.";
+
+                return RedirectToAction(
+                    nameof(CheckoutSuccess),
+                    new { id = order.Id });
             }
-            else
+            catch (Exception ex)
             {
-                TempData["CheckoutError"] =
-                    "Thanh toán MoMo chưa thành công. Vui lòng thử lại!";
+                _logger.LogError(ex, "MoMo return processing failed.");
+                return RedirectToAction("Index", "Home");
+            }
+        }
+
+        private string GenerateVNPayUrl(
+            string orderCode,
+            decimal totalPrice)
+        {
+            var tmnCode = _configuration["VnPay:TmnCode"];
+            var secretKey = _configuration["VnPay:HashSecret"];
+            var paymentUrl = _configuration["VnPay:PaymentUrl"];
+
+            if (string.IsNullOrWhiteSpace(tmnCode) ||
+                string.IsNullOrWhiteSpace(secretKey) ||
+                string.IsNullOrWhiteSpace(paymentUrl))
+            {
+                throw new InvalidOperationException(
+                    "VNPay configuration is missing.");
             }
 
-            return RedirectToAction(
-                nameof(CheckoutSuccess),
-                new { id = order.Id });
+            var amount = decimal.ToInt64(
+                Math.Round(totalPrice * 100m, 0));
+
+            var now = DateTime.UtcNow.AddHours(7);
+
+            var parameters = new SortedDictionary<string, string>(
+                StringComparer.Ordinal)
+            {
+                ["vnp_Version"] = "2.1.0",
+                ["vnp_Command"] = "pay",
+                ["vnp_TmnCode"] = tmnCode,
+                ["vnp_Amount"] = amount.ToString(),
+                ["vnp_CurrCode"] = "VND",
+                ["vnp_BankCode"] = "NCB",
+                ["vnp_TxnRef"] = orderCode,
+                ["vnp_OrderInfo"] = "Thanh toan don hang: " + orderCode,
+                ["vnp_OrderType"] = "other",
+                ["vnp_Locale"] = "vn",
+                ["vnp_ReturnUrl"] = Url.Action(
+                    nameof(VnPayReturn),
+                    "Order",
+                    null,
+                    Request.Scheme)!,
+                ["vnp_IpAddr"] = GetClientIpAddress(),
+                ["vnp_CreateDate"] = now.ToString("yyyyMMddHHmmss"),
+                ["vnp_ExpireDate"] = now.AddMinutes(15)
+                    .ToString("yyyyMMddHHmmss")
+            };
+
+            var hashData = BuildVNPayQuery(parameters);
+            var secureHash = HmacSHA512(secretKey, hashData);
+            var queryString = BuildVNPayQuery(parameters);
+
+            return paymentUrl + "?" + queryString
+                + "&vnp_SecureHash=" + secureHash;
         }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> VnPayReturn()
+        {
+            try
+            {
+                var orderCode = Request.Query["vnp_TxnRef"].ToString();
+                var responseCode = Request.Query["vnp_ResponseCode"].ToString();
+                var transactionStatus =
+                    Request.Query["vnp_TransactionStatus"].ToString();
+
+                if (responseCode != "00" || transactionStatus != "00")
+                {
+                    HttpContext.Session.Remove(PendingPaymentSessionKey);
+
+                    TempData["CheckoutError"] =
+                        "Thanh toán VNPay không thành công. Bạn có thể thử lại.";
+
+                    return RedirectToAction(nameof(Checkout));
+                }
+
+                var pendingJson = HttpContext.Session.GetString(
+                    PendingPaymentSessionKey);
+
+                if (string.IsNullOrEmpty(pendingJson))
+                    return BadRequest("Không tìm thấy thông tin thanh toán.");
+
+                var pending =
+                    JsonSerializer.Deserialize<PendingPaymentCheckout>(
+                        pendingJson);
+
+                if (pending == null ||
+                    pending.PaymentMethod != "vnpay" ||
+                    pending.OrderCode != orderCode)
+                {
+                    return BadRequest("Thông tin đơn hàng không hợp lệ.");
+                }
+
+                if (!long.TryParse(
+                    Request.Query["vnp_Amount"],
+                    out var receivedAmount))
+                {
+                    return BadRequest("Số tiền thanh toán không hợp lệ.");
+                }
+
+                var expectedAmount = decimal.ToInt64(
+                    Math.Round(pending.TotalPrice * 100m, 0));
+
+                if (receivedAmount != expectedAmount)
+                    return BadRequest("Số tiền thanh toán không khớp.");
+
+                var order = await CreateOrderFromPendingPayment(pending);
+
+                SaveCart(new CartModel());
+                HttpContext.Session.Remove(PendingPaymentSessionKey);
+
+                TempData["OrderSuccess"] =
+                    "Thanh toán VNPay thành công! Đơn hàng đã được tạo.";
+
+                return RedirectToAction(
+                    nameof(CheckoutSuccess),
+                    new { id = order.Id });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "VNPay return processing failed.");
+
+                TempData["CheckoutError"] =
+                    "Không thể xác nhận thanh toán hoặc tạo đơn hàng. Vui lòng liên hệ hỗ trợ.";
+
+                return RedirectToAction(nameof(Checkout));
+            }
+        }
+
+
+        private async Task<Order> CreateOrderFromPendingPayment(
+            PendingPaymentCheckout pending)
+        {
+            var variantIds = pending.Items
+                .Select(x => x.ProductVariantId)
+                .Distinct()
+                .ToList();
+
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync();
+
+            var variants = await _context.ProductVariants
+                .Include(v => v.Product)
+                .Where(v => variantIds.Contains(v.Id))
+                .ToListAsync();
+
+            if (variants.Count != variantIds.Count)
+                throw new InvalidOperationException(
+                    "Một số sản phẩm không còn tồn tại.");
+
+            if (variants.Any(v =>
+                v.Status != "available" ||
+                v.Product == null ||
+                v.Product.Status != "active"))
+            {
+                throw new InvalidOperationException(
+                    "Một số sản phẩm đã được đặt bởi khách hàng khác.");
+            }
+
+            if (pending.Items.Any(x => x.Quantity <= 0))
+                throw new InvalidOperationException("Số lượng sản phẩm không hợp lệ.");
+
+            var currentTotal = pending.Items.Sum(item =>
+            {
+                var variant = variants.First(v =>
+                    v.Id == item.ProductVariantId);
+
+                return variant.SalePrice * item.Quantity;
+            });
+
+            if (currentTotal != pending.TotalPrice)
+                throw new InvalidOperationException(
+                    "Giá trị đơn hàng đã thay đổi.");
+
+            var existingOrder = await _context.Orders
+                .FirstOrDefaultAsync(o => o.Code == pending.OrderCode);
+
+            if (existingOrder != null)
+            {
+                await transaction.RollbackAsync();
+                return existingOrder;
+            }
+
+            var order = new Order
+            {
+                Code = pending.OrderCode,
+                CustomerId = pending.CustomerId,
+
+                FullName = pending.FullName,
+                Phone = pending.Phone,
+                Address = pending.Address,
+                Note = pending.Note,
+
+                TotalPrice = pending.TotalPrice,
+                PaymentMethod = pending.PaymentMethod,
+                PaymentStatus = "paid",
+                Status = "pending",
+
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now,
+
+                OrderDetails = new List<OrderDetail>()
+            };
+
+            foreach (var item in pending.Items)
+            {
+                var variant = variants.First(v =>
+                    v.Id == item.ProductVariantId);
+
+                order.OrderDetails.Add(new OrderDetail
+                {
+                    ProductVariantId = variant.Id,
+                    Imei = variant.Imei,
+                    Subtotal = item.UnitPrice * item.Quantity,
+                    WarrantyStart = variant.WarrantyStart,
+                    WarrantyEnd = variant.WarrantyEnd,
+                    Status = "normal"
+                });
+
+                variant.Status = "reserved";
+            }
+
+            _context.Orders.Add(order);
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return order;
+        }
+
+        private string BuildVNPayQuery(
+            SortedDictionary<string, string> parameters)
+        {
+            return string.Join("&",
+                parameters
+                    .Where(x => !string.IsNullOrEmpty(x.Value))
+                    .Select(x =>
+                        HttpUtility.UrlEncode(x.Key, Encoding.UTF8)
+                        + "="
+                        + HttpUtility.UrlEncode(x.Value, Encoding.UTF8)));
+        }
+
+        private string HmacSHA512(string key, string data)
+        {
+            var keyBytes = Encoding.UTF8.GetBytes(key);
+            var dataBytes = Encoding.UTF8.GetBytes(data);
+
+            using var hmac = new HMACSHA512(keyBytes);
+
+            var hash = hmac.ComputeHash(dataBytes);
+
+            return Convert.ToHexString(hash).ToLowerInvariant();
+        }
+
+        private string GetClientIpAddress()
+        {
+            return HttpContext.Connection.RemoteIpAddress?.ToString()
+                   ?? "127.0.0.1";
+        }
+
     }
 }
