@@ -258,7 +258,12 @@
                         <ul class="submenu">
                             <li>
                                 <a asp-area="Employee" asp-controller="Variant" asp-action="Index">
-                                    Danh sách
+                                    Tồn kho
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-area="Employee" asp-controller="Variant" asp-action="List">
+                                    Tra cứu phiếu nhập
                                 </a>
                             </li>
                             <li>
@@ -282,6 +287,79 @@
                             </li>
                         </ul>
                     </li>
+
+                    <li class="dropdown">
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon bi bi-ticket-perforated"></span>
+                            <span class="mtext">Quản lý voucher</span>
+                        </a>
+                        <ul class="submenu">
+                            <li>
+                                <a asp-area="Employee" asp-controller="Voucher" asp-action="Index">
+                                    Danh sách
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-area="Employee" asp-controller="Voucher" asp-action="Create">
+                                    Thêm mới
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon bi bi-journal-text"></span>
+                            <span class="mtext">Quản lý blog</span>
+                        </a>
+                        <ul class="submenu">
+                            <li>
+                                <a asp-area="Employee" asp-controller="Blog" asp-action="Index">
+                                    Danh sách
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-area="Employee" asp-controller="Blog" asp-action="Create">
+                                    Thêm mới
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon bi bi-images"></span>
+                            <span class="mtext">Quản lý banner</span>
+                        </a>
+                        <ul class="submenu">
+                            <li>
+                                <a asp-area="Employee" asp-controller="Banner" asp-action="Index">
+                                    Danh sách
+                                </a>
+                            </li>
+                            <li>
+                                <a asp-area="Employee" asp-controller="Banner" asp-action="Create">
+                                    Thêm mới
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="javascript:;" class="dropdown-toggle">
+                            <span class="micon bi bi-chat-square-text"></span>
+                            <span class="mtext">Quản lý bình luận</span>
+                        </a>
+                        <ul class="submenu">
+                            <li>
+                                <a asp-area="Employee" asp-controller="Review" asp-action="Index">
+                                    Danh sách
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    
                 </ul>
             </div>
         </div>

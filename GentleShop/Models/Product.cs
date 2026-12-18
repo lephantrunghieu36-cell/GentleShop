@@ -57,5 +57,7 @@ namespace GentleShop.Models
 
         public ICollection<ProductVariant> ProductVariants { get; set; }
             = new List<ProductVariant>();
+
+        public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }
 }

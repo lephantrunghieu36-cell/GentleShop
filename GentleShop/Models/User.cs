@@ -32,5 +32,13 @@ namespace GentleShop.Models
         public bool Status { get; set; } = true;
 
         public string Password { get; set; } = string.Empty;
+
+        public ICollection<Banner> Banners { get; set; }
+    = new List<Banner>();
+
+        public ICollection<Blog> Blogs { get; set; }
+            = new List<Blog>();
+
+        public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }
 }

@@ -24,6 +24,9 @@ public partial class ApplicationDbContext : DbContext
 
     public DbSet<Voucher> Vouchers => Set<Voucher>();
     public DbSet<User> Users => Set<User>();
+    public DbSet<Blog> Blogs => Set<Blog>();
+    public DbSet<Banner> Banners => Set<Banner>();
+    public DbSet<Review> Reviews => Set<Review>();
 
     public ApplicationDbContext()
     {
@@ -134,6 +137,31 @@ public partial class ApplicationDbContext : DbContext
             .WithMany(pv => pv.OrderDetails)
             .HasForeignKey(od => od.ProductVariantId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Banner>()
+    .HasOne(b => b.Employee)
+    .WithMany(u => u.Banners)
+    .HasForeignKey(b => b.EmployeeId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Blog>()
+            .HasOne(b => b.Employee)
+            .WithMany(u => u.Blogs)
+            .HasForeignKey(b => b.EmployeeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Review>()
+    .HasOne(r => r.Product)
+    .WithMany(p => p.Reviews)
+    .HasForeignKey(r => r.ProductId)
+    .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Review>()
+            .HasOne(r => r.Customer)
+            .WithMany(u => u.Reviews)
+            .HasForeignKey(r => r.CustomerId)
+            .OnDelete(DeleteBehavior.Restrict);
+
 
         OnModelCreatingPartial(modelBuilder);
     }

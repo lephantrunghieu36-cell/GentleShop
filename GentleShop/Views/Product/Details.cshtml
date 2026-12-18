@@ -326,6 +326,131 @@
         </div>
     }
 
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 mt-7">
+
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-900">
+                    Đánh giá sản phẩm
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    Chia sẻ trải nghiệm của bạn về sản phẩm này
+                </p>
+            </div>
+
+            <div class="text-right">
+                <div class="text-2xl font-extrabold text-slate-900">
+                    @Model.RatingAvg.ToString("0.0")
+                    <span class="text-amber-400 text-lg">★</span>
+                </div>
+                <p class="text-xs text-slate-400">
+                    @Model.RatingCount đánh giá
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="bg-slate-50 rounded-2xl p-5">
+                <h3 class="font-bold text-slate-900 mb-4">
+                    Đánh giá của khách hàng
+                </h3>
+
+                <div class="flex items-center gap-2 mb-3">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <i class="fa fa-star text-amber-400 text-lg"></i>
+                    }
+                    <span class="text-xs text-slate-500 ml-2">
+                        Đánh giá trung bình
+                    </span>
+                </div>
+
+                <div class="text-sm text-slate-600">
+                    Sản phẩm đã nhận được
+                    <strong class="text-slate-900">@Model.RatingCount</strong>
+                    lượt đánh giá.
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-slate-900 mb-4">
+                    Viết đánh giá của bạn
+                </h3>
+
+                <form asp-controller="Product"
+                      asp-action="SubmitReview"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="productId" value="@Model.Id" />
+
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Mức độ hài lòng
+                    </label>
+
+                    <div class="flex items-center gap-2 mb-5" id="ratingStars">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <button type="button"
+                                    class="rating-star text-2xl text-slate-300 hover:text-amber-400 transition"
+                                    data-rating="@i">
+                                ★
+                            </button>
+                        }
+                    </div>
+
+                    <input type="hidden" name="rating" id="ratingValue" value="5" />
+
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Nội dung đánh giá
+                    </label>
+
+                    <textarea name="content"
+                              rows="5"
+                              required
+                              maxlength="1000"
+                              placeholder="Hãy chia sẻ cảm nhận của bạn về sản phẩm..."
+                              class="w-full border border-slate-200 rounded-xl p-4 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 resize-none"></textarea>
+
+                    <button type="submit"
+                            class="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa fa-paper-plane"></i>
+                        Gửi đánh giá
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const stars = document.querySelectorAll(".rating-star");
+            const ratingValue = document.getElementById("ratingValue");
+
+            function updateStars(rating) {
+                stars.forEach(star => {
+                    const active = Number(star.dataset.rating) <= rating;
+                    star.classList.toggle("text-amber-400", active);
+                    star.classList.toggle("text-slate-300", !active);
+                });
+            }
+
+            stars.forEach(star => {
+                star.addEventListener("click", function() {
+                    const rating = Number(this.dataset.rating);
+                    ratingValue.value = rating;
+                    updateStars(rating);
+                });
+            });
+
+            updateStars(5);
+        });
+    </script>
+
 </div>
 
 <script>
