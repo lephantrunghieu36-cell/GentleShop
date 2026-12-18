@@ -183,9 +183,158 @@ namespace GentleShop.Controllers
             await _context.SaveChangesAsync();
 
             TempData["SuccessMessage"] =
-                "Đăng ký tài khoản thành công! Vui lòng đăng nhập.";
+                "Đăng ký tài khoản thành công! Vui lòng đăng nhập!";
 
             return RedirectToAction("Login", "Auth");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Profile()
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Auth");
+            }
+
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId.Value);
+
+            if (user == null)
+            {
+                HttpContext.Session.Clear();
+                return RedirectToAction("Login", "Auth");
+            }
+
+            var model = new ProfileViewModel
+            {
+                FullName = user.FullName,
+                Email = user.Email,
+                Phone = user.Phone,
+                Address = user.Address
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Profile(ProfileViewModel model)
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Auth");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId.Value);
+
+            if (user == null)
+            {
+                HttpContext.Session.Clear();
+                return RedirectToAction("Login", "Auth");
+            }
+
+            string email = model.Email.Trim();
+
+            bool emailExists = await _context.Users
+                .AnyAsync(u => u.Email == email && u.Id != userId.Value);
+
+            if (emailExists)
+            {
+                ModelState.AddModelError(
+                    nameof(model.Email),
+                    "Email này đã được sử dụng bởi tài khoản khác."
+                );
+
+                return View(model);
+            }
+
+            user.FullName = model.FullName.Trim();
+            user.Email = email;
+            user.Phone = model.Phone?.Trim();
+            user.Address = model.Address?.Trim();
+
+            await _context.SaveChangesAsync();
+
+            HttpContext.Session.SetString("FullName", user.FullName);
+            HttpContext.Session.SetString("Email", user.Email);
+
+            TempData["SuccessMessage"] = "Cập nhật thông tin cá nhân thành công!";
+
+            return RedirectToAction(nameof(Profile));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Auth");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                TempData["PasswordError"] =
+                    ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage)
+                        .FirstOrDefault() ?? "Thông tin mật khẩu không hợp lệ.";
+
+                return RedirectToAction(nameof(Profile));
+            }
+
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId.Value);
+
+            if (user == null)
+            {
+                HttpContext.Session.Clear();
+                return RedirectToAction("Login", "Auth");
+            }
+
+            bool isCurrentPasswordValid = BCrypt.Net.BCrypt.Verify(
+                model.CurrentPassword,
+                user.Password
+            );
+
+            if (!isCurrentPasswordValid)
+            {
+                TempData["PasswordError"] = "Mật khẩu hiện tại không chính xác.";
+                return RedirectToAction(nameof(Profile));
+            }
+
+            bool isSamePassword = BCrypt.Net.BCrypt.Verify(
+                model.NewPassword,
+                user.Password
+            );
+
+            if (isSamePassword)
+            {
+                TempData["PasswordError"] =
+                    "Mật khẩu mới phải khác mật khẩu hiện tại.";
+
+                return RedirectToAction(nameof(Profile));
+            }
+
+            user.Password = BCrypt.Net.BCrypt.HashPassword(model.NewPassword);
+
+            await _context.SaveChangesAsync();
+
+            TempData["PasswordSuccess"] = "Đổi mật khẩu thành công!";
+
+            return RedirectToAction(nameof(Profile));
         }
 
         [HttpPost]

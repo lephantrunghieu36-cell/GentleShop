@@ -21,7 +21,8 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-white">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
-                <a href="index.html" class="flex items-center gap-2 cursor-pointer group shrink-0 select-none no-underline">
+                <a asp-controller="Home"
+                   asp-action="Index" class="flex items-center gap-2 cursor-pointer group shrink-0 select-none no-underline">
                     <div class="px-3 py-1.5 bg-red-600 group-hover:bg-red-700 rounded-lg text-white font-extrabold text-lg tracking-tight transition-colors">
                         GS
                     </div>
@@ -167,7 +168,8 @@
                 <div class="flex items-center justify-between h-11 sm:h-12">
                     <div class="flex items-center gap-6 lg:gap-8 text-xs sm:text-sm font-bold overflow-x-auto no-scrollbar">
                         <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-slate-700 uppercase tracking-wide">
-                            <a href="index.html" class="text-red-600 transition-colors cursor-pointer py-1 no-underline">Trang chủ</a>
+                            <a asp-controller="Home"
+                               asp-action="Index" class="text-red-600 transition-colors cursor-pointer py-1 no-underline">Trang chủ</a>
                             <a asp-controller="Product"
                                asp-action="Index" class="hover:text-red-600 transition-colors cursor-pointer py-1 no-underline">
                                 Sản
@@ -200,7 +202,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
                 <div>
-                    <a href="index.html" class="flex items-center gap-2 mb-4 cursor-pointer select-none no-underline">
+                    <a asp-controller="Home"
+                       asp-action="Index" class="flex items-center gap-2 mb-4 cursor-pointer select-none no-underline">
                         <div class="px-2.5 py-1 bg-red-600 rounded-lg text-white font-extrabold text-base">TS</div>
                         <span class="text-lg font-bold text-white">GentleShop</span>
                     </a>
@@ -259,17 +262,15 @@
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <p>&copy; 2026 GentleShop Vietnam. Bảo lưu mọi quyền.</p>
             <div class="flex items-center gap-5">
-                <a href="index.html" class="hover:text-slate-300 no-underline">Trang chủ</a>
+                <a asp-controller="Home"
+                   asp-action="Index" class="hover:text-slate-300 no-underline">Trang chủ</a>
                 <a asp-controller="Product"
                    asp-action="Index" class="hover:text-slate-300 no-underline">Sản phẩm</a>
             </div>
         </div>
     </div>
 </footer>
-<!-- Floating Inventory Chatbot Widget -->
 <div id="inventory-chatbot-widget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
-
-    <!-- Chat Drawer / Panel -->
     <div id="chatbot-panel"
          class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-[400px] bg-white rounded-2xl border border-slate-200/90 shadow-2xl overflow-hidden flex flex-col transition-all duration-200">
 

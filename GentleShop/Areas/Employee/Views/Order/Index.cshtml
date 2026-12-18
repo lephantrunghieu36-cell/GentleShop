@@ -1,0 +1,397 @@
+﻿@model IEnumerable<GentleShop.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+
+    var currentStatus = ViewBag.Status as string ?? "";
+    var currentPayment = ViewBag.PaymentMethod as string ?? "";
+    var currentPaymentStatus = ViewBag.PaymentStatus as string ?? "";
+    var keyword = ViewBag.Keyword as string ?? "";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Quản lý đơn hàng</h4>
+                    </div>
+
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Employee"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active">
+                                Đơn hàng
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="row pb-10">
+
+            <div class="col-xl-3 col-lg-6 col-md-6 mb-20">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <div class="progress-data">
+                            <i class="dw dw-shopping-cart"
+                               style="font-size:35px;color:#1b00ff;"></i>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0">
+                                @ViewBag.TotalOrders
+                            </div>
+                            <div class="weight-600 font-14">
+                                Tổng đơn hàng
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-6 col-md-6 mb-20">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <div class="progress-data">
+                            <i class="dw dw-hourglass"
+                               style="font-size:35px;color:#ffc107;"></i>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0">
+                                @ViewBag.PendingOrders
+                            </div>
+                            <div class="weight-600 font-14">
+                                Chờ xử lý
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-6 col-md-6 mb-20">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <div class="progress-data">
+                            <i class="dw dw-delivery"
+                               style="font-size:35px;color:#17a2b8;"></i>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0">
+                                @ViewBag.ShippingOrders
+                            </div>
+                            <div class="weight-600 font-14">
+                                Đang giao hàng
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-6 col-md-6 mb-20">
+                <div class="card-box height-100-p widget-style1">
+                    <div class="d-flex flex-wrap align-items-center">
+                        <div class="progress-data">
+                            <i class="dw dw-check"
+                               style="font-size:35px;color:#28a745;"></i>
+                        </div>
+                        <div class="widget-data">
+                            <div class="h4 mb-0">
+                                @ViewBag.CompletedOrders
+                            </div>
+                            <div class="weight-600 font-14">
+                                Hoàn tất
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FILTER -->
+        <div class="card-box mb-30">
+            <div class="pd-20">
+                <h4 class="text-blue h4">Tìm kiếm và lọc đơn hàng</h4>
+            </div>
+
+            <div class="pd-20 pt-0">
+                <form asp-area="Employee"
+                      asp-controller="Order"
+                      asp-action="Index"
+                      method="get">
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <label>Từ khóa</label>
+                            <input type="text"
+                                   name="keyword"
+                                   value="@keyword"
+                                   class="form-control"
+                                   placeholder="Mã đơn, tên khách hàng, số điện thoại..." />
+                        </div>
+
+                        <div class="col-md-2 mb-3">
+                            <label>Trạng thái đơn hàng</label>
+                            <select name="status" class="form-control">
+                                <option value="">Tất cả</option>
+                                <option value="pending" selected="@(currentStatus == "pending")">
+                                    Chờ xử lý
+                                </option>
+                                <option value="confirmed" selected="@(currentStatus == "confirmed")">
+                                    Đã xác nhận
+                                </option>
+                                <option value="shipping" selected="@(currentStatus == "shipping")">
+                                    Đang giao
+                                </option>
+                                <option value="completed" selected="@(currentStatus == "completed")">
+                                    Hoàn tất
+                                </option>
+                                <option value="cancelled" selected="@(currentStatus == "cancelled")">
+                                    Đã hủy
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 mb-3">
+                            <label>Thanh toán</label>
+                            <select name="paymentMethod" class="form-control">
+                                <option value="">Tất cả</option>
+                                <option value="cod" selected="@(currentPayment == "cod")">
+                                    COD
+                                </option>
+                                <option value="momo" selected="@(currentPayment == "momo")">
+                                    MoMo
+                                </option>
+                                <option value="vnpay" selected="@(currentPayment == "vnpay")">
+                                    VNPay
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 mb-3">
+                            <label>Trạng thái thanh toán</label>
+                            <select name="paymentStatus" class="form-control">
+                                <option value="">Tất cả</option>
+                                <option value="pending" selected="@(currentPaymentStatus == "pending")">
+                                    Chưa thanh toán
+                                </option>
+                                <option value="paid" selected="@(currentPaymentStatus == "paid")">
+                                    Đã thanh toán
+                                </option>
+                                <option value="failed" selected="@(currentPaymentStatus == "failed")">
+                                    Thất bại
+                                </option>
+                                <option value="refunded" selected="@(currentPaymentStatus == "refunded")">
+                                    Đã hoàn tiền
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2 mb-3 d-flex align-items-end">
+                            <button type="submit"
+                                    class="btn btn-primary btn-block">
+                                <i class="fa fa-search"></i>
+                                Tìm kiếm
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <a asp-area="Employee"
+                       asp-controller="Order"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary btn-sm">
+                        <i class="fa fa-refresh"></i>
+                        Xóa bộ lọc
+                    </a>
+                </form>
+            </div>
+        </div>
+
+        <!-- ORDER TABLE -->
+        <div class="card-box mb-30">
+
+            <div class="pd-20">
+                <h4 class="text-blue h4">Danh sách đơn hàng</h4>
+                <p class="mb-0">
+                    Theo dõi và quản lý các đơn hàng của khách hàng.
+                </p>
+            </div>
+
+            <div class="pb-20">
+                <table class="data-table table stripe hover nowrap">
+                    <thead>
+                        <tr>
+                            <th class="table-plus">STT</th>
+                            <th>Mã đơn hàng</th>
+                            <th>Khách hàng</th>
+                            <th>Điện thoại</th>
+                            <th>Tổng tiền</th>
+                            <th>Thanh toán</th>
+                            <th>Trạng thái thanh toán</th>
+                            <th>Trạng thái đơn</th>
+                            <th>Ngày đặt</th>
+                            <th class="datatable-nosort">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @{
+                            int index = 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            var status = item.Status?.ToLower() ?? "pending";
+                            var paymentStatus = item.PaymentStatus?.ToLower() ?? "pending";
+
+                            var statusLabel = status switch
+                            {
+                                "confirmed" => "Đã xác nhận",
+                                "shipping" => "Đang giao",
+                                "completed" or "delivered" => "Hoàn tất",
+                                "cancelled" => "Đã hủy",
+                                _ => "Chờ xử lý"
+                            };
+
+                            var statusClass = status switch
+                            {
+                                "confirmed" => "badge-info",
+                                "shipping" => "badge-primary",
+                                "completed" or "delivered" => "badge-success",
+                                "cancelled" => "badge-danger",
+                                _ => "badge-warning"
+                            };
+
+                            var paymentLabel = item.PaymentMethod?.ToLower() switch
+                            {
+                                "momo" => "MoMo",
+                                "vnpay" => "VNPay",
+                                "cod" => "COD",
+                                _ => "Không xác định"
+                            };
+
+                            var paymentLabelStatus = paymentStatus switch
+                            {
+                                "paid" => "Đã thanh toán",
+                                "failed" => "Thất bại",
+                                "refunded" => "Đã hoàn tiền",
+                                _ => "Chưa thanh toán"
+                            };
+
+                            var paymentClass = paymentStatus switch
+                            {
+                                "paid" => "badge-success",
+                                "failed" => "badge-danger",
+                                "refunded" => "badge-secondary",
+                                _ => "badge-warning"
+                            };
+
+                            <tr>
+                                <td class="table-plus">@index</td>
+
+                                <td>
+                                    <strong class="text-primary">
+                                        #@item.Code
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <strong>@item.FullName</strong>
+                                </td>
+
+                                <td>@item.Phone</td>
+
+                                <td>
+                                    <strong class="text-danger">
+                                        @item.TotalPrice.ToString("N0")đ
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <span class="badge badge-light">
+                                        @paymentLabel
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge @paymentClass">
+                                        @paymentLabelStatus
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge @statusClass">
+                                        @statusLabel
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @item.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    <a asp-area="Employee"
+                                       asp-controller="Order"
+                                       asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-info btn-sm"
+                                       title="Chi tiết">
+                                        <i class="dw dw-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+
+                            index++;
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="10"
+                                    class="text-center text-muted py-4">
+                                    <i class="dw dw-shopping-cart"
+                                       style="font-size:35px;"></i>
+
+                                    <p class="mt-2 mb-0">
+                                        Không tìm thấy
+                                    </p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>

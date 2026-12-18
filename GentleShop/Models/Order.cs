@@ -24,7 +24,7 @@ namespace GentleShop.Models
 
         [Required]
         [StringLength(20)]
-        public string PaymentStatus { get; set; } = "pending";
+        public string PaymentStatus { get; set; } = "pending"; // cod => pending 
 
         [Required]
         [StringLength(30)]

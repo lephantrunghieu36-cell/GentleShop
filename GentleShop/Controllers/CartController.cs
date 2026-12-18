@@ -77,7 +77,7 @@ namespace GentleShop.Controllers
 
                 SaveCart(cart);
 
-                TempData["CartSuccess"] = "Đã thêm sản phẩm vào giỏ hàng.";
+                TempData["CartSuccess"] = "Đã thêm sản phẩm vào giỏ hàng!";
             }
 
             return RedirectToAction(
