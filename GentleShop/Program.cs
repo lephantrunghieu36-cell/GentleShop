@@ -17,8 +17,12 @@ builder.Services.AddAntiforgery(options =>
 });
 
 builder.Services.AddDistributedMemoryCache();
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpClient<MomoService>();
-builder.Services.AddHttpClient<ChatbotService>();
+builder.Services.AddScoped<VNPayService>();
+builder.Services.AddHttpClient();
+
+builder.Services.AddScoped<ChatbotService>();
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(60);

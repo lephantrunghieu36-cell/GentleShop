@@ -18,6 +18,7 @@ namespace GentleShop.Controllers
         private const string CartSessionKey = "Cart";
 
         private readonly MomoService _momoService;
+        private readonly VNPayService _vnpayService;
 
         private readonly IConfiguration _configuration;
 
@@ -26,11 +27,13 @@ namespace GentleShop.Controllers
         public OrderController(
     ApplicationDbContext context,
     MomoService momoService,
+    VNPayService vnpayService,
     ILogger<OrderController> logger,
     IConfiguration configuration)
         {
             _context = context;
             _momoService = momoService;
+            _vnpayService = vnpayService;
             _logger = logger;
             _configuration = configuration;
         }
@@ -233,24 +236,15 @@ namespace GentleShop.Controllers
 
                         if (pending.PaymentMethod == "vnpay")
                         {
-                            var paymentUrl = GenerateVNPayUrl(
+                            var paymentUrl = _vnpayService.GenerateVNPayUrl(
                                 pending.OrderCode,
                                 pending.TotalPrice);
-
-                            _logger.LogInformation(
-                                "VNPay payment created. OrderCode: {OrderCode}",
-                                pending.OrderCode);
 
                             return Redirect(paymentUrl);
                         }
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogError(
-                            ex,
-                            "Không thể khởi tạo thanh toán {PaymentMethod}",
-                            pending.PaymentMethod);
-
                         HttpContext.Session.Remove(PendingPaymentSessionKey);
 
                         TempData["CheckoutError"] =
@@ -491,69 +485,14 @@ namespace GentleShop.Controllers
 
         }
 
-        private string GenerateVNPayUrl(
-            string orderCode,
-            decimal totalPrice)
-        {
-            var tmnCode = _configuration["VnPay:TmnCode"];
-            var secretKey = _configuration["VnPay:HashSecret"];
-            var paymentUrl = _configuration["VnPay:PaymentUrl"];
-
-            if (string.IsNullOrWhiteSpace(tmnCode) ||
-                string.IsNullOrWhiteSpace(secretKey) ||
-                string.IsNullOrWhiteSpace(paymentUrl))
-            {
-                throw new InvalidOperationException(
-                    "VNPay configuration is missing.");
-            }
-
-            var amount = decimal.ToInt64(
-                Math.Round(totalPrice * 100m, 0));
-
-            var now = DateTime.UtcNow.AddHours(7);
-
-            var parameters = new SortedDictionary<string, string>(
-                StringComparer.Ordinal)
-            {
-                ["vnp_Version"] = "2.1.0",
-                ["vnp_Command"] = "pay",
-                ["vnp_TmnCode"] = tmnCode,
-                ["vnp_Amount"] = amount.ToString(),
-                ["vnp_CurrCode"] = "VND",
-                ["vnp_BankCode"] = "NCB",
-                ["vnp_TxnRef"] = orderCode,
-                ["vnp_OrderInfo"] = "Thanh toan don hang: " + orderCode,
-                ["vnp_OrderType"] = "other",
-                ["vnp_Locale"] = "vn",
-                ["vnp_ReturnUrl"] = Url.Action(
-                    nameof(VnPayReturn),
-                    "Order",
-                    null,
-                    Request.Scheme)!,
-                ["vnp_IpAddr"] = GetClientIpAddress(),
-                ["vnp_CreateDate"] = now.ToString("yyyyMMddHHmmss"),
-                ["vnp_ExpireDate"] = now.AddMinutes(15)
-                    .ToString("yyyyMMddHHmmss")
-            };
-
-            var hashData = BuildVNPayQuery(parameters);
-            var secureHash = HmacSHA512(secretKey, hashData);
-            var queryString = BuildVNPayQuery(parameters);
-            var finalUrl = paymentUrl + "?" + queryString
-        + "&vnp_SecureHash=" + secureHash;
-
-            _logger.LogInformation(
-        "VNPay Payment URL: {PaymentUrl}", finalUrl);
-
-            return paymentUrl + "?" + queryString
-                + "&vnp_SecureHash=" + secureHash;
-        }
-
-
-
+       
         [HttpGet]
         public async Task<IActionResult> VnPayReturn()
         {
+            _logger.LogInformation(
+        "VNPay callback received: {Query}",
+        Request.QueryString.Value
+    );
             try
             {
                 var orderCode = Request.Query["vnp_TxnRef"].ToString();
@@ -615,15 +554,12 @@ namespace GentleShop.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "VNPay return processing failed.");
-
                 TempData["CheckoutError"] =
                     "Không thể xác nhận thanh toán hoặc tạo đơn hàng. Vui lòng liên hệ hỗ trợ.";
 
                 return RedirectToAction(nameof(Checkout));
             }
         }
-
 
         private async Task<Order> CreateOrderFromPendingPayment(
             PendingPaymentCheckout pending)
@@ -725,35 +661,7 @@ namespace GentleShop.Controllers
             return order;
         }
 
-        private string BuildVNPayQuery(
-            SortedDictionary<string, string> parameters)
-        {
-            return string.Join("&",
-                parameters
-                    .Where(x => !string.IsNullOrEmpty(x.Value))
-                    .Select(x =>
-                        HttpUtility.UrlEncode(x.Key, Encoding.UTF8)
-                        + "="
-                        + HttpUtility.UrlEncode(x.Value, Encoding.UTF8)));
-        }
-
-        private string HmacSHA512(string key, string data)
-        {
-            var keyBytes = Encoding.UTF8.GetBytes(key);
-            var dataBytes = Encoding.UTF8.GetBytes(data);
-
-            using var hmac = new HMACSHA512(keyBytes);
-
-            var hash = hmac.ComputeHash(dataBytes);
-
-            return Convert.ToHexString(hash).ToLowerInvariant();
-        }
-
-        private string GetClientIpAddress()
-        {
-            return HttpContext.Connection.RemoteIpAddress?.ToString()
-                   ?? "127.0.0.1";
-        }
+        
 
     }
 }
