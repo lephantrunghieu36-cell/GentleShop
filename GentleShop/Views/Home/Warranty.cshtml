@@ -1,0 +1,277 @@
+﻿@{
+    ViewData["Title"] = "Chính sách bảo hành - GentleShop";
+}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 px-8 py-14 sm:px-14 lg:px-20 shadow-xl">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-5">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-extrabold tracking-widest uppercase text-emerald-300 bg-emerald-400/10 border border-emerald-300/30 rounded-full">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                GentleShop Warranty
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                Chính sách bảo hành
+                <span class="block bg-gradient-to-r from-amber-300 via-emerald-300 to-cyan-300 bg-clip-text text-transparent">
+                    minh bạch &amp; an tâm tuyệt đối
+                </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                Mọi laptop phân phối tại GentleShop đều được bảo vệ theo tiêu chuẩn chính hãng và cam kết đồng hành kỹ thuật rõ ràng từ lúc nhận máy đến suốt quá trình sử dụng.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#warranty-scope"
+                   class="inline-flex items-center gap-2 px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all no-underline">
+                    Xem chi tiết quyền lợi
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a asp-controller="Product" asp-action="Index"
+                   class="inline-flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-xl backdrop-blur-md transition-all no-underline">
+                    Khám phá laptop
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xl font-extrabold text-slate-900">1 đổi 1</p>
+            <p class="text-xs text-slate-500 mt-1">Đổi mới trong thời gian đầu nếu có lỗi phần cứng từ nhà sản xuất.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xl font-extrabold text-slate-900">12 - 36 tháng</p>
+            <p class="text-xs text-slate-500 mt-1">Thời hạn bảo hành tùy dòng máy, thương hiệu và gói mở rộng.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xl font-extrabold text-slate-900">Linh kiện chuẩn</p>
+            <p class="text-xs text-slate-500 mt-1">Sử dụng linh kiện chính hãng, quy trình kiểm tra minh bạch.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md">
+            <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center mb-3">
+                <i data-lucide="headphones" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xl font-extrabold text-slate-900">Hỗ trợ nhanh</p>
+            <p class="text-xs text-slate-500 mt-1">Tiếp nhận, chẩn đoán ban đầu và cập nhật trạng thái rõ ràng.</p>
+        </div>
+    </div>
+</section>
+
+<section id="warranty-scope" class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+            <span class="text-xs font-extrabold tracking-widest uppercase text-indigo-600">
+                Phạm vi áp dụng
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-1">
+                Thời hạn bảo hành theo hạng mục
+            </h2>
+        </div>
+        <p class="text-xs text-slate-500">
+            * Áp dụng theo hóa đơn mua hàng và số Serial/Service Tag của thiết bị.
+        </p>
+    </div>
+
+    <div class="overflow-x-auto bg-white rounded-3xl border border-slate-200 shadow-sm">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/80 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                    <th class="py-4 px-6">Hạng mục</th>
+                    <th class="py-4 px-6">Thời hạn tiêu chuẩn</th>
+                    <th class="py-4 px-6">Hình thức xử lý</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+                <tr class="hover:bg-slate-50/60">
+                    <td class="py-4 px-6 font-bold text-slate-900">Thân máy, Mainboard, CPU, GPU, RAM, SSD</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">
+                            12 – 24 tháng
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">Bảo hành chính hãng hoặc đổi linh kiện tương đương theo tiêu chuẩn NSX.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60">
+                    <td class="py-4 px-6 font-bold text-slate-900">Màn hình LCD / OLED</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">
+                            12 tháng
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">Áp dụng cho lỗi điểm chết vượt ngưỡng, sọc màn, hở sáng bất thường do NSX.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60">
+                    <td class="py-4 px-6 font-bold text-slate-900">Pin &amp; Adapter sạc đi kèm</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold">
+                            6 – 12 tháng
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">Đổi mới nếu phồng pin, không nhận sạc hoặc sụt nguồn bất thường do lỗi NSX.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60">
+                    <td class="py-4 px-6 font-bold text-slate-900">Đổi mới 1-1 (lỗi NSX)</td>
+                    <td class="py-4 px-6">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">
+                            15 – 30 ngày đầu
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">Áp dụng khi máy còn đầy đủ hộp, phụ kiện, không trầy xước/cấn móp do tác động ngoài.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Điều kiện được bảo hành & Từ chối bảo hành -->
+<section class="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-emerald-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Trường hợp được bảo hành</h3>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                    <span>Thiết bị còn trong thời hạn bảo hành và trùng khớp thông tin Serial / hóa đơn GentleShop.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                    <span>Lỗi kỹ thuật, linh kiện hoặc bo mạch phát sinh từ phía nhà sản xuất trong điều kiện sử dụng bình thường.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i>
+                    <span>Tem niêm phong/số định danh còn nguyên vẹn (trừ trường hợp nâng cấp được kỹ thuật xác nhận).</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-rose-200 p-7 sm:p-8 shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                    <i data-lucide="x-circle" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Trường hợp không áp dụng bảo hành</h3>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="x" class="w-4 h-4 text-rose-500 mt-1 shrink-0"></i>
+                    <span>Hư hỏng do chất lỏng đổ vào, chập cháy điện, thiên tai, rơi vỡ hoặc cấn móp vật lý mạnh.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="x" class="w-4 h-4 text-rose-500 mt-1 shrink-0"></i>
+                    <span>Máy đã bị can thiệp, sửa chữa bởi đơn vị không được ủy quyền hoặc mất số Serial.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="x" class="w-4 h-4 text-rose-500 mt-1 shrink-0"></i>
+                    <span>Hao mòn tự nhiên theo thời gian, dữ liệu cá nhân hoặc lỗi phần mềm/virus không thuộc phần cứng.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Quy trình tiếp nhận 4 bước -->
+<section class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-indigo-600">
+            Quy trình đơn giản
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-1">
+            4 bước gửi bảo hành tại GentleShop
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <span class="text-xs font-extrabold text-indigo-600">BƯỚC 01</span>
+            <h3 class="font-extrabold text-slate-900 mt-1">Liên hệ &amp; mô tả lỗi</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Cung cấp mã đơn hoặc số Serial cùng triệu chứng để Gentle Support hướng dẫn trước.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <span class="text-xs font-extrabold text-indigo-600">BƯỚC 02</span>
+            <h3 class="font-extrabold text-slate-900 mt-1">Kiểm tra &amp; biên nhận</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Ghi nhận ngoại quan máy, chụp ảnh tình trạng và cấp phiếu hẹn rõ ràng.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <span class="text-xs font-extrabold text-indigo-600">BƯỚC 03</span>
+            <h3 class="font-extrabold text-slate-900 mt-1">Xử lý &amp; báo giá (nếu có)</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Thực hiện bảo hành theo hãng; nếu phát sinh ngoài bảo hành sẽ báo trước khi làm.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <span class="text-xs font-extrabold text-indigo-600">BƯỚC 04</span>
+            <h3 class="font-extrabold text-slate-900 mt-1">Bàn giao &amp; nghiệm thu</h3>
+            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Khách hàng kiểm tra lại chức năng, nhận biên bản hoàn tất và tiếp tục sử dụng.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Cam kết từ GentleShop -->
+<section class="pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="rounded-3xl bg-slate-900 p-8 sm:p-10 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-amber-300">
+                Cam kết dịch vụ
+            </p>
+            <h2 class="text-2xl font-extrabold">
+                GentleShop – Bảo hành rõ ràng, hỗ trợ tận tâm
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Dưới định hướng của Founder <strong class="text-white">Le Phan Trung Hieu</strong>, mọi yêu cầu hậu mãi đều ưu tiên sự minh bạch và trải nghiệm lâu dài. Vui lòng sao lưu dữ liệu quan trọng trước khi bàn giao thiết bị.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+            <a asp-controller="Home" asp-action="About"
+               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold text-white transition no-underline">
+                Về GentleShop
+            </a>
+            <a asp-controller="Product" asp-action="Index"
+               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-sm font-extrabold text-slate-950 transition no-underline">
+                Xem sản phẩm
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>

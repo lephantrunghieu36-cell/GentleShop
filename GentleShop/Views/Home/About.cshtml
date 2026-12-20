@@ -1,0 +1,206 @@
+﻿@{
+    ViewData["Title"] = "Về chúng tôi - GentleShop";
+}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 px-8 py-16 sm:px-14 lg:px-20 shadow-xl">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-extrabold tracking-widest uppercase text-amber-300 bg-amber-400/10 border border-amber-300/30 rounded-full">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Câu chuyện của GentleShop
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                Đồng hành cùng bạn trên
+                <span class="block bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                    mọi hành trình công nghệ
+                </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                GentleShop là cửa hàng chuyên phân phối laptop chính hãng dành cho game thủ, dân văn phòng, sinh viên và nhà sáng tạo nội dung. Chúng tôi không chỉ bán thiết bị, mà còn mang đến giải pháp cấu hình tối ưu nhất cho từng nhu cầu.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a asp-controller="Product" asp-action="Index"
+                   class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all no-underline">
+                    Khám phá sản phẩm
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#founder"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-xl backdrop-blur-md transition-all no-underline">
+                    Gặp gỡ Founder
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md text-center hover:-translate-y-1 transition-all">
+            <p class="text-3xl font-extrabold text-indigo-600">100%</p>
+            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-1">Hàng chính hãng</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md text-center hover:-translate-y-1 transition-all">
+            <p class="text-3xl font-extrabold text-slate-900">50+</p>
+            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-1">Mẫu laptop đa dạng</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md text-center hover:-translate-y-1 transition-all">
+            <p class="text-3xl font-extrabold text-emerald-600">24/7</p>
+            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-1">Tư vấn cấu hình</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-md text-center hover:-translate-y-1 transition-all">
+            <p class="text-3xl font-extrabold text-amber-500">1 đổi 1</p>
+            <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mt-1">Hỗ trợ lỗi NSX</p>
+        </div>
+    </div>
+</section>
+
+<section id="founder" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-5 relative h-80 lg:h-full min-h-[380px] bg-gradient-to-br from-slate-900 to-indigo-950 flex items-center justify-center p-8">
+                <div class="text-center space-y-4">
+                    <div class="w-40 h-40 mx-auto rounded-full bg-white/10 border-4 border-amber-400/80 flex items-center justify-center overflow-hidden shadow-2xl">
+                        <i data-lucide="user" class="w-20 h-20 text-indigo-200"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-widest uppercase">
+                            Founder &amp; CEO
+                        </span>
+                        <h3 class="text-xl font-extrabold text-white mt-2">Le Phan Trung Hieu</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Người sáng lập GentleShop</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 space-y-6">
+                <div class="inline-flex items-center gap-2 text-indigo-600 font-bold text-xs uppercase tracking-wider">
+                    <i data-lucide="quote" class="w-4 h-4"></i>
+                    Lời nhắn từ người sáng lập
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+                    "Một chiếc laptop tốt không phải là chiếc đắt nhất, mà là chiếc phù hợp nhất với công việc và đam mê của bạn."
+                </h2>
+
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Xuất phát từ niềm đam mê với phần cứng máy tính và mong muốn giúp người dùng tránh khỏi sự bối rối giữa hàng trăm cấu hình trên thị trường, <strong>Le Phan Trung Hieu</strong> đã xây dựng <strong>GentleShop</strong> với triết lý cốt lõi: <em>Minh bạch thông số – Tư vấn tận tâm – Giá trị thực chất</em>.
+                </p>
+
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Mỗi sản phẩm tại GentleShop đều được tuyển chọn kỹ lưỡng từ các thương hiệu hàng đầu thế giới, đảm bảo hiệu năng ổn định và trải nghiệm mua sắm an tâm nhất cho từng khách hàng.
+                </p>
+
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-6">
+                    <div>
+                        <p class="text-sm font-extrabold text-slate-900">Le Phan Trung Hieu</p>
+                        <p class="text-xs text-slate-500">Founder, GentleShop</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-indigo-600">
+            Tại sao chọn chúng tôi
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-2">
+            Giá trị cốt lõi của GentleShop
+        </h2>
+        <p class="text-sm text-slate-500 mt-2">
+            Cam kết mang lại trải nghiệm mua sắm laptop dễ dàng, an toàn và chuyên nghiệp.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 hover:border-indigo-500/50 hover:shadow-xl transition-all">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                <i data-lucide="badge-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Sản phẩm chính hãng</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Phân phối đầy đủ các dòng laptop Gaming, Văn phòng và Workstation từ những thương hiệu uy tín toàn cầu với nguồn gốc rõ ràng.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 hover:border-indigo-500/50 hover:shadow-xl transition-all">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+                <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Tư vấn đúng nhu cầu</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Đội ngũ Gentle Support luôn sẵn sàng phân tích cấu hình (CPU, GPU, RAM, màn hình) giúp bạn tối ưu ngân sách hiệu quả nhất.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 hover:border-indigo-500/50 hover:shadow-xl transition-all">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Mua sắm an tâm</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Thanh toán linh hoạt, chính sách bảo hành minh bạch và hỗ trợ kỹ thuật nhanh chóng trong suốt quá trình sử dụng.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Lĩnh vực sản phẩm -->
+<section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="rounded-3xl bg-slate-900 p-8 sm:p-12 text-white">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Hệ sinh thái sản phẩm</h2>
+                <p class="text-sm text-slate-300 mt-1">Đáp ứng trọn vẹn từ học tập, làm việc đến giải trí đỉnh cao</p>
+            </div>
+            <a asp-controller="Product" asp-action="Index"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition no-underline">
+                Xem tất cả laptop
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+                <i data-lucide="gamepad-2" class="w-7 h-7 text-rose-400 mb-4"></i>
+                <h3 class="font-bold text-lg">Laptop Gaming</h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    Hiệu năng mạnh mẽ với GPU RTX thế hệ mới và màn hình tần số quét cao cho trải nghiệm chiến game mượt mà.
+                </p>
+            </div>
+
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+                <i data-lucide="briefcase-business" class="w-7 h-7 text-emerald-400 mb-4"></i>
+                <h3 class="font-bold text-lg">Văn phòng &amp; Sinh viên</h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    Thiết kế mỏng nhẹ, sang trọng, thời lượng pin bền bỉ giúp bạn làm việc linh hoạt ở bất cứ đâu.
+                </p>
+            </div>
+
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+                <i data-lucide="monitor" class="w-7 h-7 text-amber-400 mb-4"></i>
+                <h3 class="font-bold text-lg">Đồ họa &amp; Workstation</h3>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                    Màn hình chuẩn màu sRGB/DCI-P3 cùng vi xử lý đa nhân phục vụ thiết kế, dựng phim và lập trình chuyên sâu.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>

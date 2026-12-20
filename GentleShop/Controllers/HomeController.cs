@@ -98,5 +98,16 @@ namespace GentleShop.Controllers
                     ?? HttpContext.TraceIdentifier
             });
         }
+
+        public IActionResult About()
+        {
+            return View();
+        }
+
+        public IActionResult Warranty()
+        {
+            return View();
+        }
+
     }
 }

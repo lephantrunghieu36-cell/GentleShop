@@ -1,0 +1,187 @@
+﻿@model GentleShop.ViewModels.VerifyOtpViewModel
+
+<div class="min-h-[calc(100vh-5rem)] flex items-center justify-center px-4 py-12 bg-slate-50/70">
+
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 p-8 sm:p-10">
+
+        <div class="text-center">
+
+            <div class="w-16 h-16 mx-auto flex items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-5">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m3 7 9 6 9-6" />
+                </svg>
+            </div>
+
+            <h1 class="text-2xl font-extrabold text-slate-900">
+                Xác thực Email
+            </h1>
+
+            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                Chúng tôi đã gửi mã OTP gồm 6 chữ số đến email của bạn.
+                Vui lòng kiểm tra hộp thư và nhập mã xác thực bên dưới.
+            </p>
+
+        </div>
+
+        @if (TempData["OtpMessage"] != null)
+        {
+            <div class="mt-6 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold text-center">
+                @TempData["OtpMessage"]
+            </div>
+        }
+
+        <div asp-validation-summary="ModelOnly"
+             class="mt-5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold empty:hidden">
+        </div>
+
+        <form asp-controller="Auth"
+              asp-action="VerifyOtp"
+              method="post"
+              id="otpForm"
+              class="mt-8">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Otp" id="Otp" />
+
+            <label class="block text-center text-xs font-bold uppercase tracking-widest text-slate-600 mb-4">
+                Nhập mã xác thực OTP
+            </label>
+
+            <div class="flex justify-center gap-2 sm:gap-3">
+
+                @for (int i = 0; i < 6; i++)
+                {
+                    <input type="text"
+                           maxlength="1"
+                           inputmode="numeric"
+                           autocomplete="one-time-code"
+                           class="otp-input w-11 h-14 sm:w-12 sm:h-14 text-center text-xl font-extrabold text-indigo-600 bg-slate-50 border-2 border-slate-200 rounded-xl outline-none focus:border-indigo-600 focus:bg-white focus:ring-4 focus:ring-indigo-600/10 transition-all"
+                           aria-label="OTP digit @(i + 1)" />
+                }
+
+            </div>
+
+            <span asp-validation-for="Otp"
+                  class="block text-center text-xs font-semibold text-rose-600 mt-3">
+            </span>
+
+            <div class="flex items-center justify-center gap-2 mt-5 text-xs text-slate-400">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" d="M12 7v5l3 2" />
+                </svg>
+                Mã OTP có hiệu lực trong 5 phút
+            </div>
+
+            <button type="submit"
+                    id="verifyButton"
+                    class="w-full mt-7 py-3.5 bg-slate-900 hover:bg-indigo-600 text-white text-sm font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+
+                Xác nhận và đăng ký
+
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+
+            </button>
+
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+
+            <p class="text-xs text-slate-500">
+                Không nhận được mã OTP?
+            </p>
+
+            <a asp-controller="Auth"
+               asp-action="Register"
+               class="inline-block mt-2 text-xs font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
+                Quay lại đăng ký
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const otpInputs = document.querySelectorAll(".otp-input");
+    const otpHidden = document.getElementById("Otp");
+    const otpForm = document.getElementById("otpForm");
+
+    function updateOtp() {
+        otpHidden.value = Array.from(otpInputs)
+            .map(input => input.value)
+            .join("");
+    }
+
+    otpInputs.forEach((input, index) => {
+
+        input.addEventListener("input", function () {
+
+            this.value = this.value.replace(/\D/g, "").slice(-1);
+
+            updateOtp();
+
+            if (this.value && index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+            }
+
+            if (otpHidden.value.length === 6) {
+                otpInputs.forEach(item => item.blur());
+            }
+        });
+
+        input.addEventListener("keydown", function (e) {
+
+            if (e.key === "Backspace" && !this.value && index > 0) {
+                otpInputs[index - 1].focus();
+            }
+
+            if (e.key === "ArrowLeft" && index > 0) {
+                otpInputs[index - 1].focus();
+            }
+
+            if (e.key === "ArrowRight" && index < 5) {
+                otpInputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener("paste", function (e) {
+
+            e.preventDefault();
+
+            const pasted = e.clipboardData
+                .getData("text")
+                .replace(/\D/g, "")
+                .slice(0, 6);
+
+            pasted.split("").forEach((digit, i) => {
+                otpInputs[i].value = digit;
+            });
+
+            updateOtp();
+
+            const nextIndex = Math.min(pasted.length, 5);
+            otpInputs[nextIndex].focus();
+        });
+
+    });
+
+    otpForm.addEventListener("submit", function (e) {
+
+        updateOtp();
+
+        if (otpHidden.value.length !== 6) {
+            e.preventDefault();
+
+            otpInputs[0].focus();
+        }
+
+    });
+
+    otpInputs[0].focus();
+</script>

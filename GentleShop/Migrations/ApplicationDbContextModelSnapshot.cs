@@ -181,6 +181,33 @@ namespace GentleShop.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("GentleShop.Models.Favorite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId", "ProductId")
+                        .IsUnique();
+
+                    b.ToTable("Favorites");
+                });
+
             modelBuilder.Entity("GentleShop.Models.Import", b =>
                 {
                     b.Property<int>("Id")
@@ -726,6 +753,25 @@ namespace GentleShop.Migrations
                     b.Navigation("Employee");
                 });
 
+            modelBuilder.Entity("GentleShop.Models.Favorite", b =>
+                {
+                    b.HasOne("GentleShop.Models.Product", "Product")
+                        .WithMany("Favorites")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GentleShop.Models.User", "User")
+                        .WithMany("Favorites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("GentleShop.Models.Import", b =>
                 {
                     b.HasOne("GentleShop.Models.User", "Employee")
@@ -887,6 +933,8 @@ namespace GentleShop.Migrations
 
             modelBuilder.Entity("GentleShop.Models.Product", b =>
                 {
+                    b.Navigation("Favorites");
+
                     b.Navigation("ProductImages");
 
                     b.Navigation("ProductVariants");
@@ -906,6 +954,8 @@ namespace GentleShop.Migrations
                     b.Navigation("Banners");
 
                     b.Navigation("Blogs");
+
+                    b.Navigation("Favorites");
 
                     b.Navigation("Reviews");
                 });

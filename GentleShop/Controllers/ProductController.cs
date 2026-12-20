@@ -167,6 +167,7 @@ namespace GentleShop.Controllers
                 .Include(p => p.Brand)
                 .Include(p => p.Category)
                 .Include(p => p.ProductImages)
+                .Include(p => p.Favorites)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null)
@@ -183,6 +184,97 @@ namespace GentleShop.Controllers
             await _context.SaveChangesAsync();
 
             return View(product);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleFavorite(int productId)
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+
+            if (userId == null)
+            {
+                return Json(new
+                {
+                    success = false,
+                    requireLogin = true,
+                    message = "Vui lòng đăng nhập để sử dụng chức năng yêu thích!"
+                });
+            }
+
+            var product = await _context.Products
+                .FirstOrDefaultAsync(p => p.Id == productId && p.Status == "active");
+
+            if (product == null)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Sản phẩm không tồn tại!"
+                });
+            }
+
+            var favorite = await _context.Favorites
+                .FirstOrDefaultAsync(f =>
+                    f.UserId == userId.Value &&
+                    f.ProductId == productId);
+
+            if (favorite == null)
+            {
+                _context.Favorites.Add(new Favorite
+                {
+                    UserId = userId.Value,
+                    ProductId = productId,
+                    CreatedAt = DateTime.Now
+                });
+
+                await _context.SaveChangesAsync();
+
+                return Json(new
+                {
+                    success = true,
+                    isFavorite = true,
+                    message = "Đã thêm vào danh sách yêu thích!"
+                });
+            }
+
+            _context.Favorites.Remove(favorite);
+            await _context.SaveChangesAsync();
+
+            return Json(new
+            {
+                success = true,
+                isFavorite = false,
+                message = "Đã xóa khỏi danh sách yêu thích!"
+            });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Favorites()
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+
+            if (userId == null)
+            {
+                return RedirectToAction("Login", "Auth");
+            }
+
+            var favorites = await _context.Favorites
+    .Where(f => f.UserId == userId.Value)
+    .Include(f => f.Product)
+        .ThenInclude(p => p.Brand)
+    .Include(f => f.Product)
+        .ThenInclude(p => p.Category)
+    .Include(f => f.Product)
+        .ThenInclude(p => p.ProductImages)
+    .Include(f => f.Product)
+        .ThenInclude(p => p.ProductVariants)
+    .Where(f => f.Product.Status == "active")
+    .OrderByDescending(f => f.CreatedAt)
+    .Select(f => f.Product)
+    .ToListAsync();
+
+            return View(favorites);
         }
     }
 }

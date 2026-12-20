@@ -35,6 +35,11 @@
 
     var images = Model.ProductImages?.ToList()
                  ?? new List<GentleShop.Models.ProductImage>();
+
+    int? userId = Context.Session.GetInt32("UserId");
+
+    bool isFavorite = userId.HasValue &&
+        Model.Favorites?.Any(f => f.UserId == userId.Value) == true;
 }
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -95,7 +100,6 @@
                 }
             </div>
 
-            <!-- ẢNH PHỤ -->
             @if (images.Any())
             {
                 <div class="grid grid-cols-5 gap-3 mt-4">
@@ -121,7 +125,6 @@
             }
         </div>
 
-        <!-- THÔNG TIN -->
         <div>
 
             <div class="flex items-center gap-2 mb-3">
@@ -144,15 +147,30 @@
                 @(Model.Brand?.Name ?? "Chưa phân loại")
             </p>
 
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                @Model.Name
-            </h1>
+            <div class="flex items-start justify-between gap-4">
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    @Model.Name
+                </h1>
+
+                <button type="button"
+                        id="favoriteButton"
+                        data-product-id="@Model.Id"
+                        onclick="toggleFavorite(this)"
+                        class="shrink-0 w-11 h-11 rounded-full border border-slate-200
+                    flex items-center justify-center transition-all
+                    hover:bg-red-50 hover:border-red-300
+                    @(isFavorite ? "text-red-600 bg-red-50" : "text-slate-500 bg-white")"
+                        title="@(isFavorite ? "Bỏ yêu thích" : "Thêm vào yêu thích")">
+
+                    <i id="favoriteIcon"
+                       class="fa @(isFavorite ? "fa-heart" : "fa-heart-o") text-xl"></i>
+                </button>
+            </div>
 
             <p class="text-sm text-slate-500 mt-2">
                 @(Model.Category?.Name ?? "Chưa phân loại")
             </p>
 
-            <!-- ĐÁNH GIÁ -->
             <div class="flex items-center gap-2 mt-4 text-sm">
                 <span class="text-amber-400">
                     <i class="fa fa-star"></i>
@@ -207,8 +225,8 @@
                             <button type="button"
                                     class="variant-btn px-5 py-2.5 rounded-lg border text-sm font-semibold transition-all
                                 @(i == 0
-                             ? "border-blue-500 text-blue-600 bg-blue-50"
-                             : "border-slate-200 text-slate-700 bg-white hover:border-blue-400")"
+    ? "border-blue-500 text-blue-600 bg-blue-50"
+    : "border-slate-200 text-slate-700 bg-white hover:border-blue-400")"
                                     data-name="@variant.Name"
                                     data-price="@variant.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
                                     data-stock="@variant.Stock"
@@ -425,9 +443,16 @@
 
         </div>
     </section>
-
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
             const stars = document.querySelectorAll(".rating-star");
             const ratingValue = document.getElementById("ratingValue");
 
@@ -440,7 +465,7 @@
             }
 
             stars.forEach(star => {
-                star.addEventListener("click", function() {
+                star.addEventListener("click", function () {
                     const rating = Number(this.dataset.rating);
                     ratingValue.value = rating;
                     updateStars(rating);
@@ -503,5 +528,68 @@
         document.getElementById('selectedVariantName').textContent = name;
 
         document.getElementById('selectedVariantId').value = variantId;
+    }
+</script>
+
+<script>
+    async function toggleFavorite(button) {
+        const productId = button.dataset.productId;
+
+        const formData = new FormData();
+        formData.append("productId", productId);
+
+        const token = document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+        );
+
+        if (token) {
+            formData.append("__RequestVerificationToken", token.value);
+        }
+
+        try {
+            button.disabled = true;
+
+            const response = await fetch('/Product/ToggleFavorite', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.requireLogin) {
+                window.location.href = '/Auth/Login';
+                return;
+            }
+
+            if (!result.success) {
+                alert(result.message);
+                return;
+            }
+
+            const icon = document.getElementById('favoriteIcon');
+
+            if (result.isFavorite) {
+                icon.classList.remove('fa-heart-o');
+                icon.classList.add('fa-heart');
+
+                button.classList.remove('text-slate-500', 'bg-white');
+                button.classList.add('text-red-600', 'bg-red-50');
+
+                button.title = 'Bỏ yêu thích';
+            } else {
+                icon.classList.remove('fa-heart');
+                icon.classList.add('fa-heart-o');
+
+                button.classList.remove('text-red-600', 'bg-red-50');
+                button.classList.add('text-slate-500', 'bg-white');
+
+                button.title = 'Thêm vào yêu thích';
+            }
+
+        } catch (error) {
+            alert('Có lỗi xảy ra. Vui lòng thử lại.');
+        } finally {
+            button.disabled = false;
+        }
     }
 </script>

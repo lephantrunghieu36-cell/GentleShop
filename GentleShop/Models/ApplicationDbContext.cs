@@ -27,7 +27,7 @@ public partial class ApplicationDbContext : DbContext
     public DbSet<Blog> Blogs => Set<Blog>();
     public DbSet<Banner> Banners => Set<Banner>();
     public DbSet<Review> Reviews => Set<Review>();
-
+    public DbSet<Favorite> Favorites { get; set; }
     public ApplicationDbContext()
     {
     }
@@ -161,6 +161,22 @@ public partial class ApplicationDbContext : DbContext
             .WithMany(u => u.Reviews)
             .HasForeignKey(r => r.CustomerId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Favorite>()
+    .HasOne(f => f.User)
+    .WithMany(u => u.Favorites)
+    .HasForeignKey(f => f.UserId)
+    .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Favorite>()
+            .HasOne(f => f.Product)
+            .WithMany(p => p.Favorites)
+            .HasForeignKey(f => f.ProductId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Favorite>()
+            .HasIndex(f => new { f.UserId, f.ProductId })
+            .IsUnique();
 
 
         OnModelCreatingPartial(modelBuilder);

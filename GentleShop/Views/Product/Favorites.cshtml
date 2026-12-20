@@ -1,0 +1,228 @@
+﻿@model List<GentleShop.Models.Product>
+
+@{
+    ViewData["Title"] = "Sản phẩm yêu thích";
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <div class="flex items-center gap-3 mb-8">
+        <div>
+            <h1 class="text-2xl font-extrabold text-slate-900">
+                Sản phẩm yêu thích
+            </h1>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Danh sách sản phẩm bạn đã lưu
+            </p>
+        </div>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center">
+
+            <h2 class="text-lg font-bold text-slate-800">
+                Chưa có sản phẩm yêu thích
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-2">
+                Hãy thêm những sản phẩm bạn quan tâm vào danh sách yêu thích.
+            </p>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="inline-flex items-center gap-2 mt-6 bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl no-underline transition">
+
+                <i class="fa fa-shopping-bag"></i>
+                Khám phá sản phẩm
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="flex items-center justify-between mb-5">
+            <p class="text-sm text-slate-500">
+                Có <strong class="text-red-600">@Model.Count</strong> sản phẩm yêu thích
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+
+            @foreach (var product in Model)
+            {
+                var variants = product.ProductVariants?
+                    .Where(v => v.Status == "available")
+                    .ToList() ?? new List<GentleShop.Models.ProductVariant>();
+
+                var minPrice = variants.Any()
+                    ? variants.Min(v => v.SalePrice)
+                    : 0;
+
+                var maxPrice = variants.Any()
+                    ? variants.Max(v => v.SalePrice)
+                    : 0;
+
+                <div class="favorite-card bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition"
+                     id="favorite-@product.Id">
+
+                    <div class="relative bg-slate-50 p-4">
+
+                        <a asp-controller="Product"
+                           asp-action="Details"
+                           asp-route-id="@product.Id"
+                           class="block">
+
+                            @if (!string.IsNullOrEmpty(product.Thumbnail))
+                            {
+                                <img src="@product.Thumbnail"
+                                     alt="@product.Name"
+                                     class="w-full h-44 object-contain" />
+                            }
+                            else
+                            {
+                                <div class="w-full h-44 flex items-center justify-center">
+                                    <i class="fa fa-image text-5xl text-slate-300"></i>
+                                </div>
+                            }
+
+                        </a>
+
+                        <button type="button"
+                                onclick="removeFavorite(@product.Id)"
+                                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-red-600 hover:bg-red-50 transition"
+                                title="Bỏ yêu thích">
+
+                            <i class="fa fa-heart"></i>
+                        </button>
+
+                        @if (product.IsNew)
+                        {
+                            <span class="absolute top-3 left-3 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded-md">
+                                Mới
+                            </span>
+                        }
+
+                    </div>
+
+                    <div class="p-4">
+
+                        <p class="text-xs font-bold text-red-600 uppercase mb-2">
+                            @(product.Brand?.Name ?? "Chưa phân loại")
+                        </p>
+
+                        <a asp-controller="Product"
+                           asp-action="Details"
+                           asp-route-id="@product.Id"
+                           class="font-bold text-sm text-slate-800 hover:text-red-600 no-underline line-clamp-2">
+
+                            @product.Name
+
+                        </a>
+
+                        <p class="text-xs text-slate-400 mt-2">
+                            @(product.Category?.Name ?? "Chưa phân loại")
+                        </p>
+
+                        <div class="mt-4">
+
+                            @if (variants.Any())
+                            {
+                                <p class="text-lg font-extrabold text-red-600">
+                                    @minPrice.ToString("N0") đ
+                                </p>
+
+                                @if (minPrice != maxPrice)
+                                {
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        đến @maxPrice.ToString("N0") đ
+                                    </p>
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-sm text-slate-400">
+                                    Tạm hết hàng
+                                </p>
+                            }
+
+                        </div>
+
+                        <a asp-controller="Product"
+                           asp-action="Details"
+                           asp-route-id="@product.Id"
+                           class="mt-4 w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-red-600 text-white text-sm font-bold py-2.5 rounded-lg no-underline transition">
+
+                            <i class="fa fa-eye"></i>
+                            Xem chi tiết
+
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+@Html.AntiForgeryToken()
+
+<script>
+    async function removeFavorite(productId) {
+        if (!confirm('Bạn có muốn xóa sản phẩm này khỏi danh sách yêu thích?')) {
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append('productId', productId);
+
+        const token = document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+        );
+
+        if (token) {
+            formData.append('__RequestVerificationToken', token.value);
+        }
+
+        try {
+            const response = await fetch('/Product/ToggleFavorite', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.requireLogin) {
+                window.location.href = '/Auth/Login';
+                return;
+            }
+
+            if (!result.success) {
+                alert(result.message);
+                return;
+            }
+
+            if (!result.isFavorite) {
+                const card = document.getElementById('favorite-' + productId);
+
+                if (card) {
+                    card.remove();
+                }
+
+                const remaining = document.querySelectorAll('.favorite-card').length;
+
+                if (remaining === 0) {
+                    window.location.reload();
+                }
+            }
+
+        } catch (error) {
+            alert('Có lỗi xảy ra. Vui lòng thử lại.');
+        }
+    }
+</script>
