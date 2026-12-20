@@ -33,28 +33,12 @@ namespace GentleShop.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("DisplayOrder")
-                        .HasColumnType("int");
-
-                    b.Property<int>("EmployeeId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("EndDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("Image")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
-
-                    b.Property<string>("Link")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
 
                     b.Property<string>("Subtitle")
                         .HasMaxLength(500)
@@ -70,9 +54,39 @@ namespace GentleShop.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmployeeId");
-
                     b.ToTable("Banners");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Image = "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1600&q=85",
+                            IsActive = true,
+                            Subtitle = "GAMING COLLECTION",
+                            Title = "Bứt Phá Giới Hạn",
+                            UpdatedAt = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Image = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1600&q=85",
+                            IsActive = true,
+                            Subtitle = "BUSINESS COLLECTION",
+                            Title = "Tinh Tế Trong Từng Trải Nghiệm",
+                            UpdatedAt = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Image = "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1600&q=85",
+                            IsActive = true,
+                            Subtitle = "PROFESSIONAL WORKSTATION",
+                            Title = "Sức Mạnh Công Nghệ Không Giới Hạn",
+                            UpdatedAt = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("GentleShop.Models.Blog", b =>
@@ -410,6 +424,41 @@ namespace GentleShop.Migrations
                     b.ToTable("OrderDetails");
                 });
 
+            modelBuilder.Entity("GentleShop.Models.Permission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("GroupName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Permissions");
+                });
+
             modelBuilder.Entity("GentleShop.Models.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -570,22 +619,7 @@ namespace GentleShop.Migrations
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("EmployeeId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Images")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsApproved")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsVerifiedPurchase")
-                        .HasColumnType("bit");
-
                     b.Property<int>("ProductId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Rating")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -594,8 +628,6 @@ namespace GentleShop.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CustomerId");
-
-                    b.HasIndex("EmployeeId");
 
                     b.HasIndex("ProductId");
 
@@ -679,6 +711,33 @@ namespace GentleShop.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("GentleShop.Models.UserPermission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PermissionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PermissionId");
+
+                    b.HasIndex("UserId", "PermissionId")
+                        .IsUnique();
+
+                    b.ToTable("UserPermissions");
+                });
+
             modelBuilder.Entity("GentleShop.Models.Voucher", b =>
                 {
                     b.Property<int>("Id")
@@ -729,17 +788,6 @@ namespace GentleShop.Migrations
                         .IsUnique();
 
                     b.ToTable("Vouchers");
-                });
-
-            modelBuilder.Entity("GentleShop.Models.Banner", b =>
-                {
-                    b.HasOne("GentleShop.Models.User", "Employee")
-                        .WithMany("Banners")
-                        .HasForeignKey("EmployeeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Employee");
                 });
 
             modelBuilder.Entity("GentleShop.Models.Blog", b =>
@@ -894,10 +942,6 @@ namespace GentleShop.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("GentleShop.Models.User", "Employee")
-                        .WithMany()
-                        .HasForeignKey("EmployeeId");
-
                     b.HasOne("GentleShop.Models.Product", "Product")
                         .WithMany("Reviews")
                         .HasForeignKey("ProductId")
@@ -906,9 +950,26 @@ namespace GentleShop.Migrations
 
                     b.Navigation("Customer");
 
-                    b.Navigation("Employee");
-
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("GentleShop.Models.UserPermission", b =>
+                {
+                    b.HasOne("GentleShop.Models.Permission", "Permission")
+                        .WithMany("UserPermissions")
+                        .HasForeignKey("PermissionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GentleShop.Models.User", "User")
+                        .WithMany("UserPermissions")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Permission");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("GentleShop.Models.Brand", b =>
@@ -931,6 +992,11 @@ namespace GentleShop.Migrations
                     b.Navigation("OrderDetails");
                 });
 
+            modelBuilder.Entity("GentleShop.Models.Permission", b =>
+                {
+                    b.Navigation("UserPermissions");
+                });
+
             modelBuilder.Entity("GentleShop.Models.Product", b =>
                 {
                     b.Navigation("Favorites");
@@ -951,13 +1017,13 @@ namespace GentleShop.Migrations
 
             modelBuilder.Entity("GentleShop.Models.User", b =>
                 {
-                    b.Navigation("Banners");
-
                     b.Navigation("Blogs");
 
                     b.Navigation("Favorites");
 
                     b.Navigation("Reviews");
+
+                    b.Navigation("UserPermissions");
                 });
 
             modelBuilder.Entity("GentleShop.Models.Voucher", b =>

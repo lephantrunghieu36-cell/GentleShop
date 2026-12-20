@@ -18,24 +18,10 @@ namespace GentleShop.Models
         [Required]
         public string Image { get; set; } = string.Empty;
 
-        [StringLength(255)]
-        public string? Link { get; set; }
-
-        public int DisplayOrder { get; set; } = 0;
-
         public bool IsActive { get; set; } = true;
-
-        public DateTime StartDate { get; set; } = DateTime.Now;
-
-        public DateTime? EndDate { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
-
-        public int EmployeeId { get; set; }
-
-        [ForeignKey(nameof(EmployeeId))]
-        public User? Employee { get; set; }
     }
 }

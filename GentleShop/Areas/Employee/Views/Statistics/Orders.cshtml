@@ -1,0 +1,133 @@
+﻿@model GentleShop.ViewModels.OrderStatisticsViewModel
+
+@{
+    ViewData["Title"] = "Thống kê đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="pd-20 card-box mb-30">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-blue h4">Thống kê đơn hàng</h4>
+
+        <form method="get" asp-action="Orders">
+            <select name="year" class="form-control" onchange="this.form.submit()">
+                @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 5; y--)
+                {
+                    <option value="@y" selected="@(Model.Year == y)">Năm @y</option>
+                }
+            </select>
+        </form>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Tổng đơn hàng</p>
+                <h3>@Model.TotalOrders</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Đã thanh toán</p>
+                <h3 class="text-success">@Model.PaidOrders</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Đang chờ xử lý</p>
+                <h3 class="text-warning">@Model.PendingOrders</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Đã hoàn thành</p>
+                <h3 class="text-success">@Model.CompletedOrders</h3>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Đã hủy</p>
+                <h3 class="text-danger">@Model.CancelledOrders</h3>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-4">Số lượng đơn hàng theo tháng</h5>
+    <canvas id="orderChart" height="100"></canvas>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <h5>Thống kê theo trạng thái</h5>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Trạng thái</th>
+                        <th>Số lượng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.StatusStatistics)
+                    {
+                        <tr>
+                            <td>@item.Label</td>
+                            <td>@item.Count</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6">
+            <h5>Thống kê theo phương thức thanh toán</h5>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Phương thức</th>
+                        <th>Số lượng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PaymentStatistics)
+                    {
+                        <tr>
+                            <td>@item.Label</td>
+                            <td>@item.Count</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+        const orderLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.MonthlyOrders.Select(x => "Tháng " + x.Month)));
+
+        const orderData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.MonthlyOrders.Select(x => x.OrderCount)));
+
+        new Chart(document.getElementById("orderChart"), {
+            type: "line",
+            data: {
+                labels: orderLabels,
+                datasets: [{
+                    label: "Số đơn hàng",
+                    data: orderData,
+                    tension: 0.3,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+</script>

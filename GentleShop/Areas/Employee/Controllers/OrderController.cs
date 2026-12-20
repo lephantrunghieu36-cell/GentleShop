@@ -184,8 +184,7 @@ namespace GentleShop.Areas.Employee.Controllers
                     TempData["Error"] =
                         "Không thể chuyển từ trạng thái hiện tại sang trạng thái đã chọn.";
 
-                    return RedirectToAction(nameof(Details),
-                        new { id });
+                    return RedirectToAction(nameof(Index));
                 }
 
                 var variantIds = order.OrderDetails
@@ -205,8 +204,7 @@ namespace GentleShop.Areas.Employee.Controllers
                         TempData["Error"] =
                             "Đơn hàng trực tuyến chưa được thanh toán thành công.";
 
-                        return RedirectToAction(nameof(Details),
-                            new { id });
+                        return RedirectToAction(nameof(Index));
                     }
 
                     foreach (var variant in variants)
@@ -235,8 +233,7 @@ namespace GentleShop.Areas.Employee.Controllers
                         TempData["Error"] =
                             "Đơn hàng đã thanh toán. Cần xử lý hoàn tiền trước khi hủy.";
 
-                        return RedirectToAction(nameof(Details),
-                            new { id });
+                        return RedirectToAction(nameof(Index));
                     }
 
                     foreach (var variant in variants)
@@ -257,8 +254,7 @@ namespace GentleShop.Areas.Employee.Controllers
                 TempData["Success"] =
                     "Cập nhật trạng thái đơn hàng thành công.";
 
-                return RedirectToAction(nameof(Details),
-                    new { id });
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
@@ -266,8 +262,7 @@ namespace GentleShop.Areas.Employee.Controllers
                 TempData["Error"] =
                     "Không thể cập nhật trạng thái đơn hàng. Vui lòng thử lại.";
 
-                return RedirectToAction(nameof(Details),
-                    new { id });
+                return RedirectToAction(nameof(Index));
             }
         }
     }

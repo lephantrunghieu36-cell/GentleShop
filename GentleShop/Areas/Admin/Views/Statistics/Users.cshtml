@@ -1,0 +1,102 @@
+﻿@model GentleShop.ViewModels.UserStatisticsViewModel
+
+@{
+    ViewData["Title"] = "Thống kê người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="pd-20 card-box mb-30">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-blue h4">Thống kê người dùng</h4>
+
+        <form method="get" asp-action="Users">
+            <select name="year" class="form-control" onchange="this.form.submit()">
+                @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 5; y--)
+                {
+                    <option value="@y" selected="@(Model.Year == y)">Năm @y</option>
+                }
+            </select>
+        </form>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Tổng người dùng</p>
+                <h3>@Model.TotalUsers</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Tài khoản hoạt động</p>
+                <h3 class="text-success">@Model.ActiveUsers</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Tài khoản ngừng hoạt động</p>
+                <h3 class="text-danger">@Model.InactiveUsers</h3>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-4 mb-3">Thống kê theo vai trò</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Vai trò</th>
+                    <th>Số lượng tài khoản</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Quản trị viên</td>
+                    <td>@Model.AdminCount</td>
+                </tr>
+                <tr>
+                    <td>Nhân viên</td>
+                    <td>@Model.EmployeeCount</td>
+                </tr>
+                <tr>
+                    <td>Khách hàng</td>
+                    <td>@Model.CustomerCount</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h5 class="mt-4 mb-3">Số người dùng đăng ký theo tháng năm @Model.Year</h5>
+
+    <canvas id="userChart" height="100"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+        const userLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.MonthlyUsers.Select(x => "Tháng " + x.Month)));
+
+        const userData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.MonthlyUsers.Select(x => x.UserCount)));
+
+        new Chart(document.getElementById("userChart"), {
+            type: "bar",
+            data: {
+                labels: userLabels,
+                datasets: [{
+                    label: "Người dùng đăng ký",
+                    data: userData,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+</script>

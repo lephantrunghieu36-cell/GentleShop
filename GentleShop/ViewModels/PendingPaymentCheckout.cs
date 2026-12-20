@@ -14,6 +14,7 @@ namespace GentleShop.ViewModels
         public decimal TotalPrice { get; set; }
 
         public string PaymentMethod { get; set; } = string.Empty;
+        public int? VoucherId { get; set; }
 
         public List<PendingPaymentItem> Items { get; set; } = new();
     }

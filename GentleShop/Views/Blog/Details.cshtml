@@ -1,0 +1,331 @@
+﻿@model GentleShop.Models.Blog
+
+@{
+    ViewData["Title"] = Model.Title;
+
+    var relatedBlogs = ViewBag.RelatedBlogs as List<GentleShop.Models.Blog>
+                       ?? new List<GentleShop.Models.Blog>();
+}
+
+<div class="bg-slate-50 min-h-screen">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- BREADCRUMB -->
+        <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 mb-6">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="hover:text-red-600 no-underline">
+                Trang chủ
+            </a>
+
+            <span>/</span>
+
+            <a asp-controller="Blog"
+               asp-action="Index"
+               class="hover:text-red-600 no-underline">
+                Tin tức
+            </a>
+
+            <span>/</span>
+
+            <span class="text-slate-800 font-bold line-clamp-1">
+                @Model.Title
+            </span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+
+            <main class="lg:col-span-8">
+
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+
+                    <!-- ARTICLE HEADER -->
+                    <div class="p-5 sm:p-8">
+
+                        <div class="flex flex-wrap items-center gap-2 mb-5">
+
+                            @if (!string.IsNullOrEmpty(Model.Category))
+                            {
+                                <span class="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-[11px] font-extrabold uppercase tracking-wide">
+                                    @Model.Category
+                                </span>
+                            }
+
+                            @if (Model.IsFeatured)
+                            {
+                                <span class="px-3 py-1.5 bg-amber-50 text-amber-600 rounded-lg text-[11px] font-extrabold uppercase">
+                                    <i class="fa fa-star mr-1"></i>
+                                    Bài viết nổi bật
+                                </span>
+                            }
+                        </div>
+
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                            @Model.Title
+                        </h1>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Summary))
+                        {
+                            <p class="text-base sm:text-lg text-slate-500 leading-relaxed mt-5">
+                                @Model.Summary
+                            </p>
+                        }
+
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-6 pt-5 border-t border-slate-100">
+
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <span class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-600">
+                                    <i class="fa fa-calendar"></i>
+                                </span>
+
+                                <div>
+                                    <span class="block text-[10px] text-slate-400">
+                                        Ngày đăng
+                                    </span>
+                                    <strong class="text-slate-700">
+                                        @Model.PublishedAt?.ToString("dd/MM/yyyy")
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <span class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i class="fa fa-eye"></i>
+                                </span>
+
+                                <div>
+                                    <span class="block text-[10px] text-slate-400">
+                                        Lượt xem
+                                    </span>
+                                    <strong class="text-slate-700">
+                                        @Model.ViewCount
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <span class="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+                                    <i class="fa fa-clock-o"></i>
+                                </span>
+
+                                <div>
+                                    <span class="block text-[10px] text-slate-400">
+                                        Cập nhật
+                                    </span>
+                                    <strong class="text-slate-700">
+                                        @Model.UpdatedAt.ToString("dd/MM/yyyy")
+                                    </strong>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Thumbnail))
+                    {
+                        <div class="px-5 sm:px-8">
+                            <img src="@Model.Thumbnail"
+                                 alt="@Model.Title"
+                                 class="w-full max-h-[500px] object-cover rounded-xl" />
+                        </div>
+                    }
+
+                    <div class="p-5 sm:p-8">
+
+                        <div class="blog-content text-slate-700 text-sm sm:text-base leading-8">
+
+                            @if (!string.IsNullOrWhiteSpace(Model.Content))
+                            {
+                                @Html.Raw(Model.Content)
+                            }
+                            else
+                            {
+                                <p class="text-slate-400 italic">
+                                    Nội dung bài viết đang được cập nhật.
+                                </p>
+                            }
+
+                        </div>
+
+                        <div class="mt-10 pt-6 border-t border-slate-100">
+
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-slate-500">
+                                        Danh mục:
+                                    </span>
+
+                                    <span class="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-xs font-bold">
+                                        @(Model.Category ?? "Tin tức")
+                                    </span>
+                                </div>
+
+                                <a asp-controller="Blog"
+                                   asp-action="Index"
+                                   class="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 no-underline">
+                                    <i class="fa fa-arrow-left"></i>
+                                    Quay lại tin tức
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </article>
+
+            </main>
+
+            <!-- SIDEBAR -->
+            <aside class="lg:col-span-4">
+
+                <!-- BLOG INFORMATION -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-6">
+
+                    <h3 class="text-base font-extrabold text-slate-900 mb-4">
+                        <span class="inline-block w-1 h-5 bg-red-600 rounded-full mr-2 align-middle"></span>
+                        Thông tin bài viết
+                    </h3>
+
+                    <div class="space-y-4">
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-sm text-slate-500">Danh mục</span>
+                            <strong class="text-sm text-slate-800">
+                                @(Model.Category ?? "Chưa phân loại")
+                            </strong>
+                        </div>
+
+                        <div class="border-t border-slate-100"></div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-sm text-slate-500">Lượt xem</span>
+                            <strong class="text-sm text-slate-800">
+                                @Model.ViewCount
+                            </strong>
+                        </div>
+
+                        <div class="border-t border-slate-100"></div>
+
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="text-sm text-slate-500">Ngày xuất bản</span>
+                            <strong class="text-sm text-slate-800">
+                                @Model.PublishedAt?.ToString("dd/MM/yyyy")
+                            </strong>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RELATED BLOGS -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+
+                    <h3 class="text-base font-extrabold text-slate-900 mb-5">
+                        <span class="inline-block w-1 h-5 bg-red-600 rounded-full mr-2 align-middle"></span>
+                        Bài viết liên quan
+                    </h3>
+
+                    @if (relatedBlogs.Any())
+                    {
+                        <div class="space-y-5">
+
+                            @foreach (var blog in relatedBlogs)
+                            {
+                                <a asp-controller="Blog"
+                                   asp-action="Details"
+                                   asp-route-id="@blog.Id"
+                                   class="flex gap-3 group no-underline">
+
+                                    <div class="w-24 h-20 flex-shrink-0 rounded-xl overflow-hidden bg-slate-100">
+
+                                        @if (!string.IsNullOrEmpty(blog.Thumbnail))
+                                        {
+                                            <img src="@blog.Thumbnail"
+                                                 alt="@blog.Title"
+                                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                                        }
+                                        else
+                                        {
+                                            <div class="w-full h-full flex items-center justify-center">
+                                                <i class="fa fa-newspaper-o text-2xl text-slate-300"></i>
+                                            </div>
+                                        }
+
+                                    </div>
+
+                                    <div class="flex-1 min-w-0">
+
+                                        @if (!string.IsNullOrEmpty(blog.Category))
+                                        {
+                                            <span class="text-[10px] font-extrabold uppercase text-red-600">
+                                                @blog.Category
+                                            </span>
+                                        }
+
+                                        <h4 class="text-sm font-bold text-slate-800 leading-snug mt-1 line-clamp-2 group-hover:text-red-600 transition-colors">
+                                            @blog.Title
+                                        </h4>
+
+                                        <span class="text-[10px] text-slate-400 mt-2 block">
+                                            <i class="fa fa-calendar mr-1"></i>
+                                            @blog.PublishedAt?.ToString("dd/MM/yyyy")
+                                        </span>
+
+                                    </div>
+
+                                </a>
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-sm text-slate-400">
+                            Chưa có bài viết liên quan.
+                        </p>
+                    }
+
+                    <a asp-controller="Blog"
+                       asp-action="Index"
+                       class="block text-center mt-6 py-3 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-sm font-bold no-underline transition">
+                        Xem tất cả bài viết
+                        <i class="fa fa-arrow-right ml-1"></i>
+                    </a>
+
+                </div>
+
+                <!-- CONTACT BANNER -->
+                <div class="mt-6 rounded-2xl bg-slate-900 p-6 text-white overflow-hidden relative">
+
+                    <div class="relative z-10">
+                        <span class="text-red-400 text-xs font-extrabold uppercase tracking-wider">
+                            GentleShop
+                        </span>
+
+                        <h3 class="text-xl font-extrabold mt-3 leading-snug">
+                            Tìm chiếc laptop phù hợp với bạn?
+                        </h3>
+
+                        <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+                            Khám phá các dòng laptop chính hãng với nhiều lựa chọn hấp dẫn.
+                        </p>
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           class="inline-block mt-5 px-5 py-2.5 bg-red-600 hover:bg-red-700 rounded-xl text-xs font-bold text-white no-underline transition">
+                            Khám phá sản phẩm
+                            <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+
+                    <div class="absolute -right-8 -bottom-12 w-40 h-40 rounded-full bg-red-600 opacity-20"></div>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+</div>

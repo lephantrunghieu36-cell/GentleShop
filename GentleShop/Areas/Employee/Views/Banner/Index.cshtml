@@ -89,7 +89,7 @@
 
                 <div class="col-md-6 col-sm-12 text-right">
                     <a asp-area="Employee"
-                       asp-controller="Brand"
+                       asp-controller="Banner"
                        asp-action="Create"
                        class="btn btn-primary">
                         <i class="dw dw-add"></i> Thêm Banner
@@ -132,8 +132,6 @@
                             <th>Ảnh</th>
                             <th>Tên Banner</th>
                             <th>Mô tả</th>
-                            <th>Thứ tự</th>
-                            <th>Thời gian hiển thị</th>
                             <th>Trạng thái</th>
                             <th class="datatable-nosort">Thao tác</th>
                         </tr>
@@ -161,14 +159,9 @@
                                     </td>
 
                                     <td>
-                                        <strong>@banner.Title</strong>
-                                        @if (!string.IsNullOrWhiteSpace(banner.Link))
-                                        {
-                                            <br />
-                                            <small class="text-muted">
-                                                @banner.Link
-                                            </small>
-                                        }
+                                        @(string.IsNullOrWhiteSpace(banner.Title)
+                                            ? "Chưa có tiêu đề"
+                                            : banner.Title)
                                     </td>
 
                                     <td>
@@ -177,20 +170,6 @@
                                             : banner.Subtitle)
                                     </td>
 
-                                    <td>@banner.DisplayOrder</td>
-
-                                    <td>
-                                        <small>
-                                            Từ: @banner.StartDate.ToString("dd/MM/yyyy")
-                                        </small>
-                                        <br />
-                                        <small>
-                                            Đến:
-                                            @(banner.EndDate.HasValue
-                                                ? banner.EndDate.Value.ToString("dd/MM/yyyy")
-                                                : "Không giới hạn")
-                                        </small>
-                                    </td>
 
                                     <td>
                                         @if (banner.IsActive)
@@ -287,7 +266,7 @@
                 )?.value;
 
                 const response = await fetch(
-                    '@Url.Action("UpdateStatus", "Brand", new { area = "Employee" })',
+                    '@Url.Action("UpdateStatus", "Banner", new { area = "Employee" })',
                     {
                         method: 'POST',
                         headers: {

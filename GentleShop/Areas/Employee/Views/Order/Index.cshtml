@@ -359,16 +359,118 @@
                                     @item.CreatedAt.ToString("dd/MM/yyyy HH:mm")
                                 </td>
 
+                                
                                 <td>
-                                    <a asp-area="Employee"
-                                       asp-controller="Order"
-                                       asp-action="Details"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-info btn-sm"
-                                       title="Chi tiết">
-                                        <i class="dw dw-eye"></i>
-                                    </a>
+                                    <div class="d-flex align-items-center" style="gap:5px;">
+                                        <a asp-area="Employee"
+                                           asp-controller="Order"
+                                           asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-info btn-sm"
+                                           title="Chi tiết">
+                                            <i class="dw dw-eye"></i>
+                                        </a>
+
+                                        @if (status == "pending")
+                                        {
+                                            <form asp-area="Employee"
+                                                  asp-controller="Order"
+                                                  asp-action="ChangeStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Bạn có chắc chắn muốn xác nhận đơn hàng #@item.Code không?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="status" value="confirmed" />
+
+                                                <button type="submit"
+                                                        class="btn btn-success btn-sm"
+                                                        title="Xác nhận đơn hàng">
+                                                    <i class="fa fa-check"></i>
+                                                </button>
+                                            </form>
+
+                                            <form asp-area="Employee"
+                                                  asp-controller="Order"
+                                                  asp-action="ChangeStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng #@item.Code không?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="status" value="cancelled" />
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        title="Hủy đơn hàng">
+                                                    <i class="fa fa-times"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else if (status == "confirmed")
+                                        {
+                                            <form asp-area="Employee"
+                                                  asp-controller="Order"
+                                                  asp-action="ChangeStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Chuyển đơn hàng #@item.Code sang trạng thái đang giao?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="status" value="shipping" />
+
+                                                <button type="submit"
+                                                        class="btn btn-primary btn-sm"
+                                                        title="Bắt đầu giao hàng">
+                                                    <i class="fa fa-truck"></i>
+                                                </button>
+                                            </form>
+
+                                            <form asp-area="Employee"
+                                                  asp-controller="Order"
+                                                  asp-action="ChangeStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng #@item.Code không?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="status" value="cancelled" />
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        title="Hủy đơn hàng">
+                                                    <i class="fa fa-times"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else if (status == "shipping")
+                                        {
+                                            <form asp-area="Employee"
+                                                  asp-controller="Order"
+                                                  asp-action="ChangeStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Xác nhận đơn hàng #@item.Code đã giao thành công?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="status" value="completed" />
+
+                                                <button type="submit"
+                                                        class="btn btn-success btn-sm"
+                                                        title="Hoàn tất đơn hàng">
+                                                    <i class="fa fa-check-circle"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                    </div>
                                 </td>
+
                             </tr>
 
                             index++;

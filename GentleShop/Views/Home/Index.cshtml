@@ -1,9 +1,85 @@
 ﻿@{
-    var banners = ViewBag.Banners;
+    var banners = ViewBag.Banners as List<Banner>
+        ?? new List<Banner>();
 }
-
 @model GentleShop.ViewModels.HomeViewModel
 
+<style>
+    
+    .hero-banner {
+        width: 60%;
+        overflow: hidden;
+        margin: 0 auto 30px;
+    }
+
+    .heroSwiper {
+        width: 100%;
+        height: 520px;
+        border-radius: 16px;
+    }
+
+    .hero-slide {
+        width: 100%;
+        height: 520px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 60px 9%;
+    }
+
+        .hero-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( 90deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35), transparent );
+        }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+        color: white;
+    }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        background: #f59e0b;
+        color: #111;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .hero-content .btn {
+        margin-top: 15px;
+        padding: 12px 25px;
+    }
+
+    .heroSwiper .swiper-button-next,
+    .heroSwiper .swiper-button-prev {
+        color: white;
+    }
+
+    .heroSwiper .swiper-pagination-bullet {
+        background: white;
+        opacity: 0.6;
+    }
+
+    .heroSwiper .swiper-pagination-bullet-active {
+        background: #f59e0b;
+        opacity: 1;
+    }
+
+</style>
 <aside class="hidden 2xl:flex fixed z-30 flex-col gap-4 w-36"
        style="left: max(16px, calc((100vw - 1280px)/2 - 155px)); top: 180px;">
 
@@ -103,174 +179,45 @@
     </div>
 </aside>
 
+@if (banners.Any())
+{
+    <section class="hero-banner">
+        <div class="swiper heroSwiper">
+            <div class="swiper-wrapper">
 
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+                @foreach (var banner in banners)
+                {
+                    <div class="swiper-slide">
+                        <div class="hero-slide"
+                             style="background-image: url('@banner.Image');">
 
-    <div class="relative overflow-hidden rounded-3xl bg-slate-950 group"
-         id="hero-slider">
+                            <div class="hero-content">
+                                @if (!string.IsNullOrEmpty(banner.Subtitle))
+                                {
+                                    <span class="hero-badge">
+                                        @banner.Subtitle
+                                    </span>
+                                }
 
-        <div class="relative h-[480px] lg:h-[540px]">
+                                <h1>@banner.Title</h1>
 
-            @for (int i = 0; i < banners.Length; i++)
-            {
-                var banner = banners[i];
-
-                <div class="hero-slide absolute inset-0 transition-opacity duration-700 @(i == 0 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none")"
-                     data-slide="@i">
-
-                    <img src="@banner.Image"
-                         alt="@banner.Badge"
-                         class="absolute inset-0 w-full h-full object-cover" />
-
-                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/20"></div>
-
-                    <div class="relative z-10 h-full flex items-center px-8 sm:px-14 lg:px-20">
-
-                        <div class="max-w-2xl space-y-6">
-
-                            <span class="inline-flex items-center px-4 py-2 text-xs font-extrabold tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/30 rounded-full">
-                                @banner.Badge
-                            </span>
-
-                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                                @banner.Title
-                                <span class="block bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                                    @banner.SubTitle
-                                </span>
-                            </h1>
-
-                            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                                @banner.Description
-                            </p>
-
-                            <div class="flex items-center gap-4 pt-2">
-
-                                <a href="@banner.Link"
-                                   class="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all no-underline">
-                                    @banner.ButtonText
-                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                <a href="/Product/Index" class="btn btn-primary">
+                                    Khám phá ngay
                                 </a>
-
                             </div>
 
                         </div>
                     </div>
-                </div>
-            }
+                }
 
+            </div>
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
         </div>
-
-        <!-- Previous -->
-        <button type="button"
-                id="prev-slide"
-                class="absolute z-20 left-4 lg:left-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-md transition-all">
-            <i data-lucide="chevron-left"></i>
-        </button>
-
-        <!-- Next -->
-        <button type="button"
-                id="next-slide"
-                class="absolute z-20 right-4 lg:right-6 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-md transition-all">
-            <i data-lucide="chevron-right"></i>
-        </button>
-
-        <!-- Indicators -->
-        <div class="absolute z-20 bottom-7 left-0 right-0 flex justify-center gap-2"
-             id="slider-dots">
-
-            @for (int i = 0; i < banners.Length; i++)
-            {
-                <button type="button"
-                        data-index="@i"
-                        aria-label="Go to slide @(i + 1)"
-                        class="slider-dot h-2 rounded-full transition-all duration-300 @(i == 0 ? "w-8 bg-amber-400" : "w-2 bg-white/50 hover:bg-white")">
-                </button>
-            }
-
-        </div>
-
-        <!-- Slide counter -->
-        <div class="absolute z-20 bottom-7 right-8 text-white text-xs font-bold tracking-widest">
-            <span id="current-slide">01</span>
-            <span class="text-white/40 mx-1">/</span>
-            <span>@banners.Length.ToString("00")</span>
-        </div>
-
-    </div>
-</section>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-        const slider = document.getElementById("hero-slider");
-        if (!slider) return;
-
-        const slides = slider.querySelectorAll(".hero-slide");
-        const dots = slider.querySelectorAll(".slider-dot");
-        const current = document.getElementById("current-slide");
-
-        const prev = document.getElementById("prev-slide");
-        const next = document.getElementById("next-slide");
-
-        let index = 0;
-        let timer;
-
-        function showSlide(newIndex) {
-
-            index = (newIndex + slides.length) % slides.length;
-
-            slides.forEach((slide, i) => {
-                const active = i === index;
-
-                slide.classList.toggle("opacity-100", active);
-                slide.classList.toggle("opacity-0", !active);
-                slide.classList.toggle("z-10", active);
-                slide.classList.toggle("z-0", !active);
-                slide.classList.toggle("pointer-events-none", !active);
-            });
-
-            dots.forEach((dot, i) => {
-                const active = i === index;
-
-                dot.classList.toggle("w-8", active);
-                dot.classList.toggle("w-2", !active);
-                dot.classList.toggle("bg-amber-400", active);
-                dot.classList.toggle("bg-white/50", !active);
-            });
-
-            current.textContent = String(index + 1).padStart(2, "0");
-        }
-
-        function startAutoSlide() {
-            clearInterval(timer);
-            timer = setInterval(() => {
-                showSlide(index + 1);
-            }, 5000);
-        }
-
-        prev.addEventListener("click", () => {
-            showSlide(index - 1);
-            startAutoSlide();
-        });
-
-        next.addEventListener("click", () => {
-            showSlide(index + 1);
-            startAutoSlide();
-        });
-
-        dots.forEach(dot => {
-            dot.addEventListener("click", () => {
-                showSlide(Number(dot.dataset.index));
-                startAutoSlide();
-            });
-        });
-
-        slider.addEventListener("mouseenter", () => clearInterval(timer));
-        slider.addEventListener("mouseleave", startAutoSlide);
-
-        startAutoSlide();
-    });
-</script>
+    </section>
+}
 
 
 <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto -mt-10 relative z-20">
@@ -554,9 +501,34 @@
 </section>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", function () {
         if (window.lucide) {
             lucide.createIcons();
         }
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const heroElement = document.querySelector(".heroSwiper");
+
+        if (!heroElement) return;
+
+        new Swiper(".heroSwiper", {
+            loop: true,
+            speed: 800,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".heroSwiper .swiper-pagination",
+                clickable: true
+            },
+            navigation: {
+                nextEl: ".heroSwiper .swiper-button-next",
+                prevEl: ".heroSwiper .swiper-button-prev"
+            }
+        });
     });
 </script>

@@ -1,0 +1,300 @@
+﻿@model IEnumerable<GentleShop.Models.Blog>
+
+@{
+    ViewData["Title"] = "Tin tức công nghệ";
+
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+    string? selectedCategory = ViewBag.SelectedCategory as string;
+    string? keyword = ViewBag.Keyword as string;
+
+    var featuredBlog = Model.FirstOrDefault(b => b.IsFeatured);
+    var otherBlogs = Model.Where(b => featuredBlog == null || b.Id != featuredBlog.Id).ToList();
+}
+
+<div class="bg-slate-50 min-h-screen">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <nav class="flex items-center flex-wrap gap-2 text-xs font-medium text-slate-500 mb-5">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="hover:text-red-600 transition-colors no-underline">
+                Trang chủ
+            </a>
+
+            <span>/</span>
+
+            <span class="font-bold text-slate-800">
+                Tin tức công nghệ
+            </span>
+        </nav>
+
+        <div class="relative overflow-hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 mb-7 shadow-sm">
+
+            <div class="absolute -right-10 -top-16 w-64 h-64 bg-red-50 rounded-full opacity-70"></div>
+            <div class="absolute right-32 -bottom-20 w-40 h-40 bg-orange-50 rounded-full"></div>
+
+            <div class="relative z-10 max-w-2xl">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    Tin tức công nghệ
+                    <span class="text-red-600">mới nhất</span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-500 mt-3 leading-relaxed">
+                    Cập nhật xu hướng công nghệ, đánh giá sản phẩm,
+                    kinh nghiệm lựa chọn laptop và những thông tin hữu ích
+                    dành cho bạn.
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm">
+
+            <form asp-controller="Blog"
+                  asp-action="Index"
+                  method="get"
+                  class="flex flex-col sm:flex-row gap-3">
+
+                <div class="relative flex-1">
+                    <i class="fa fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+                    <input type="text"
+                           name="keyword"
+                           value="@keyword"
+                           placeholder="Tìm kiếm bài viết..."
+                           class="w-full pl-11 pr-4 py-3 text-sm border border-slate-200 rounded-xl outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 transition" />
+                </div>
+
+                <button type="submit"
+                        class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white text-sm font-bold rounded-xl transition">
+                    <i class="fa fa-search mr-1"></i>
+                    Tìm kiếm
+                </button>
+
+            </form>
+        </div>
+
+        @if (featuredBlog != null)
+        {
+            <div class="mb-8">
+
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1 h-5 bg-red-600 rounded-full"></span>
+                    <h2 class="text-lg font-extrabold text-slate-900">
+                        Bài viết nổi bật
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm group">
+
+                    <a asp-controller="Blog"
+                       asp-action="Details"
+                       asp-route-id="@featuredBlog.Id"
+                       class="block overflow-hidden bg-slate-100 min-h-64 lg:min-h-80">
+
+                        @if (!string.IsNullOrEmpty(featuredBlog.Thumbnail))
+                        {
+                            <img src="@featuredBlog.Thumbnail"
+                                 alt="@featuredBlog.Title"
+                                 class="w-full h-full min-h-64 lg:min-h-80 object-cover group-hover:scale-105 transition-transform duration-500" />
+                        }
+                        else
+                        {
+                            <div class="w-full h-full min-h-64 flex items-center justify-center">
+                                <i class="fa fa-newspaper-o text-6xl text-slate-300"></i>
+                            </div>
+                        }
+                    </a>
+
+                    <div class="p-6 sm:p-8 flex flex-col justify-center">
+
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+
+                            <span class="px-3 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold uppercase">
+                                Nổi bật
+                            </span>
+
+                            @if (!string.IsNullOrEmpty(featuredBlog.Category))
+                            {
+                                <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold">
+                                    @featuredBlog.Category
+                                </span>
+                            }
+                        </div>
+
+                        <a asp-controller="Blog"
+                           asp-action="Details"
+                           asp-route-id="@featuredBlog.Id"
+                           class="no-underline">
+
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-relaxed hover:text-red-600 transition-colors">
+                                @featuredBlog.Title
+                            </h2>
+                        </a>
+
+                        <p class="text-sm text-slate-500 mt-4 leading-relaxed line-clamp-3">
+                            @(featuredBlog.Summary ?? "Khám phá bài viết mới nhất từ GentleShop.")
+                        </p>
+
+                        <div class="flex items-center flex-wrap gap-4 mt-5 text-xs text-slate-400">
+
+                            <span>
+                                <i class="fa fa-calendar mr-1"></i>
+                                @featuredBlog.PublishedAt?.ToString("dd/MM/yyyy")
+                            </span>
+
+                            <span>
+                                <i class="fa fa-eye mr-1"></i>
+                                @featuredBlog.ViewCount lượt xem
+                            </span>
+                        </div>
+
+                        <a asp-controller="Blog"
+                           asp-action="Details"
+                           asp-route-id="@featuredBlog.Id"
+                           class="inline-flex items-center gap-2 mt-6 text-sm font-extrabold text-red-600 hover:text-red-700 no-underline">
+                            Đọc bài viết
+                            <i class="fa fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="mb-5 flex items-center justify-between">
+
+            <div class="flex items-center gap-2">
+                <span class="w-1 h-5 bg-red-600 rounded-full"></span>
+
+                <h2 class="text-lg font-extrabold text-slate-900">
+                    Bài viết mới nhất
+                </h2>
+            </div>
+
+            <span class="text-xs text-slate-500 font-semibold">
+                @Model.Count() bài viết
+            </span>
+        </div>
+
+        @if (otherBlogs.Any())
+        {
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                @foreach (var blog in otherBlogs)
+                {
+                    <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden hover:border-red-200 hover:shadow-lg transition-all duration-300">
+
+                        <a asp-controller="Blog"
+                           asp-action="Details"
+                           asp-route-id="@blog.Id"
+                           class="block relative overflow-hidden bg-slate-100">
+
+                            @if (!string.IsNullOrEmpty(blog.Thumbnail))
+                            {
+                                <img src="@blog.Thumbnail"
+                                     alt="@blog.Title"
+                                     class="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500" />
+                            }
+                            else
+                            {
+                                <div class="w-full h-52 flex items-center justify-center">
+                                    <i class="fa fa-newspaper-o text-5xl text-slate-300"></i>
+                                </div>
+                            }
+
+                            @if (blog.IsFeatured)
+                            {
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase">
+                                    Nổi bật
+                                </span>
+                            }
+                        </a>
+
+                        <div class="p-5">
+
+                            <div class="flex items-center justify-between gap-2 mb-3">
+
+                                @if (!string.IsNullOrEmpty(blog.Category))
+                                {
+                                    <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold uppercase tracking-wide">
+                                        @blog.Category
+                                    </span>
+                                }
+
+                                <span class="text-[11px] text-slate-400">
+                                    <i class="fa fa-calendar mr-1"></i>
+                                    @blog.PublishedAt?.ToString("dd/MM/yyyy")
+                                </span>
+                            </div>
+
+                            <a asp-controller="Blog"
+                               asp-action="Details"
+                               asp-route-id="@blog.Id"
+                               class="no-underline">
+
+                                <h3 class="text-base font-extrabold text-slate-900 leading-relaxed line-clamp-2 min-h-[48px] group-hover:text-red-600 transition-colors">
+                                    @blog.Title
+                                </h3>
+                            </a>
+
+                            <p class="text-xs text-slate-500 mt-3 leading-relaxed line-clamp-3 min-h-[54px]">
+                                @(blog.Summary ?? "Khám phá thêm thông tin trong bài viết này.")
+                            </p>
+
+                            <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-100">
+
+                                <span class="text-[11px] text-slate-400">
+                                    <i class="fa fa-eye mr-1"></i>
+                                    @blog.ViewCount lượt xem
+                                </span>
+
+                                <a asp-controller="Blog"
+                                   asp-action="Details"
+                                   asp-route-id="@blog.Id"
+                                   class="text-xs font-extrabold text-red-600 hover:text-red-700 no-underline">
+                                    Đọc tiếp
+                                    <i class="fa fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else if (featuredBlog == null)
+        {
+            <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-100 flex items-center justify-center">
+                    <i class="fa fa-newspaper-o text-2xl text-slate-400"></i>
+                </div>
+
+                <h3 class="text-lg font-extrabold text-slate-800">
+                    Chưa có bài viết nào
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Hiện tại chưa có bài viết phù hợp với tìm kiếm của bạn.
+                </p>
+
+                <a asp-controller="Blog"
+                   asp-action="Index"
+                   class="inline-block mt-5 px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white text-sm font-bold rounded-xl no-underline transition">
+                    Xem tất cả bài viết
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+                <p class="text-sm text-slate-500">
+                    Không còn bài viết nào khác.
+                </p>
+            </div>
+        }
+
+    </div>
+</div>

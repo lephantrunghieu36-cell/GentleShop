@@ -28,6 +28,9 @@ public partial class ApplicationDbContext : DbContext
     public DbSet<Banner> Banners => Set<Banner>();
     public DbSet<Review> Reviews => Set<Review>();
     public DbSet<Favorite> Favorites { get; set; }
+    public DbSet<Permission> Permissions { get; set; }
+
+    public DbSet<UserPermission> UserPermissions { get; set; }
     public ApplicationDbContext()
     {
     }
@@ -138,11 +141,6 @@ public partial class ApplicationDbContext : DbContext
             .HasForeignKey(od => od.ProductVariantId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        modelBuilder.Entity<Banner>()
-    .HasOne(b => b.Employee)
-    .WithMany(u => u.Banners)
-    .HasForeignKey(b => b.EmployeeId)
-    .OnDelete(DeleteBehavior.Restrict);
 
         modelBuilder.Entity<Blog>()
             .HasOne(b => b.Employee)
@@ -177,7 +175,29 @@ public partial class ApplicationDbContext : DbContext
         modelBuilder.Entity<Favorite>()
             .HasIndex(f => new { f.UserId, f.ProductId })
             .IsUnique();
+        modelBuilder.Entity<Permission>(entity =>
+        {
+            entity.HasIndex(x => x.Code).IsUnique();
+        });
 
+        modelBuilder.Entity<UserPermission>(entity =>
+        {
+            entity.HasIndex(x => new
+            {
+                x.UserId,
+                x.PermissionId
+            }).IsUnique();
+
+            entity.HasOne(x => x.User)
+                .WithMany(x => x.UserPermissions)
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(x => x.Permission)
+                .WithMany(x => x.UserPermissions)
+                .HasForeignKey(x => x.PermissionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
         OnModelCreatingPartial(modelBuilder);
     }

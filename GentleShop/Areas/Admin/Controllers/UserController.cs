@@ -1,5 +1,6 @@
 ﻿
 using GentleShop.Models;
+using GentleShop.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -290,6 +291,142 @@ namespace GentleShop.Areas.Admin.Controllers
                 success = true,
                 message = "Cập nhật trạng thái tài khoản thành công!"
             });
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Permissions(int userId)
+        {
+            var user = await _context.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u =>
+                    u.Id == userId &&
+                    u.Role == EmployeeRole);
+
+            if (user == null)
+                return NotFound();
+
+            var permissions = await _context.Permissions
+                .AsNoTracking()
+                .OrderBy(p => p.GroupName)
+                .ThenBy(p => p.Id)
+                .ToListAsync();
+
+            var selectedIds = await _context.UserPermissions
+                .AsNoTracking()
+                .Where(up => up.UserId == userId)
+                .Select(up => up.PermissionId)
+                .ToListAsync();
+
+            var model = new UserPermissionViewModel
+            {
+                UserId = user.Id,
+                FullName = user.FullName,
+                Username = user.Username,
+                SelectedPermissionIds = selectedIds,
+
+                Groups = permissions
+                    .GroupBy(p => p.GroupName)
+                    .Select(g => new PermissionGroupViewModel
+                    {
+                        GroupName = g.Key,
+
+                        Permissions = g.Select(p =>
+                            new PermissionItemViewModel
+                            {
+                                Id = p.Id,
+                                Code = p.Code,
+                                Name = p.Name,
+                                Description = p.Description,
+                                IsSelected = selectedIds.Contains(p.Id)
+                            }).ToList()
+                    }).ToList()
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Permissions(
+    int userId,
+    List<int>? permissionIds)
+        {
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u =>
+                    u.Id == userId &&
+                    u.Role == EmployeeRole);
+
+            if (user == null)
+                return NotFound();
+
+            permissionIds ??= new List<int>();
+
+            // Loại bỏ ID trùng lặp
+            permissionIds = permissionIds.Distinct().ToList();
+
+            // Kiểm tra toàn bộ Permission ID có tồn tại
+            var validPermissionIds = await _context.Permissions
+                .Where(p => permissionIds.Contains(p.Id))
+                .Select(p => p.Id)
+                .ToListAsync();
+
+            if (validPermissionIds.Count != permissionIds.Count)
+            {
+                TempData["Error"] = "Danh sách quyền không hợp lệ!";
+                return RedirectToAction(
+                    nameof(Permissions),
+                    new { userId });
+            }
+
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                // Xóa quyền cũ
+                var oldPermissions = await _context.UserPermissions
+                    .Where(up => up.UserId == userId)
+                    .ToListAsync();
+
+                _context.UserPermissions.RemoveRange(oldPermissions);
+
+                // Gán quyền mới
+                var newPermissions = permissionIds.Select(permissionId =>
+                    new UserPermission
+                    {
+                        UserId = userId,
+                        PermissionId = permissionId,
+                        CreatedAt = DateTime.Now
+                    }).ToList();
+
+                _context.UserPermissions.AddRange(newPermissions);
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                TempData["Success"] =
+                    "Cập nhật phân quyền nhân viên thành công!";
+
+                return RedirectToAction(
+                    nameof(Permissions),
+                    new { userId });
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+
+                _logger.LogError(
+                    ex,
+                    "Lỗi khi phân quyền cho UserId {UserId}",
+                    userId);
+
+                TempData["Error"] =
+                    "Không thể lưu phân quyền. Vui lòng thử lại!";
+
+                return RedirectToAction(
+                    nameof(Permissions),
+                    new { userId });
+            }
         }
     }
 }

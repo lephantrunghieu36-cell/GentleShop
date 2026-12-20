@@ -55,7 +55,7 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider
         .GetRequiredService<ApplicationDbContext>();
-    await DbSeeder.SeedAsync(context);
+    await BannerSeeder.SeedAsync(context);
 }
 
 app.Run();

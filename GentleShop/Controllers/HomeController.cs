@@ -18,39 +18,12 @@ namespace GentleShop.Controllers
 
         public async Task<IActionResult> Index()
         {
-            ViewBag.Banners = new[]
-           {
-                new
-                {
-                    Badge = "GAMING COLLECTION",
-                    Title = "Bứt Phá Giới Hạn",
-                    SubTitle = "Làm Chủ Cuộc Chơi",
-                    Description = "Khám phá những mẫu laptop gaming hiệu năng cao, trang bị GPU RTX thế hệ mới và hệ thống tản nhiệt mạnh mẽ.",
-                    Image = "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1600&q=85",
-                    ButtonText = "Khám phá Gaming",
-                    Link = "/Product/Index"
-                },
-                new
-                {
-                    Badge = "BUSINESS COLLECTION",
-                    Title = "Tinh Tế Trong",
-                    SubTitle = "Từng Trải Nghiệm",
-                    Description = "Laptop văn phòng mỏng nhẹ, thiết kế sang trọng, thời lượng pin ấn tượng dành cho công việc và học tập.",
-                    Image = "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1600&q=85",
-                    ButtonText = "Khám phá ngay",
-                    Link = "/Product/Index"
-                },
-                new
-                {
-                    Badge = "PROFESSIONAL WORKSTATION",
-                    Title = "Sức Mạnh Công Nghệ",
-                    SubTitle = "Không Giới Hạn",
-                    Description = "Giải pháp laptop chuyên nghiệp dành cho thiết kế đồ họa, lập trình, dựng phim và xử lý công việc chuyên sâu.",
-                    Image = "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1600&q=85",
-                    ButtonText = "Xem sản phẩm",
-                    Link = "/Product/Index"
-                }
-            };
+            ViewBag.Banners = await _context.Banners
+                .AsNoTracking()
+                .Where(b =>
+                    b.IsActive)
+                .OrderBy(b => b.CreatedAt)
+                .ToListAsync();
 
             var productsQuery = _context.Products
                 .Where(p => p.Status == "active"

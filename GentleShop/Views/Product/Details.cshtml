@@ -40,6 +40,11 @@
 
     bool isFavorite = userId.HasValue &&
         Model.Favorites?.Any(f => f.UserId == userId.Value) == true;
+
+    var reviews = ViewBag.Reviews as List<Review>
+    ?? new List<Review>();
+
+    int reviewCount = ViewBag.ReviewCount ?? 0;
 }
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -176,8 +181,6 @@
                     <i class="fa fa-star"></i>
                 </span>
 
-                <strong>@Model.RatingAvg.ToString("0.0")</strong>
-
                 <span class="text-slate-400">
                     (@Model.RatingCount đánh giá)
                 </span>
@@ -190,9 +193,6 @@
             </div>
 
             <div class="border-t border-slate-100 my-5"></div>
-
-            <!-- GIÁ -->
-            <!-- CHỌN BIẾN THỂ VÀ GIÁ -->
             <div class="bg-red-50 rounded-xl p-5 mt-5">
 
                 <p class="text-xs text-slate-500 mb-2">
@@ -369,60 +369,105 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
+            <!-- DANH SÁCH BÌNH LUẬN -->
             <div class="bg-slate-50 rounded-2xl p-5">
+
                 <h3 class="font-bold text-slate-900 mb-4">
-                    Đánh giá của khách hàng
+                    Bình luận của khách hàng
                 </h3>
 
-                <div class="flex items-center gap-2 mb-3">
-                    @for (int i = 1; i <= 5; i++)
-                    {
-                        <i class="fa fa-star text-amber-400 text-lg"></i>
-                    }
-                    <span class="text-xs text-slate-500 ml-2">
-                        Đánh giá trung bình
-                    </span>
+                <div class="text-sm text-slate-600 mb-5">
+                    Sản phẩm đã nhận được
+                    <strong class="text-slate-900">
+                        @reviewCount
+                    </strong>
+                    bình luận.
                 </div>
 
-                <div class="text-sm text-slate-600">
-                    Sản phẩm đã nhận được
-                    <strong class="text-slate-900">@Model.RatingCount</strong>
-                    lượt đánh giá.
-                </div>
+                @if (reviews.Any())
+                {
+                    <div class="space-y-4">
+
+                        @foreach (var review in reviews)
+                        {
+                            <div class="bg-white rounded-xl p-4 border border-slate-100">
+
+                                <div class="flex items-center justify-between gap-3 mb-2">
+
+                                    <div class="font-semibold text-slate-900">
+                                        @(review.Customer?.FullName
+                                            ?? "Khách hàng")
+                                    </div>
+
+                                    <div class="text-xs text-slate-400">
+                                        @review.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </div>
+
+                                </div>
+
+                                <p class="text-sm text-slate-600 whitespace-pre-line break-words">
+                                    @review.Content
+                                </p>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-8">
+
+                        <i class="fa fa-comments text-4xl text-slate-300 mb-3"></i>
+
+                        <p class="text-sm text-slate-500">
+                            Chưa có bình luận nào cho sản phẩm này.
+                        </p>
+
+                        <p class="text-xs text-slate-400 mt-1">
+                            Hãy là người đầu tiên chia sẻ cảm nhận!
+                        </p>
+
+                    </div>
+                }
+
             </div>
 
+
+            <!-- FORM GỬI BÌNH LUẬN -->
             <div>
+
                 <h3 class="font-bold text-slate-900 mb-4">
-                    Viết đánh giá của bạn
+                    Viết bình luận của bạn
                 </h3>
+
+                @if (TempData["ReviewSuccess"] != null)
+                {
+                    <div class="mb-4 p-3 rounded-xl bg-green-50 text-green-700 text-sm">
+                        <i class="fa fa-check-circle mr-1"></i>
+                        @TempData["ReviewSuccess"]
+                    </div>
+                }
+
+                @if (TempData["ReviewError"] != null)
+                {
+                    <div class="mb-4 p-3 rounded-xl bg-red-50 text-red-700 text-sm">
+                        <i class="fa fa-exclamation-circle mr-1"></i>
+                        @TempData["ReviewError"]
+                    </div>
+                }
 
                 <form asp-controller="Product"
                       asp-action="SubmitReview"
                       method="post">
-
                     @Html.AntiForgeryToken()
 
-                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <input type="hidden"
+                           name="productId"
+                           value="@Model.Id" />
 
                     <label class="block text-sm font-semibold text-slate-700 mb-2">
-                        Mức độ hài lòng
-                    </label>
-
-                    <div class="flex items-center gap-2 mb-5" id="ratingStars">
-                        @for (int i = 1; i <= 5; i++)
-                        {
-                            <button type="button"
-                                    class="rating-star text-2xl text-slate-300 hover:text-amber-400 transition"
-                                    data-rating="@i">
-                                ★
-                            </button>
-                        }
-                    </div>
-
-                    <input type="hidden" name="rating" id="ratingValue" value="5" />
-
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">
-                        Nội dung đánh giá
+                        Nội dung bình luận
                     </label>
 
                     <textarea name="content"
@@ -432,15 +477,18 @@
                               placeholder="Hãy chia sẻ cảm nhận của bạn về sản phẩm..."
                               class="w-full border border-slate-200 rounded-xl p-4 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 resize-none"></textarea>
 
+                    <div class="text-xs text-slate-400 mt-2">
+                        Nội dung tối đa 1000 ký tự.
+                    </div>
+
                     <button type="submit"
                             class="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa fa-paper-plane"></i>
-                        Gửi đánh giá
-                    </button>
 
+                        <i class="fa fa-paper-plane"></i>
+                        Gửi bình luận
+                    </button>
                 </form>
             </div>
-
         </div>
     </section>
     <script src="https://unpkg.com/lucide@latest"></script>

@@ -1,0 +1,83 @@
+﻿@model GentleShop.ViewModels.RevenueStatisticsViewModel
+
+@{
+    ViewData["Title"] = "Thống kê doanh thu";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="pd-20 card-box mb-30">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="text-blue h4">Thống kê doanh thu</h4>
+
+        <form method="get" asp-action="Revenue">
+            <select name="year" class="form-control" onchange="this.form.submit()">
+                @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 5; y--)
+                {
+                    <option value="@y" selected="@(Model.Year == y)">
+                        Năm @y
+                    </option>
+                }
+            </select>
+        </form>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Tổng doanh thu</p>
+                <h3 class="text-success">@Model.TotalRevenue.ToString("N0") đ</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Đơn hàng đã thanh toán</p>
+                <h3>@Model.PaidOrderCount</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card-box pd-20">
+                <p class="text-muted">Giá trị đơn trung bình</p>
+                <h3>@Model.AverageOrderValue.ToString("N0") đ</h3>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-4 mb-3">Biểu đồ doanh thu theo tháng</h5>
+    <canvas id="revenueChart" height="100"></canvas>
+
+    <h5 class="mt-4 mb-3">Chi tiết doanh thu</h5>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+        const revenueLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.MonthlyRevenue.Select(x => "Tháng " + x.Month)));
+
+        const revenueData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+            Model.MonthlyRevenue.Select(x => x.Revenue)));
+
+        new Chart(document.getElementById("revenueChart"), {
+            type: "bar",
+            data: {
+                labels: revenueLabels,
+                datasets: [{
+                    label: "Doanh thu (VNĐ)",
+                    data: revenueData,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: value => value.toLocaleString("vi-VN") + " đ"
+                        }
+                    }
+                }
+            }
+        });
+</script>

@@ -131,11 +131,59 @@
                                     @(item.Variant ?? "-")
                                 </td>
 
+                                
                                 <td>
-                                    <span class="text-muted">
-                                        @(item.Imei ?? "Chưa có IMEI")
-                                    </span>
+                                    <div class="imei-display"
+                                         id="imei-display-@item.Id"
+                                         onclick="showImeiEditor(@item.Id)"
+                                         style="cursor:pointer; min-width:150px;">
+
+                                        <span class="text-muted">
+                                            @(item.Imei ?? "Chưa có IMEI")
+                                        </span>
+
+                                        <i class="fa fa-pencil ml-1 text-muted"
+                                           style="font-size:12px;"></i>
+                                    </div>
+
+                                    <form asp-area="Employee"
+                                          asp-controller="Variant"
+                                          asp-action="UpdateImei"
+                                          method="post"
+                                          id="imei-form-@item.Id"
+                                          style="display:none; min-width:220px;">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden" name="id" value="@item.Id" />
+
+                                        <div class="input-group input-group-sm">
+                                            <input type="text"
+                                                   name="imei"
+                                                   class="form-control"
+                                                   maxlength="255"
+                                                   value="@item.Imei"
+                                                   placeholder="Nhập IMEI..."
+                                                   required />
+
+                                            <div class="input-group-append">
+                                                <button type="submit"
+                                                        class="btn btn-success"
+                                                        title="Lưu">
+                                                    <i class="fa fa-check"></i>
+                                                </button>
+
+                                                <button type="button"
+                                                        class="btn btn-secondary"
+                                                        onclick="hideImeiEditor(@item.Id)"
+                                                        title="Hủy">
+                                                    <i class="fa fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
                                 </td>
+
 
 
                                 <td>
@@ -303,4 +351,31 @@
         document.getElementById('price-display-' + id).style.display = 'block';
         document.getElementById('price-form-' + id).style.display = 'none';
     }
+    
+    function showImeiEditor(id) {
+        const display = document.getElementById("imei-display-" + id);
+        const form = document.getElementById("imei-form-" + id);
+
+        if (display && form) {
+            display.style.display = "none";
+            form.style.display = "block";
+
+            const input = form.querySelector('input[name="imei"]');
+            if (input) {
+                input.focus();
+                input.select();
+            }
+        }
+    }
+
+    function hideImeiEditor(id) {
+        const display = document.getElementById("imei-display-" + id);
+        const form = document.getElementById("imei-form-" + id);
+
+        if (display && form) {
+            display.style.display = "block";
+            form.style.display = "none";
+        }
+    }
+
 </script>

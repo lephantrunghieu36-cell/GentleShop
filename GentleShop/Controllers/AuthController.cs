@@ -13,9 +13,9 @@ namespace GentleShop.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IConfiguration _configuration;
 
-        private const int CustomerRole = 0;
+        private const int CustomerRole = 2;
         private const int EmployeeRole = 1;
-        private const int AdminRole = 2;
+        private const int AdminRole = 0;
 
         public AuthController(
     ApplicationDbContext context,
@@ -164,7 +164,6 @@ namespace GentleShop.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
-            // Hash mật khẩu trước khi lưu tạm
             var regUser = new
             {
                 Username = username,
@@ -175,13 +174,10 @@ namespace GentleShop.Controllers
                 Password = BCrypt.Net.BCrypt.HashPassword(model.Password)
             };
 
-            // Lưu thông tin đăng ký vào Session
             HttpContext.Session.SetString(
                 "RegUser",
                 JsonSerializer.Serialize(regUser)
             );
-
-            // Tạo OTP 6 chữ số
             string otp = Random.Shared.Next(100000, 1000000).ToString();
 
             HttpContext.Session.SetString("RegOtp", otp);
@@ -340,7 +336,7 @@ namespace GentleShop.Controllers
                 Phone = regUser.Phone,
                 Address = regUser.Address,
                 Password = regUser.Password,
-                Role = 0,
+                Role = 2,
                 Status = true,
                 CreatedAt = DateTime.Now
             };

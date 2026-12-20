@@ -159,7 +159,6 @@ namespace GentleShop.Controllers
 
             return View(model);
         }
-
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
@@ -180,10 +179,94 @@ namespace GentleShop.Controllers
 
             ViewBag.Variants = variants;
 
+            var reviews = await _context.Reviews
+                .AsNoTracking()
+                .Include(r => r.Customer)
+                .Where(r =>
+                    r.ProductId == id)
+                .OrderByDescending(r => r.CreatedAt)
+                .ToListAsync();
+
+            ViewBag.Reviews = reviews;
+            ViewBag.ReviewCount = reviews.Count;
+
             product.ViewCount++;
             await _context.SaveChangesAsync();
 
             return View(product);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SubmitReview(
+            int productId,
+            string? content)
+        {
+            var customerId = HttpContext.Session.GetInt32("UserId");
+            var role = HttpContext.Session.GetInt32("Role");
+
+            if (customerId == null)
+            {
+                TempData["ReviewError"] =
+                    "Vui lòng đăng nhập để bình luận sản phẩm!";
+
+                return RedirectToAction("Login", "Account");
+            }
+
+            if (role != 2)
+            {
+                TempData["ReviewError"] =
+                    "Chỉ khách hàng mới có thể bình luận sản phẩm!";
+
+                return RedirectToAction(nameof(Details),
+                    new { id = productId });
+            }
+
+            var productExists = await _context.Products
+                .AnyAsync(p => p.Id == productId);
+
+            if (!productExists)
+                return NotFound();
+
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                TempData["ReviewError"] =
+                    "Vui lòng nhập nội dung bình luận!";
+
+                return RedirectToAction(nameof(Details),
+                    new { id = productId });
+            }
+
+            content = content.Trim();
+
+            if (content.Length > 1000)
+            {
+                TempData["ReviewError"] =
+                    "Nội dung bình luận không được vượt quá 1000 ký tự!";
+
+                return RedirectToAction(nameof(Details),
+                    new { id = productId });
+            }
+
+            var review = new Review
+            {
+                ProductId = productId,
+                CustomerId = customerId.Value,
+                Content = content,
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now
+            };
+
+            _context.Reviews.Add(review);
+
+            await _context.SaveChangesAsync();
+
+            TempData["ReviewSuccess"] =
+                "Gửi bình luận thành công!";
+
+            return RedirectToAction(nameof(Details),
+                new { id = productId });
         }
 
         [HttpPost]

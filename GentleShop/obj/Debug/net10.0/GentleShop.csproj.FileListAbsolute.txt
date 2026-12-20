@@ -420,7 +420,6 @@ D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\n4jvid89oq-{0}-6
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\a79g6z490i-{0}-eild1y7a2h-eild1y7a2h.gz
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\z9c9t8j480-{0}-ak4b5inmb1-ak4b5inmb1.gz
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\e8xq85qst7-{0}-ak4b5inmb1-ak4b5inmb1.gz
-D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\pzobn5jg63-{0}-5ipweew5fc-5ipweew5fc.gz
 D:\Documents\GentleShop\GentleShop\bin\Debug\net10.0\GentleShop.runtimeconfig.dev.json
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
@@ -434,3 +433,4 @@ D:\Documents\GentleShop\GentleShop\bin\Debug\net10.0\BCrypt-Net-Next.dll
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\1r9vy2octg-{0}-rjdcloqhyr-rjdcloqhyr.gz
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\i6i72e86fa-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\jau34ha9v3-{0}-s4lgjzma9z-s4lgjzma9z.gz
+D:\Documents\GentleShop\GentleShop\obj\Debug\net10.0\compressed\pzobn5jg63-{0}-bo1dld3uy8-bo1dld3uy8.gz

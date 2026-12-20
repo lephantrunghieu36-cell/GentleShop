@@ -1,4 +1,36 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext Db
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var currentUserId = HttpContextAccessor.HttpContext?
+        .Session.GetInt32("UserId");
+
+    var currentUser = currentUserId.HasValue
+        ? await Db.Users
+            .AsNoTracking()
+            .Where(u => u.Id == currentUserId.Value)
+            .Select(u => new { u.Id, u.Role })
+            .FirstOrDefaultAsync()
+        : null;
+
+    bool isAdmin = currentUser?.Role == 0;
+
+    var permissionCodes = currentUser?.Role == 1
+        ? await Db.UserPermissions
+            .AsNoTracking()
+            .Where(up => up.UserId == currentUser.Id)
+            .Select(up => up.Permission.Code)
+            .ToHashSetAsync()
+        : new HashSet<string>();
+
+    bool Can(string code)
+    {
+        return isAdmin || permissionCodes.Contains(code);
+    }
+}
+
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -43,7 +75,7 @@
                             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThQm6LnaQsPoeLbqcqQjy3K-_VdaU9HicmsQ&s"
                                  style="height: 50px;" alt="" />
                         </span>
-                        <span class="user-name">Quản trị viên</span>
+                        <span class="user-name">Nhân viên</span>
                     </a>
                     <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
                         <a class="dropdown-item" asp-controller="Home" asp-action="Profile"><i class="dw dw-user"></i>Profile</a>
@@ -162,7 +194,6 @@
         <div class="menu-block customscroll">
             <div class="sidebar-menu">
 
-                
                 <ul id="accordion-menu">
                     <li>
                         <a asp-area="Employee"
@@ -173,193 +204,366 @@
                             <span class="mtext">Trang chủ</span>
                         </a>
                     </li>
+                    @if (Can("Report.User.View") || Can("Report.Revenue.View"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-bar-chart-line"></span>
+                                <span class="mtext">Báo cáo thống kê</span>
+                            </a>
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-bar-chart-line"></span>
-                            <span class="mtext">Báo cáo thống kê</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Faculty" asp-action="Index">
-                                    Thống kê người dùng
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Major" asp-action="Index">
-                                    Thống kê doanh thu
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                            <ul class="submenu">
+                                @if (Can("Report.User.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Statistics"
+                                           asp-action="Users">
+                                            Thống kê người dùng
+                                        </a>
+                                    </li>
+                                }
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-tags"></span>
-                            <span class="mtext">Quản lý danh mục</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Category" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Category" asp-action="Create">
-                                    Thêm mới
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                                @if (Can("Report.Revenue.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Statistics"
+                                           asp-action="Revenue">
+                                            Thống kê doanh thu
+                                        </a>
+                                    </li>
+                                }
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-award"></span>
-                            <span class="mtext">Quản lý thương hiệu</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Brand" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Brand" asp-action="Create">
-                                    Thêm mới
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                                @if (Can("Report.Order.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Statistics"
+                                           asp-action="Orders">
+                                            Thống kê đơn hàng
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-box-seam"></span>
-                            <span class="mtext">Quản lý sản phẩm</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Product" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Product" asp-action="Create">
-                                    Thêm mới
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                    @if (Can("Category.View") ||
+                         Can("Category.Create") ||
+                         Can("Category.Edit") ||
+                         Can("Category.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-tags"></span>
+                                <span class="mtext">Quản lý danh mục</span>
+                            </a>
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-boxes"></span>
-                            <span class="mtext">Quản lý tồn kho</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Variant" asp-action="Index">
-                                    Tồn kho
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Variant" asp-action="List">
-                                    Tra cứu phiếu nhập
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Variant" asp-action="Create">
-                                    Tạo phiếu nhập
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                            <ul class="submenu">
+                                @if (Can("Category.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Category"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-receipt"></span>
-                            <span class="mtext">Quản lý đơn hàng</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Order" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                                @if (Can("Category.Create"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Category"
+                                           asp-action="Create">
+                                            Thêm mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-ticket-perforated"></span>
-                            <span class="mtext">Quản lý voucher</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Voucher" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Voucher" asp-action="Create">
-                                    Thêm mới
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                    <!-- Quản lý thương hiệu -->
+                    @if (Can("Brand.View") ||
+                         Can("Brand.Create") ||
+                         Can("Brand.Edit") ||
+                         Can("Brand.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-award"></span>
+                                <span class="mtext">Quản lý thương hiệu</span>
+                            </a>
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-journal-text"></span>
-                            <span class="mtext">Quản lý blog</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Blog" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Blog" asp-action="Create">
-                                    Thêm mới
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                            <ul class="submenu">
+                                @if (Can("Brand.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Brand"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-images"></span>
-                            <span class="mtext">Quản lý banner</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Banner" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                            <li>
-                                <a asp-area="Employee" asp-controller="Banner" asp-action="Create">
-                                    Thêm mới
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                                @if (Can("Brand.Create"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Brand"
+                                           asp-action="Create">
+                                            Thêm mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
 
-                    <li class="dropdown">
-                        <a href="javascript:;" class="dropdown-toggle">
-                            <span class="micon bi bi-chat-square-text"></span>
-                            <span class="mtext">Quản lý bình luận</span>
-                        </a>
-                        <ul class="submenu">
-                            <li>
-                                <a asp-area="Employee" asp-controller="Review" asp-action="Index">
-                                    Danh sách
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
+                    @if (Can("Product.View") ||
+                         Can("Product.Create") ||
+                         Can("Product.Edit") ||
+                         Can("Product.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-box-seam"></span>
+                                <span class="mtext">Quản lý sản phẩm</span>
+                            </a>
 
-                    
+                            <ul class="submenu">
+                                @if (Can("Product.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Product"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (Can("Product.Create"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Product"
+                                           asp-action="Create">
+                                            Thêm mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    @if (Can("Variant.View") ||
+                         Can("Variant.Create") ||
+                         Can("Variant.Edit") ||
+                         Can("Variant.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-boxes"></span>
+                                <span class="mtext">Quản lý tồn kho</span>
+                            </a>
+
+                            <ul class="submenu">
+                                @if (Can("Variant.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Variant"
+                                           asp-action="Index">
+                                            Tồn kho
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Variant"
+                                           asp-action="List">
+                                            Tra cứu phiếu nhập
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (Can("Variant.Create"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Variant"
+                                           asp-action="Create">
+                                            Tạo phiếu nhập
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                    @if (Can("Order.View") || Can("Order.Edit"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-receipt"></span>
+                                <span class="mtext">Quản lý đơn hàng</span>
+                            </a>
+
+                            <ul class="submenu">
+                                @if (Can("Order.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Order"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    @if (Can("Voucher.View") ||
+                         Can("Voucher.Create") ||
+                         Can("Voucher.Edit") ||
+                         Can("Voucher.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-ticket-perforated"></span>
+                                <span class="mtext">Quản lý voucher</span>
+                            </a>
+
+                            <ul class="submenu">
+                                @if (Can("Voucher.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Voucher"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (Can("Voucher.Create"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Voucher"
+                                           asp-action="Create">
+                                            Thêm mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    @if (Can("Blog.View") ||
+                         Can("Blog.Create") ||
+                         Can("Blog.Edit") ||
+                         Can("Blog.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-journal-text"></span>
+                                <span class="mtext">Quản lý blog</span>
+                            </a>
+
+                            <ul class="submenu">
+                                @if (Can("Blog.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Blog"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (Can("Blog.Create"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Blog"
+                                           asp-action="Create">
+                                            Thêm mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    @if (Can("Banner.View") ||
+                         Can("Banner.Create") ||
+                         Can("Banner.Edit") ||
+                         Can("Banner.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-images"></span>
+                                <span class="mtext">Quản lý banner</span>
+                            </a>
+
+                            <ul class="submenu">
+                                @if (Can("Banner.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Banner"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (Can("Banner.Create"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Banner"
+                                           asp-action="Create">
+                                            Thêm mới
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    @if (Can("Review.View") || Can("Review.Delete"))
+                    {
+                        <li class="dropdown">
+                            <a href="javascript:;" class="dropdown-toggle">
+                                <span class="micon bi bi-chat-square-text"></span>
+                                <span class="mtext">Quản lý bình luận</span>
+                            </a>
+
+                            <ul class="submenu">
+                                @if (Can("Review.View"))
+                                {
+                                    <li>
+                                        <a asp-area="Employee"
+                                           asp-controller="Review"
+                                           asp-action="Index">
+                                            Danh sách
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+
+
                 </ul>
             </div>
         </div>

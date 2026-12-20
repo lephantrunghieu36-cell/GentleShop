@@ -12,6 +12,10 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="~/css/style.css" />
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased flex flex-col"
@@ -93,7 +97,7 @@
                                         </a>
 
                                         <a asp-controller="Order"
-                                           asp-action="Index"
+                                           asp-action="History"
                                            class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors font-semibold no-underline">
                                             Đơn hàng của tôi
                                         </a>
@@ -194,7 +198,10 @@
                                asp-action="Index" class="hover:text-red-600 transition-colors cursor-pointer py-1 no-underline">
                                 Gaming
                             </a>
-                            
+                            <a asp-controller="Blog"
+                               asp-action="Index" class="hover:text-red-600 transition-colors cursor-pointer py-1 no-underline">
+                                Bài viết
+                            </a>
                         </nav>
                     </div>
                 </div>

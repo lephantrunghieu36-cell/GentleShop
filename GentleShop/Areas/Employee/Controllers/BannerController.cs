@@ -17,7 +17,6 @@ namespace GentleShop.Areas.Employee.Controllers
         };
 
         private const long MaxFileSize = 5 * 1024 * 1024;
-
         public BannerController(
             ApplicationDbContext context,
             IWebHostEnvironment environment)
@@ -42,8 +41,7 @@ namespace GentleShop.Areas.Employee.Controllers
             ViewBag.Search = search;
 
             var banners = await query
-                .OrderBy(b => b.DisplayOrder)
-                .ThenByDescending(b => b.CreatedAt)
+                .OrderBy(b => b.CreatedAt)
                 .ToListAsync();
 
             return View(banners);
@@ -54,8 +52,6 @@ namespace GentleShop.Areas.Employee.Controllers
         {
             return View(new Banner
             {
-                StartDate = DateTime.Today,
-                DisplayOrder = 0,
                 IsActive = true
             });
         }
@@ -64,59 +60,50 @@ namespace GentleShop.Areas.Employee.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            Banner banner,
-            IFormFile? imageFile)
+    Banner banner,
+    IFormFile? imageFile)
         {
-            ValidateBanner(banner, true);
 
-            if (imageFile == null || imageFile.Length == 0)
+            try
             {
-                ModelState.AddModelError(
-                    "imageFile",
-                    "Vui lòng chọn ảnh banner!");
-            }
-            else if (!ValidateImage(imageFile))
-            {
-                ModelState.AddModelError(
-                    "imageFile",
-                    "Ảnh không hợp lệ. Chỉ chấp nhận JPG, JPEG, PNG, WEBP và tối đa 5MB!");
-            }
+                ModelState.Remove(nameof(Banner.Image));
 
-            if (!ModelState.IsValid)
-                return View(banner);
+                ValidateBanner(banner, true);
 
-            banner.Title = banner.Title.Trim();
-            banner.Subtitle = banner.Subtitle?.Trim();
-            banner.Link = string.IsNullOrWhiteSpace(banner.Link)
-                ? null
-                : banner.Link.Trim();
+                if (imageFile == null || imageFile.Length == 0)
+                {
+                    ModelState.AddModelError(
+                        "imageFile",
+                        "Vui lòng chọn ảnh banner!");
+                }
+                else if (!ValidateImage(imageFile))
+                {
+                    ModelState.AddModelError(
+                        "imageFile",
+                        "Ảnh không hợp lệ. Chỉ chấp nhận JPG, JPEG, PNG, WEBP và tối đa 5MB!");
+                }
 
-            banner.Image = await UploadImage(imageFile!);
+                banner.Title = banner.Title.Trim();
+                banner.Subtitle = banner.Subtitle?.Trim();
+                banner.Image = await UploadImage(imageFile!);
+                banner.CreatedAt = DateTime.Now;
+                banner.UpdatedAt = DateTime.Now;
 
-            banner.CreatedAt = DateTime.Now;
-            banner.UpdatedAt = DateTime.Now;
+                _context.Banners.Add(banner);
 
-            var employeeId = HttpContext.Session.GetInt32("UserId");
-
-            if (employeeId == null)
-            {
-                DeleteImage(banner.Image);
-
-                TempData["Error"] =
-                    "Không xác định được tài khoản nhân viên!";
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Thêm banner thành công!";
 
                 return RedirectToAction(nameof(Index));
             }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Có lỗi xảy ra khi lưu Banner: " + ex.Message);
 
-            banner.EmployeeId = employeeId.Value;
-
-            _context.Banners.Add(banner);
-
-            await _context.SaveChangesAsync();
-
-            TempData["Success"] = "Thêm banner thành công!";
-
-            return RedirectToAction(nameof(Index));
+                return View(banner);
+            }
         }
 
 
@@ -135,72 +122,78 @@ namespace GentleShop.Areas.Employee.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(
-            int id,
-            Banner banner,
-            IFormFile? imageFile)
+     int id,
+     Banner banner,
+     IFormFile? imageFile)
         {
-            var existingBanner = await _context.Banners
-                .FirstOrDefaultAsync(b => b.Id == id);
-
-            if (existingBanner == null)
-                return NotFound();
-
-            ValidateBanner(banner, false);
-
-            if (imageFile != null && imageFile.Length > 0)
+            try
             {
-                if (!ValidateImage(imageFile))
+                var existingBanner = await _context.Banners
+                    .FirstOrDefaultAsync(b => b.Id == id);
+
+                if (existingBanner == null)
                 {
-                    ModelState.AddModelError(
-                        "imageFile",
-                        "Ảnh không hợp lệ. Chỉ chấp nhận JPG, JPEG, PNG, WEBP và tối đa 5MB!");
+                    return NotFound();
                 }
-            }
 
-            if (!ModelState.IsValid)
-            {
-                banner.Id = id;
+
                 banner.Image = existingBanner.Image;
-                banner.EmployeeId = existingBanner.EmployeeId;
-                banner.CreatedAt = existingBanner.CreatedAt;
 
-                return View(banner);
-            }
+                ModelState.Remove(nameof(Banner.Image));
 
-            existingBanner.Title = banner.Title.Trim();
-            existingBanner.Subtitle = banner.Subtitle?.Trim();
+                ValidateBanner(banner, false);
 
-            existingBanner.Link = string.IsNullOrWhiteSpace(banner.Link)
-                ? null
-                : banner.Link.Trim();
+                if (imageFile != null && imageFile.Length > 0)
+                {
+                    if (!ValidateImage(imageFile))
+                    {
 
-            existingBanner.DisplayOrder = banner.DisplayOrder;
-            existingBanner.IsActive = banner.IsActive;
-            existingBanner.StartDate = banner.StartDate;
-            existingBanner.EndDate = banner.EndDate;
-            existingBanner.UpdatedAt = DateTime.Now;
+                        ModelState.AddModelError(
+                            "imageFile",
+                            "Ảnh không hợp lệ. Chỉ chấp nhận JPG, JPEG, PNG, WEBP và tối đa 5MB!");
+                    }
+                }
+             
 
-            if (imageFile != null && imageFile.Length > 0)
-            {
-                string? oldImage = existingBanner.Image;
+                if (!ModelState.IsValid)
+                {
+                    banner.Id = id;
+                    banner.Image = existingBanner.Image;
+                    banner.CreatedAt = existingBanner.CreatedAt;
 
-                existingBanner.Image = await UploadImage(imageFile);
+                    return View(banner);
+                }
+
+                existingBanner.Title = banner.Title.Trim();
+                existingBanner.Subtitle = banner.Subtitle?.Trim();
+                existingBanner.IsActive = banner.IsActive;
+                existingBanner.UpdatedAt = DateTime.Now;
+
+                if (imageFile != null && imageFile.Length > 0)
+                {
+                    string? oldImage = existingBanner.Image;
+                    string newImage = await UploadImage(imageFile);
+                    existingBanner.Image = newImage;
+
+                    await _context.SaveChangesAsync();
+                    DeleteImage(oldImage);
+
+                    TempData["Success"] =
+                        "Cập nhật banner và hình ảnh thành công!";
+
+                    return RedirectToAction(nameof(Index));
+                }
 
                 await _context.SaveChangesAsync();
 
-                DeleteImage(oldImage);
-
-                TempData["Success"] =
-                    "Cập nhật banner và hình ảnh thành công!";
+                TempData["Success"] = "Cập nhật banner thành công!";
 
                 return RedirectToAction(nameof(Index));
             }
-
-            await _context.SaveChangesAsync();
-
-            TempData["Success"] = "Cập nhật banner thành công!";
-
-            return RedirectToAction(nameof(Index));
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
 
 
@@ -263,74 +256,8 @@ namespace GentleShop.Areas.Employee.Controllers
                         "Mô tả phụ không được vượt quá 500 ký tự!");
                 }
             }
-
-            if (!string.IsNullOrWhiteSpace(banner.Link))
-            {
-                banner.Link = banner.Link.Trim();
-
-                if (banner.Link.Length > 255)
-                {
-                    ModelState.AddModelError(
-                        nameof(banner.Link),
-                        "Đường dẫn không được vượt quá 255 ký tự!");
-                }
-                else if (!IsValidLink(banner.Link))
-                {
-                    ModelState.AddModelError(
-                        nameof(banner.Link),
-                        "Đường dẫn không hợp lệ!");
-                }
-            }
-
-            if (banner.DisplayOrder < 0)
-            {
-                ModelState.AddModelError(
-                    nameof(banner.DisplayOrder),
-                    "Thứ tự hiển thị không được âm!");
-            }
-
-            if (banner.StartDate == default)
-            {
-                ModelState.AddModelError(
-                    nameof(banner.StartDate),
-                    "Vui lòng chọn ngày bắt đầu!");
-            }
-
-            if (banner.EndDate.HasValue)
-            {
-                if (banner.StartDate != default &&
-                    banner.EndDate.Value <= banner.StartDate)
-                {
-                    ModelState.AddModelError(
-                        nameof(banner.EndDate),
-                        "Ngày kết thúc phải sau ngày bắt đầu!");
-                }
-            }
-
-            if (isCreate &&
-                banner.StartDate != default &&
-                banner.StartDate.Date < DateTime.Today)
-            {
-                ModelState.AddModelError(
-                    nameof(banner.StartDate),
-                    "Ngày bắt đầu không được ở trong quá khứ!");
-            }
         }
 
-        private bool IsValidLink(string link)
-        {
-            if (link.StartsWith("/") &&
-                !link.StartsWith("//"))
-            {
-                return true;
-            }
-            return Uri.TryCreate(
-                link,
-                UriKind.Absolute,
-                out Uri? uri)
-                && (uri.Scheme == Uri.UriSchemeHttp ||
-                    uri.Scheme == Uri.UriSchemeHttps);
-        }
 
         private bool ValidateImage(IFormFile file)
         {

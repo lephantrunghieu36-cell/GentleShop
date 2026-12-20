@@ -169,7 +169,54 @@
                     }
                 </div>
 
+                <div class="py-4 border-b border-slate-100">
+
+                    <h3 class="text-sm font-extrabold text-slate-900 mb-3">
+                        <i class="fa fa-ticket text-red-500 mr-2"></i>
+                        Mã giảm giá
+                    </h3>
+
+                    @if (Model.AvailableVouchers.Any())
+                    {
+                        <select asp-for="Order.VoucherId"
+                                id="voucherSelect"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-red-500">
+
+                            <option value="">Không sử dụng voucher</option>
+
+                            @foreach (var voucher in Model.AvailableVouchers)
+                            {
+                                <option value="@voucher.Id"
+                                        data-type="@voucher.Type"
+                                        data-discount="@voucher.DiscountValue"
+                                        data-min="@voucher.MinAmount">
+
+                                    @voucher.Code -
+                                    @(voucher.Type == "percent"
+                                        ? $"Giảm {voucher.DiscountValue}%"
+                                        : $"Giảm {voucher.DiscountValue:N0}đ")
+                                    (Đơn tối thiểu @voucher.MinAmount.ToString("N0")đ)
+
+                                </option>
+                            }
+
+                        </select>
+
+                        <p class="text-xs text-slate-500 mt-2">
+                            Chọn voucher phù hợp để nhận ưu đãi khi thanh toán nhé.
+                        </p>
+                    }
+                    else
+                    {
+                        <div class="p-3 rounded-xl bg-slate-50 text-sm text-slate-500">
+                            Hiện không có voucher phù hợp với đơn hàng của bạn.
+                        </div>
+                    }
+
+                </div>
+
                 <div class="py-4 space-y-3 text-xs sm:text-sm border-b border-slate-100">
+
                     <div class="flex items-center justify-between text-slate-600">
                         <span>Tạm tính</span>
                         <span class="font-bold text-slate-900">
@@ -183,19 +230,25 @@
                     </div>
 
                     <div class="flex items-center justify-between text-slate-600">
-                        <span>Ưu đãi thành viên</span>
-                        <span class="font-bold text-slate-900">0đ</span>
+                        <span>Ưu đãi voucher</span>
+                        <span id="discountAmount" class="font-bold text-emerald-600">
+                            -0đ
+                        </span>
                     </div>
+
                 </div>
+
                 <div class="pt-4 flex items-baseline justify-between">
                     <span class="text-sm font-extrabold text-slate-900">
                         Tổng thanh toán
                     </span>
 
                     <div class="text-right">
-                        <div class="text-xl sm:text-2xl font-extrabold text-red-600">
+                        <div id="finalAmount"
+                             class="text-xl sm:text-2xl font-extrabold text-red-600">
                             @Model.Cart.TotalAmount.ToString("N0")đ
                         </div>
+
                         <span class="text-[11px] text-slate-400">
                             (Đã bao gồm VAT)
                         </span>
@@ -208,11 +261,8 @@
                 <h2 class="text-base font-extrabold text-slate-900 pb-3 mb-4 border-b border-slate-100">
                     Phương thức thanh toán
                 </h2>
-
                 
                 <div class="space-y-3 mb-6">
-
-                    <!-- COD -->
                     <label class="block cursor-pointer">
                         <input type="radio"
                                asp-for="Order.PaymentMethod"
@@ -332,3 +382,57 @@
     </form>
 
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const voucherSelect = document.getElementById("voucherSelect");
+        const discountElement = document.getElementById("discountAmount");
+        const finalAmountElement = document.getElementById("finalAmount");
+
+        const totalAmount = @Model.Cart.TotalAmount.ToString(
+            System.Globalization.CultureInfo.InvariantCulture
+        );
+
+        function formatMoney(amount) {
+            return amount.toLocaleString("vi-VN") + "đ";
+        }
+
+        function calculateVoucher() {
+
+            let discount = 0;
+
+            if (voucherSelect && voucherSelect.value) {
+
+                const option = voucherSelect.options[voucherSelect.selectedIndex];
+
+                const type = option.dataset.type;
+                const discountValue = Number(option.dataset.discount);
+                const minAmount = Number(option.dataset.min);
+
+                if (totalAmount >= minAmount) {
+
+                    if (type === "percent") {
+                        discount = totalAmount * discountValue / 100;
+                    }
+                    else if (type === "fixed") {
+                        discount = discountValue;
+                    }
+
+                    discount = Math.min(discount, totalAmount);
+                }
+            }
+
+            const finalAmount = totalAmount - discount;
+
+            discountElement.textContent = "-" + formatMoney(discount);
+            finalAmountElement.textContent = formatMoney(finalAmount);
+        }
+
+        if (voucherSelect) {
+            voucherSelect.addEventListener("change", calculateVoucher);
+        }
+
+        calculateVoucher();
+    });
+</script>

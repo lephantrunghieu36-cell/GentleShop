@@ -1,0 +1,215 @@
+﻿@model IEnumerable<GentleShop.Models.Review>
+
+@{
+    ViewData["Title"] = "Quản lý bình luận";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Quản lý bình luận</h4>
+                    </div>
+
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Employee"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active">
+                                Bình luận sản phẩm
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="card-box mb-30">
+            <div class="pd-20">
+                <h4 class="text-blue h4">
+                    Danh sách bình luận sản phẩm
+                </h4>
+            </div>
+
+            <div class="pd-20 border-bottom">
+
+                <form method="get"
+                      asp-area="Employee"
+                      asp-controller="Review"
+                      asp-action="Index">
+
+                    <div class="row">
+
+                        <div class="col-md-5 mb-2">
+                            <input type="text"
+                                   name="search"
+                                   value="@ViewBag.Search"
+                                   class="form-control"
+                                   placeholder="Tìm nội dung, sản phẩm, khách hàng..." />
+                        </div>
+
+                        <div class="col-md-4 mb-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-search"></i> Tìm kiếm
+                            </button>
+
+                            <a asp-area="Employee"
+                               asp-controller="Review"
+                               asp-action="Index"
+                               class="btn btn-secondary">
+                                Làm mới
+                            </a>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+
+            <div class="pb-20">
+                <table class="data-table table stripe hover nowrap">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Sản phẩm</th>
+                            <th>Khách hàng</th>
+                            <th>Nội dung bình luận</th>
+                            <th>Ngày gửi</th>
+                            <th>Trạng thái</th>
+                            <th class="datatable-nosort">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var review in Model)
+                            {
+                                <tr>
+                                    <td>@review.Id</td>
+
+                                    <td>
+                                        <strong>
+                                            @(review.Product?.Name ?? "Sản phẩm đã xóa")
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @(review.Customer?.FullName ?? "Khách hàng")
+                                    </td>
+
+                                    <td style="white-space:normal; min-width:200px; max-width:350px;">
+                                        @if (!string.IsNullOrWhiteSpace(review.Content))
+                                        {
+                                            @(review.Content.Length > 100
+                                                ? review.Content.Substring(0, 100) + "..."
+                                                : review.Content)
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                Không có nội dung
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @review.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        <a
+                                           asp-controller="Product"
+                                           asp-action="Details"
+                                           asp-route-id="@review.ProductId"
+                                           class="btn btn-info btn-sm"
+                                           title="Chi tiết">
+                                            <i class="dw dw-eye"></i>
+                                        </a>
+
+                                        <form asp-area="Employee"
+                                              asp-controller="Review"
+                                              asp-action="Delete"
+                                              asp-route-id="@review.Id"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Bạn có chắc chắn muốn xóa bình luận này?');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm"
+                                                    title="Xóa">
+                                                <i class="dw dw-delete-3"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center">
+                                    Chưa có bình luận nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/vendors/scripts/core.js"></script>
+<script src="~/vendors/scripts/script.min.js"></script>
+<script src="~/vendors/scripts/process.js"></script>
+<script src="~/vendors/scripts/layout-settings.js"></script>
+
+<script src="~/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+<script src="~/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+<script src="~/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        if ($.fn.dataTable.isDataTable('.data-table')) {
+            $('.data-table').DataTable().destroy();
+        }
+
+        $('.data-table').DataTable({
+            responsive: true,
+            autoWidth: false,
+            order: [[0, 'desc']]
+        });
+    });
+</script>

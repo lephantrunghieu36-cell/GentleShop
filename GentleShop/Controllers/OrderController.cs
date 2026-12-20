@@ -34,7 +34,6 @@ namespace GentleShop.Controllers
             _context = context;
             _momoService = momoService;
             _vnpayService = vnpayService;
-            _logger = logger;
             _configuration = configuration;
         }
         private CartModel GetCart()
@@ -62,18 +61,9 @@ namespace GentleShop.Controllers
 
             if (!cart.Items.Any())
             {
-                TempData["CartError"] = "Giỏ hàng của bạn đang trống.";
+                TempData["CartError"] = "Giỏ hàng của bạn đang trống!";
                 return RedirectToAction("Index", "Cart");
             }
-
-            var model = new CheckoutViewModel
-            {
-                Cart = cart,
-                Order = new Order
-                {
-                    PaymentMethod = "cod"
-                }
-            };
 
             var customerId = HttpContext.Session.GetInt32("UserId");
 
@@ -82,10 +72,34 @@ namespace GentleShop.Controllers
                 return RedirectToAction("Login", "Auth");
             }
 
+            var now = DateTime.Now;
+
+            var vouchers = await _context.Vouchers
+                .Where(v =>
+                    v.Status == "active" &&
+                    v.Quantity > 0 &&
+                    v.StartDate <= now &&
+                    v.EndDate >= now &&
+                    v.MinAmount <= cart.TotalAmount)
+                .OrderBy(v => v.MinAmount)
+                .ToListAsync();
+
+            var model = new CheckoutViewModel
+            {
+                Cart = cart,
+
+                Order = new Order
+                {
+                    PaymentMethod = "cod"
+                },
+
+                AvailableVouchers = vouchers,
+                DiscountAmount = 0,
+                FinalAmount = cart.TotalAmount
+            };
+
             return View(model);
         }
-        private readonly ILogger<OrderController> _logger;
-
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -121,7 +135,7 @@ namespace GentleShop.Controllers
 
                     TempData["CheckoutError"] = string.Join(" | ", errors);
 
-                    model.Cart = cart;
+                    await PrepareCheckoutViewModel(model, cart);
                     return View(model);
                 }
 
@@ -130,7 +144,7 @@ namespace GentleShop.Controllers
                     TempData["CheckoutError"] =
                         "Số lượng sản phẩm không hợp lệ.";
 
-                    model.Cart = cart;
+                    await PrepareCheckoutViewModel(model, cart);
                     return View(model);
                 }
 
@@ -153,23 +167,58 @@ namespace GentleShop.Controllers
                     TempData["CheckoutError"] =
                         "Một hoặc nhiều sản phẩm không còn!";
 
-                    model.Cart = cart;
+                    await PrepareCheckoutViewModel(model, cart);
                     return View(model);
                 }
 
-                decimal totalPrice = 0;
+                // Tính tổng tiền sản phẩm từ database.
+                decimal subtotal = 0;
 
                 foreach (var item in cart.Items)
                 {
                     var variant = variants.First(
                         v => v.Id == item.ProductVariantId);
 
-                    totalPrice += variant.SalePrice * item.Quantity;
+                    subtotal += variant.SalePrice * item.Quantity;
                 }
+
+                var voucherId = model.Order.VoucherId;
+
+                // ================= ONLINE PAYMENT =================
 
                 if (model.Order.PaymentMethod == "momo" ||
                     model.Order.PaymentMethod == "vnpay")
                 {
+                    // Kiểm tra voucher trước khi tạo giao dịch.
+                    decimal discountAmount = 0;
+
+                    if (voucherId.HasValue)
+                    {
+                        var voucher = await _context.Vouchers
+                            .FirstOrDefaultAsync(v =>
+                                v.Id == voucherId.Value &&
+                                v.Status == "active" &&
+                                v.Quantity > 0 &&
+                                v.StartDate <= DateTime.Now &&
+                                v.EndDate >= DateTime.Now &&
+                                v.MinAmount <= subtotal);
+
+                        if (voucher == null)
+                        {
+                            TempData["CheckoutError"] =
+                                "Voucher không hợp lệ hoặc đã hết lượt sử dụng.";
+
+                            await PrepareCheckoutViewModel(model, cart);
+                            return View(model);
+                        }
+
+                        discountAmount = CalculateVoucherDiscount(
+                            voucher,
+                            subtotal);
+                    }
+
+                    decimal finalAmount = subtotal - discountAmount;
+
                     var pendingItems = new List<PendingPaymentItem>();
 
                     foreach (var item in cart.Items)
@@ -199,8 +248,10 @@ namespace GentleShop.Controllers
                         Address = model.Order.Address?.Trim(),
                         Note = model.Order.Note?.Trim(),
 
-                        TotalPrice = totalPrice,
+                        TotalPrice = finalAmount,
                         PaymentMethod = model.Order.PaymentMethod,
+
+                        VoucherId = voucherId,
 
                         Items = pendingItems
                     };
@@ -223,10 +274,6 @@ namespace GentleShop.Controllers
                                 momoResult.TryGetProperty(
                                     "payUrl", out var payUrl))
                             {
-                                _logger.LogInformation(
-                                    "MoMo payment created. OrderCode: {OrderCode}",
-                                    pending.OrderCode);
-
                                 return Redirect(payUrl.GetString()!);
                             }
 
@@ -243,18 +290,19 @@ namespace GentleShop.Controllers
                             return Redirect(paymentUrl);
                         }
                     }
-                    catch (Exception ex)
+                    catch
                     {
                         HttpContext.Session.Remove(PendingPaymentSessionKey);
 
                         TempData["CheckoutError"] =
                             "Không thể khởi tạo thanh toán. Vui lòng thử lại.";
 
-                        model.Cart = cart;
+                        await PrepareCheckoutViewModel(model, cart);
                         return View(model);
                     }
                 }
 
+                // ================= COD PAYMENT =================
 
                 if (model.Order.PaymentMethod == "cod")
                 {
@@ -263,19 +311,29 @@ namespace GentleShop.Controllers
 
                     try
                     {
+                        // Trừ voucher trong transaction.
+                        var discountAmount = await UseVoucherAsync(
+                            voucherId,
+                            subtotal);
+
+                        var finalAmount = subtotal - discountAmount;
+
                         var order = new Order
                         {
                             Code = "GS" + DateTime.Now.ToString(
-                                "yyyyMMddHHmmssfff"),
+                                "yyyyMMddHHmmssfff")
+                                + Guid.NewGuid().ToString("N")[..6],
 
                             CustomerId = customerId.Value,
+
+                            VoucherId = voucherId,
 
                             FullName = model.Order.FullName.Trim(),
                             Phone = model.Order.Phone.Trim(),
                             Address = model.Order.Address?.Trim(),
                             Note = model.Order.Note?.Trim(),
 
-                            TotalPrice = totalPrice,
+                            TotalPrice = finalAmount,
 
                             PaymentMethod = "cod",
                             PaymentStatus = "pending",
@@ -329,36 +387,54 @@ namespace GentleShop.Controllers
                 TempData["CheckoutError"] =
                     "Phương thức thanh toán không hợp lệ.";
 
-                model.Cart = cart;
+                await PrepareCheckoutViewModel(model, cart);
                 return View(model);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 TempData["CheckoutError"] =
                     "Đã xảy ra lỗi hệ thống khi đặt hàng.";
 
                 return RedirectToAction(nameof(Checkout));
             }
-
         }
+        private async Task PrepareCheckoutViewModel(
+    CheckoutViewModel model,
+    CartModel cart)
+        {
+            model.Cart = cart;
 
+            var now = DateTime.Now;
+
+            model.AvailableVouchers = await _context.Vouchers
+                .Where(v =>
+                    v.Status == "active" &&
+                    v.Quantity > 0 &&
+                    v.StartDate <= now &&
+                    v.EndDate >= now &&
+                    v.MinAmount <= cart.TotalAmount)
+                .OrderBy(v => v.MinAmount)
+                .ToListAsync();
+        }
 
         [HttpGet]
         public async Task<IActionResult> Invoice(int id)
         {
+            var customerId = HttpContext.Session.GetInt32("UserId");
+
+            if (customerId == null)
+                return RedirectToAction("Login", "Auth");
+
             var order = await _context.Orders
+                .Include(o => o.Voucher)
                 .Include(o => o.OrderDetails)
-                    .ThenInclude(d => d.ProductVariant)
-                        .ThenInclude(v => v!.Product)
-                .FirstOrDefaultAsync(o => o.Id == id);
+                    .ThenInclude(od => od.ProductVariant)
+                        .ThenInclude(v => v.Product)
+                .FirstOrDefaultAsync(o =>
+                    o.Id == id && o.CustomerId == customerId.Value);
 
             if (order == null)
                 return NotFound();
-
-            if (HttpContext.Session.GetInt32("UserId") == null)
-            {
-                return RedirectToAction("Login", "Auth");
-            }
 
             return View(order);
         }
@@ -422,7 +498,6 @@ namespace GentleShop.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "MoMo return processing failed.");
                 return RedirectToAction("Index", "Home");
             }
         }
@@ -489,10 +564,6 @@ namespace GentleShop.Controllers
         [HttpGet]
         public async Task<IActionResult> VnPayReturn()
         {
-            _logger.LogInformation(
-        "VNPay callback received: {Query}",
-        Request.QueryString.Value
-    );
             try
             {
                 var orderCode = Request.Query["vnp_TxnRef"].ToString();
@@ -562,7 +633,7 @@ namespace GentleShop.Controllers
         }
 
         private async Task<Order> CreateOrderFromPendingPayment(
-            PendingPaymentCheckout pending)
+    PendingPaymentCheckout pending)
         {
             var variantIds = pending.Items
                 .Select(x => x.ProductVariantId)
@@ -572,14 +643,25 @@ namespace GentleShop.Controllers
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
+            var existingOrder = await _context.Orders
+                .FirstOrDefaultAsync(o => o.Code == pending.OrderCode);
+
+            if (existingOrder != null)
+            {
+                await transaction.RollbackAsync();
+                return existingOrder;
+            }
+
             var variants = await _context.ProductVariants
                 .Include(v => v.Product)
                 .Where(v => variantIds.Contains(v.Id))
                 .ToListAsync();
 
             if (variants.Count != variantIds.Count)
+            {
                 throw new InvalidOperationException(
                     "Một số sản phẩm không còn tồn tại.");
+            }
 
             if (variants.Any(v =>
                 v.Status != "available" ||
@@ -591,27 +673,43 @@ namespace GentleShop.Controllers
             }
 
             if (pending.Items.Any(x => x.Quantity <= 0))
-                throw new InvalidOperationException("Số lượng sản phẩm không hợp lệ.");
-
-            var currentTotal = pending.Items.Sum(item =>
             {
-                var variant = variants.First(v =>
-                    v.Id == item.ProductVariantId);
-
-                return variant.SalePrice * item.Quantity;
-            });
-
-            if (currentTotal != pending.TotalPrice)
                 throw new InvalidOperationException(
-                    "Giá trị đơn hàng đã thay đổi.");
+                    "Số lượng sản phẩm không hợp lệ.");
+            }
 
-            var existingOrder = await _context.Orders
-                .FirstOrDefaultAsync(o => o.Code == pending.OrderCode);
-
-            if (existingOrder != null)
+            foreach (var item in pending.Items)
             {
-                await transaction.RollbackAsync();
-                return existingOrder;
+                var variant = variants.First(
+                    v => v.Id == item.ProductVariantId);
+
+                if (variant.SalePrice != item.UnitPrice)
+                {
+                    throw new InvalidOperationException(
+                        "Giá sản phẩm đã thay đổi. Không thể tạo đơn hàng.");
+                }
+            }
+
+            decimal subtotal = 0;
+
+            foreach (var item in pending.Items)
+            {
+                var variant = variants.First(
+                    v => v.Id == item.ProductVariantId);
+
+                subtotal += variant.SalePrice * item.Quantity;
+            }
+
+            var discountAmount = await UseVoucherAsync(
+                pending.VoucherId,
+                subtotal);
+
+            var finalAmount = subtotal - discountAmount;
+
+            if (finalAmount != pending.TotalPrice)
+            {
+                throw new InvalidOperationException(
+                    "Giá trị đơn hàng không khớp với giao dịch thanh toán.");
             }
 
             var order = new Order
@@ -619,12 +717,15 @@ namespace GentleShop.Controllers
                 Code = pending.OrderCode,
                 CustomerId = pending.CustomerId,
 
+                VoucherId = pending.VoucherId,
+
                 FullName = pending.FullName,
                 Phone = pending.Phone,
                 Address = pending.Address,
                 Note = pending.Note,
 
-                TotalPrice = pending.TotalPrice,
+                TotalPrice = finalAmount,
+
                 PaymentMethod = pending.PaymentMethod,
                 PaymentStatus = "paid",
                 Status = "pending",
@@ -637,14 +738,14 @@ namespace GentleShop.Controllers
 
             foreach (var item in pending.Items)
             {
-                var variant = variants.First(v =>
-                    v.Id == item.ProductVariantId);
+                var variant = variants.First(
+                    v => v.Id == item.ProductVariantId);
 
                 order.OrderDetails.Add(new OrderDetail
                 {
                     ProductVariantId = variant.Id,
                     Imei = variant.Imei,
-                    Subtotal = item.UnitPrice * item.Quantity,
+                    Subtotal = variant.SalePrice * item.Quantity,
                     WarrantyStart = variant.WarrantyStart,
                     WarrantyEnd = variant.WarrantyEnd,
                     Status = "normal"
@@ -660,8 +761,73 @@ namespace GentleShop.Controllers
 
             return order;
         }
+        private decimal CalculateVoucherDiscount(
+    Voucher voucher,
+    decimal subtotal)
+        {
+            if (voucher.Type == "percent")
+            {
+                return Math.Min(
+                    subtotal,
+                    subtotal * voucher.DiscountValue / 100);
+            }
 
-        
+            if (voucher.Type == "fixed")
+            {
+                return Math.Min(subtotal, voucher.DiscountValue);
+            }
+
+            throw new InvalidOperationException(
+                "Loại voucher không hợp lệ.");
+        }
+
+        private async Task<decimal> UseVoucherAsync(
+            int? voucherId,
+            decimal subtotal)
+        {
+            if (!voucherId.HasValue)
+                return 0;
+
+            var now = DateTime.Now;
+
+            var voucher = await _context.Vouchers
+                .FirstOrDefaultAsync(v =>
+                    v.Id == voucherId.Value &&
+                    v.Status == "active" &&
+                    v.Quantity > 0 &&
+                    v.StartDate <= now &&
+                    v.EndDate >= now &&
+                    v.MinAmount <= subtotal);
+
+            if (voucher == null)
+            {
+                throw new InvalidOperationException(
+                    "Voucher không hợp lệ, đã hết lượt hoặc không còn hiệu lực.");
+            }
+
+            var discount = CalculateVoucherDiscount(voucher, subtotal);
+
+            var affectedRows = await _context.Vouchers
+                .Where(v =>
+                    v.Id == voucher.Id &&
+                    v.Status == "active" &&
+                    v.Quantity > 0 &&
+                    v.StartDate <= now &&
+                    v.EndDate >= now &&
+                    v.MinAmount <= subtotal)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(v => v.Quantity, v => v.Quantity - 1)
+                    .SetProperty(v => v.UpdatedAt, now));
+
+            if (affectedRows == 0)
+            {
+                throw new InvalidOperationException(
+                    "Voucher vừa hết lượt sử dụng hoặc không còn hiệu lực.");
+            }
+
+            return discount;
+        }
+
 
     }
 }

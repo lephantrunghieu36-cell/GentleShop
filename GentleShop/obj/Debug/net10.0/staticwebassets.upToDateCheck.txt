@@ -1,6 +1,8 @@
 wwwroot\css\site.css
 wwwroot\css\style.css
 wwwroot\favicon.ico
+wwwroot\img\banner_89862e5ebae84938be034ec2532b634e.jpg
+wwwroot\img\blogs\blog_8392a23608df40d0859356f9f34db886.jpg
 wwwroot\img\brand_05214f60d3234b61ad8175df2a9b496b.png
 wwwroot\img\brand_329d5927f3764a2b858b2e9756bac5e3.jpg
 wwwroot\img\brand_369df0a65a8541fe814b7bef51f72d75.png
@@ -282,6 +284,11 @@ wwwroot\src\scripts\setting.js
 wwwroot\src\styles\media.css
 wwwroot\src\styles\style.css
 wwwroot\src\styles\theme.css
+wwwroot\uploads\blogs\chon-mua-laptop-2026.jpg
+wwwroot\uploads\blogs\laptop-gaming-do-hoa.jpg
+wwwroot\uploads\blogs\laptop-van-phong.jpg
+wwwroot\uploads\blogs\meo-bao-ve-laptop.jpg
+wwwroot\uploads\blogs\ssd-va-hdd.jpg
 wwwroot\uploads\products\006880491a764402a123d9a66a40c3a8.jpg
 wwwroot\uploads\products\0929c4d8e37045a39e5718d28271169c.jpg
 wwwroot\uploads\products\09cb0f3be699496ca667fec1d05824aa.jpg

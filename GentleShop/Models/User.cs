@@ -33,9 +33,6 @@ namespace GentleShop.Models
 
         public string Password { get; set; } = string.Empty;
 
-        public ICollection<Banner> Banners { get; set; }
-    = new List<Banner>();
-
         public ICollection<Blog> Blogs { get; set; }
             = new List<Blog>();
 
@@ -43,5 +40,7 @@ namespace GentleShop.Models
 
         public ICollection<Favorite> Favorites { get; set; }
     = new List<Favorite>();
+        public ICollection<UserPermission> UserPermissions { get; set; }
+    = new List<UserPermission>();
     }
 }
