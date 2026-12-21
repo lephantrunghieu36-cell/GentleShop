@@ -16,17 +16,19 @@
     }
 
     string BuildFilterUrl(
-        int? brand = null,
-        int? category = null,
-        string? price = null,
-        string? sort = null)
+    int? brand = null,
+    int? category = null,
+    string? price = null,
+    string? sort = null,
+    int pageNumber = 1)
     {
         return Url.Action("Index", "Product", new
         {
             brandId = brand,
             categoryId = category,
             priceRange = price,
-            sort = sort ?? Model.Sort
+            sort = sort ?? Model.Sort,
+            pageNumber = pageNumber > 1 ? pageNumber : (int?)null
         }) ?? "#";
     }
 }
@@ -520,21 +522,46 @@
 
             </div>
 
-          <div class="pt-4 flex items-center justify-center gap-2">
-            <span
-              class="w-10 h-10 rounded-xl bg-red-600 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">1</span>
-            <a href="#top"
-              class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-red-500 hover:text-red-600 text-slate-700 text-xs font-bold flex items-center justify-center no-underline">2</a>
-            <a href="#top"
-              class="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:border-red-500 hover:text-red-600 text-slate-700 text-xs font-bold flex items-center justify-center no-underline">3</a>
-            <a href="#top"
-              class="px-4 h-10 rounded-xl bg-white border border-slate-200 hover:border-red-500 hover:text-red-600 text-slate-700 text-xs font-bold flex items-center justify-center gap-1 no-underline">
-              <span>Trang sau</span>
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </a>
-          </div>
+            @if (Model.TotalPages > 1)
+            {
+                var box = "min-w-10 h-10 px-3 rounded-xl text-xs font-bold flex items-center justify-center no-underline";
+                var normal = box + " bg-white border border-slate-200 text-slate-700 hover:border-red-500 hover:text-red-600";
+
+                <nav class="pt-4 flex flex-wrap items-center justify-center gap-2">
+                    @if (Model.CurrentPage > 1)
+                    {
+                        <a class="@normal"
+                           href="@BuildFilterUrl(Model.BrandId, Model.CategoryId, Model.PriceRange, Model.Sort, Model.CurrentPage - 1)">
+                            ‹ Trước
+                        </a>
+                    }
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        if (i == Model.CurrentPage)
+                        {
+                            <span class="@box bg-red-600 text-white">@i</span>
+                        }
+                        else if (i == 1 || i == Model.TotalPages || Math.Abs(i - Model.CurrentPage) <= 1)
+                        {
+                            <a class="@normal"
+                               href="@BuildFilterUrl(Model.BrandId, Model.CategoryId, Model.PriceRange, Model.Sort, i)">@i</a>
+                        }
+                        else if (Math.Abs(i - Model.CurrentPage) == 2)
+                        {
+                            <span class="text-slate-400">…</span>
+                        }
+                    }
+
+                    @if (Model.CurrentPage < Model.TotalPages)
+                    {
+                        <a class="@normal"
+                           href="@BuildFilterUrl(Model.BrandId, Model.CategoryId, Model.PriceRange, Model.Sort, Model.CurrentPage + 1)">
+                            Sau ›
+                        </a>
+                    }
+                </nav>
+            }
 
         </div>
       </div>

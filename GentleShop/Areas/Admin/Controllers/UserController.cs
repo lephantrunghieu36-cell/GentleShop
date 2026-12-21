@@ -1,4 +1,5 @@
 ﻿
+using GentleShop.Filters;
 using GentleShop.Models;
 using GentleShop.ViewModels;
 using Microsoft.AspNetCore.Identity;
@@ -8,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace GentleShop.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [SessionAuthorize(0)]
     public class UserController : Controller
     {
         private readonly ApplicationDbContext _context;

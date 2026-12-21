@@ -1,4 +1,5 @@
 ﻿using GentleShop.Data;
+using GentleShop.Filters;
 using GentleShop.Models;
 using GentleShop.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -8,6 +9,8 @@ using Microsoft.EntityFrameworkCore;
 namespace GentleShop.Areas.Employee.Controllers
 {
     [Area("Employee")]
+    [SessionAuthorize(1)]
+
     public class VariantController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -168,7 +171,7 @@ namespace GentleShop.Areas.Employee.Controllers
                         {
                             ModelState.AddModelError(
                                 $"Details[{i}].Imei",
-                                "IMEI đã tồn tại trong hệ thống hoặc bị trùng trong phiếu nhập.");
+                                "IMEI đã tồn tại trong hệ thống hoặc bị trùng trong phiếu nhập!");
                         }
                     }
                 }

@@ -1,10 +1,13 @@
-﻿using GentleShop.Models;
+﻿using GentleShop.Filters;
+using GentleShop.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GentleShop.Areas.Employee.Controllers
 {
     [Area("Employee")]
+    [SessionAuthorize(1)]
+
     public class OrderController : Controller
     {
         private readonly ApplicationDbContext _context;

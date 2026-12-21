@@ -1,4 +1,5 @@
 ﻿
+using GentleShop.Filters;
 using GentleShop.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,8 @@ using Microsoft.EntityFrameworkCore;
 namespace GentleShop.Areas.Employee.Controllers
 {
     [Area("Employee")]
+    [SessionAuthorize(1)]
+
     public class VoucherController : Controller
     {
         private readonly ApplicationDbContext _context;

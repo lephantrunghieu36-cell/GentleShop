@@ -26,5 +26,7 @@ namespace GentleShop.ViewModels
         public string Sort { get; set; } = "featured";
 
         public int TotalProducts { get; set; }
+        public int CurrentPage { get; set; } = 1;
+        public int TotalPages { get; set; }
     }
 }

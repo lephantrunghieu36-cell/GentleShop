@@ -1,4 +1,5 @@
 
+using GentleShop.Filters;
 using GentleShop.Models;
 using GentleShop.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +8,8 @@ using Microsoft.EntityFrameworkCore;
 namespace GentleShop.Areas.Employee.Controllers
 {
     [Area("Employee")]
+    [SessionAuthorize(1)]
+
     public class HomeController : Controller
     {
         private readonly ApplicationDbContext _context;

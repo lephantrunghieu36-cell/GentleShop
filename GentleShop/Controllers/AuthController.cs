@@ -129,6 +129,12 @@ namespace GentleShop.Controllers
             return View(new RegisterViewModel());
         }
 
+        [HttpGet]
+        public IActionResult Forbidden()
+        {
+            return View();
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)

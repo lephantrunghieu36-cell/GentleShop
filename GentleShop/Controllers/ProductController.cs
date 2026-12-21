@@ -18,13 +18,15 @@ namespace GentleShop.Controllers
             int? brandId,
             int? categoryId,
             string? priceRange,
-            string sort = "featured")
+            string sort = "featured",
+            int pageNumber = 1)
         {
+            var available = _context.ProductVariants
+    .Where(v => v.Status == "available");
 
             IQueryable<Product> baseQuery = _context.Products
-                .Where(p =>
-                    p.Status == "active" &&
-                    _context.ProductVariants.Any(v => v.ProductId == p.Id));
+                 .Where(p => p.Status == "active" &&
+                available.Any(v => v.ProductId == p.Id));
 
 
             var categories = await _context.Categories
@@ -60,47 +62,26 @@ namespace GentleShop.Controllers
                 query = query.Where(p => p.CategoryId == categoryId.Value);
             }
 
-            if (!string.IsNullOrWhiteSpace(priceRange))
+            var (min, max) = priceRange switch
             {
-                switch (priceRange)
-                {
-                    case "under20":
-                        query = query.Where(p =>
-                            _context.ProductVariants
-                                .Where(v => v.ProductId == p.Id)
-                                .Min(v => (decimal?)v.SalePrice) < 20000000);
-                        break;
+                "under20" => (0m, 19_999_999.99m),
+                "20to30" => (20_000_000m, 30_000_000m),
+                "30to40" => (30_000_000.01m, 40_000_000m),
+                "over40" => (40_000_000.01m, decimal.MaxValue),
+                _ => (0m, decimal.MaxValue)
+            };
 
-                    case "20to30":
-                        query = query.Where(p =>
-                            _context.ProductVariants
-                                .Where(v => v.ProductId == p.Id)
-                                .Min(v => (decimal?)v.SalePrice) >= 20000000 &&
-                            _context.ProductVariants
-                                .Where(v => v.ProductId == p.Id)
-                                .Min(v => (decimal?)v.SalePrice) <= 30000000);
-                        break;
-
-                    case "30to40":
-                        query = query.Where(p =>
-                            _context.ProductVariants
-                                .Where(v => v.ProductId == p.Id)
-                                .Min(v => (decimal?)v.SalePrice) > 30000000 &&
-                            _context.ProductVariants
-                                .Where(v => v.ProductId == p.Id)
-                                .Min(v => (decimal?)v.SalePrice) <= 40000000);
-                        break;
-
-                    case "over40":
-                        query = query.Where(p =>
-                            _context.ProductVariants
-                                .Where(v => v.ProductId == p.Id)
-                                .Min(v => (decimal?)v.SalePrice) > 40000000);
-                        break;
-                }
+            if (min > 0 || max < decimal.MaxValue)
+            {
+                query = query.Where(p =>
+                    available.Where(v => v.ProductId == p.Id).Min(v => v.SalePrice) >= min &&
+                    available.Where(v => v.ProductId == p.Id).Min(v => v.SalePrice) <= max);
             }
 
             int totalProducts = await query.CountAsync();
+            const int pageSize = 9;
+            int totalPages = (int)Math.Ceiling(totalProducts / (double)pageSize);
+            pageNumber = Math.Clamp(pageNumber, 1, Math.Max(totalPages, 1));
 
             query = sort switch
             {
@@ -125,25 +106,22 @@ namespace GentleShop.Controllers
                     .ThenByDescending(p => p.CreatedAt)
             };
 
-            var products = await query
-                .Include(p => p.Brand)
-                .Include(p => p.Category)
-                .Select(p => new ProductListItemViewModel
-                {
-                    Product = p,
-
-                    MinPrice = _context.ProductVariants
-                        .Where(v => v.ProductId == p.Id)
-                        .Min(v => (decimal?)v.SalePrice) ?? 0,
-
-                    MaxPrice = _context.ProductVariants
-                        .Where(v => v.ProductId == p.Id)
-                        .Max(v => (decimal?)v.SalePrice) ?? 0,
-
-                    VariantCount = _context.ProductVariants
-                        .Count(v => v.ProductId == p.Id)
-                })
-                .ToListAsync();
+            var products = await ((IOrderedQueryable<Product>)query)
+    .ThenBy(p => p.Id)
+    .Skip((pageNumber - 1) * pageSize)
+    .Take(pageSize)
+    .Include(p => p.Brand)
+    .Include(p => p.Category)
+    .Select(p => new ProductListItemViewModel
+    {
+        Product = p,
+        MinPrice = available.Where(v => v.ProductId == p.Id)
+            .Min(v => (decimal?)v.SalePrice) ?? 0,
+        MaxPrice = available.Where(v => v.ProductId == p.Id)
+            .Max(v => (decimal?)v.SalePrice) ?? 0,
+        VariantCount = available.Count(v => v.ProductId == p.Id)
+    })
+    .ToListAsync();
 
             var model = new ProductFilterViewModel
             {
@@ -154,7 +132,9 @@ namespace GentleShop.Controllers
                 CategoryId = categoryId,
                 PriceRange = priceRange,
                 Sort = sort,
-                TotalProducts = totalProducts
+                TotalProducts = totalProducts,
+                CurrentPage = pageNumber,
+                TotalPages = totalPages
             };
 
             return View(model);

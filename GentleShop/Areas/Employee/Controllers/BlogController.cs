@@ -1,14 +1,17 @@
 ﻿
+using GentleShop.Filters;
 using GentleShop.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Globalization;
 
 namespace GentleShop.Areas.Employee.Controllers
 {
     [Area("Employee")]
+    [SessionAuthorize(1)]
+
     public class BlogController : Controller
     {
         private readonly ApplicationDbContext _context;

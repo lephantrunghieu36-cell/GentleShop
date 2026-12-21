@@ -222,51 +222,27 @@
                        class="btn btn-secondary">
                         Quay lại
                     </a>
-
                 </form>
-
-                @section Scripts {
-                    @{
-                        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-                    }
-
-                    <script>
-                        document.addEventListener("DOMContentLoaded", function() {
-                            const typeInput = document.getElementById("Type");
-                            const discountInput = document.getElementById("DiscountValue");
-
-                            function updateDiscountLimit() {
-                                if (typeInput.value === "percent") {
-                                    discountInput.max = "100";
-                                    discountInput.placeholder = "Nhập phần trăm giảm (1 - 100)";
-                                } else {
-                                    discountInput.removeAttribute("max");
-                                    discountInput.placeholder = "Nhập số tiền giảm (VNĐ)";
-                                }
-                            }
-
-                            typeInput.addEventListener("change", updateDiscountLimit);
-                            updateDiscountLimit();
-                        });
-                    </script>
-                }
-
             </div>
         </div>
     </div>
 </div>
 <script>
-    document.getElementById('imageFile')
-        .addEventListener('change', function(event) {
+    document.addEventListener("DOMContentLoaded", function () {
+        const typeInput = document.getElementById("Type");
+        const discountInput = document.getElementById("DiscountValue");
 
-            const file = event.target.files[0];
-            const preview = document.getElementById('previewImage');
-
-            if (file) {
-                preview.src = URL.createObjectURL(file);
-                preview.style.display = 'block';
+        function updateDiscountLimit() {
+            if (typeInput.value === "percent") {
+                discountInput.max = "100";
+                discountInput.placeholder = "Nhập phần trăm giảm (1 - 100)";
             } else {
-                preview.style.display = 'none';
+                discountInput.removeAttribute("max");
+                discountInput.placeholder = "Nhập số tiền giảm (VNĐ)";
             }
-        });
+        }
+
+        typeInput.addEventListener("change", updateDiscountLimit);
+        updateDiscountLimit();
+    });
 </script>

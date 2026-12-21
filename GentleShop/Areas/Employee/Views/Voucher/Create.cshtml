@@ -219,29 +219,7 @@
                     </a>
 
                 </form>
-
-                @section Scripts {
-                    @{
-                        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-                    }
-                }
-
             </div>
         </div>
     </div>
 </div>
-<script>
-    document.getElementById('imageFile')
-        .addEventListener('change', function(event) {
-
-            const file = event.target.files[0];
-            const preview = document.getElementById('previewImage');
-
-            if (file) {
-                preview.src = URL.createObjectURL(file);
-                preview.style.display = 'block';
-            } else {
-                preview.style.display = 'none';
-            }
-        });
-</script>

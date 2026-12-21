@@ -3552,23 +3552,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\ADMIN\\.nuget\\packages\\": {},
+    "C:\\Users\\dayshift4.it\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Documents\\GentleShop\\GentleShop\\GentleShop.csproj",
+      "projectUniqueName": "C:\\Users\\dayshift4.it\\Documents\\18_12\\GentleShop\\GentleShop\\GentleShop.csproj",
       "projectName": "GentleShop",
-      "projectPath": "D:\\Documents\\GentleShop\\GentleShop\\GentleShop.csproj",
-      "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-      "outputPath": "D:\\Documents\\GentleShop\\GentleShop\\obj\\",
+      "projectPath": "C:\\Users\\dayshift4.it\\Documents\\18_12\\GentleShop\\GentleShop\\GentleShop.csproj",
+      "packagesPath": "C:\\Users\\dayshift4.it\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\dayshift4.it\\Documents\\18_12\\GentleShop\\GentleShop\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\dayshift4.it\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],

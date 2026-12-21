@@ -1,4 +1,5 @@
-﻿using GentleShop.Models;
+﻿using GentleShop.Filters;
+using GentleShop.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,8 @@ using System.Text.RegularExpressions;
 namespace GentleShop.Areas.Employee.Controllers
 {
     [Area("Employee")]
+    [SessionAuthorize(1)]
+
     public class ProductController : Controller
     {
         private readonly ApplicationDbContext _context;
