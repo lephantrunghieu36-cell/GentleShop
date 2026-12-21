@@ -3,18 +3,31 @@ namespace GentleShop.ViewModels
 {
     public class RevenueStatisticsViewModel
     {
-        public int Year { get; set; }
+        public DateTime FromDate { get; set; }
+
+        public DateTime ToDate { get; set; }
+
         public decimal TotalRevenue { get; set; }
+
         public int PaidOrderCount { get; set; }
+
         public decimal AverageOrderValue { get; set; }
-        public List<MonthlyRevenueViewModel> MonthlyRevenue { get; set; } = new();
+
+        public List<MonthlyRevenueViewModel> MonthlyRevenue { get; set; }
+            = new();
     }
 
     public class MonthlyRevenueViewModel
     {
-        public int Month { get; set; }
+        public string PeriodLabel { get; set; } = string.Empty;
+
         public decimal Revenue { get; set; }
+
         public int OrderCount { get; set; }
+
+        public decimal AverageOrderValue { get; set; }
+
+        public decimal RevenuePercentage { get; set; }
     }
 
     public class OrderStatisticsViewModel

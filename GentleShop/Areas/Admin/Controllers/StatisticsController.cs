@@ -27,15 +27,33 @@ namespace GentleShop.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Revenue(int? year)
+        public async Task<IActionResult> Revenue(
+    DateTime? fromDate,
+    DateTime? toDate)
         {
-            int selectedYear = year ?? DateTime.Now.Year;
+            DateTime today = DateTime.Today;
+
+            DateTime startDate = fromDate?.Date
+                ?? new DateTime(today.Year, today.Month, 1);
+
+            DateTime endDate = toDate?.Date ?? today;
+
+            if (startDate > endDate)
+            {
+                TempData["Error"] = "Ngày bắt đầu không được lớn hơn ngày kết thúc.";
+
+                startDate = new DateTime(today.Year, today.Month, 1);
+                endDate = today;
+            }
+
+            DateTime endExclusive = endDate.AddDays(1);
 
             var paidOrders = await _context.Orders
                 .AsNoTracking()
                 .Where(o =>
                     o.PaymentStatus == "paid" &&
-                    o.CreatedAt.Year == selectedYear)
+                    o.CreatedAt >= startDate &&
+                    o.CreatedAt < endExclusive)
                 .Select(o => new
                 {
                     o.TotalPrice,
@@ -43,28 +61,50 @@ namespace GentleShop.Areas.Admin.Controllers
                 })
                 .ToListAsync();
 
+            decimal totalRevenue = paidOrders.Sum(o => o.TotalPrice);
+
             var model = new RevenueStatisticsViewModel
             {
-                Year = selectedYear,
-                TotalRevenue = paidOrders.Sum(o => o.TotalPrice),
+                FromDate = startDate,
+                ToDate = endDate,
+
+                TotalRevenue = totalRevenue,
+
                 PaidOrderCount = paidOrders.Count,
+
                 AverageOrderValue = paidOrders.Count > 0
-                    ? paidOrders.Sum(o => o.TotalPrice) / paidOrders.Count
+                    ? totalRevenue / paidOrders.Count
                     : 0
             };
 
-            model.MonthlyRevenue = Enumerable.Range(1, 12)
-                .Select(month =>
+            model.MonthlyRevenue = paidOrders
+                .GroupBy(o => new
                 {
-                    var orders = paidOrders
-                        .Where(o => o.CreatedAt.Month == month)
-                        .ToList();
+                    o.CreatedAt.Year,
+                    o.CreatedAt.Month
+                })
+                .OrderBy(g => g.Key.Year)
+                .ThenBy(g => g.Key.Month)
+                .Select(g =>
+                {
+                    decimal revenue = g.Sum(o => o.TotalPrice);
+                    int orderCount = g.Count();
 
                     return new MonthlyRevenueViewModel
                     {
-                        Month = month,
-                        Revenue = orders.Sum(o => o.TotalPrice),
-                        OrderCount = orders.Count
+                        PeriodLabel = $"Tháng {g.Key.Month}/{g.Key.Year}",
+
+                        Revenue = revenue,
+
+                        OrderCount = orderCount,
+
+                        AverageOrderValue = orderCount > 0
+                            ? revenue / orderCount
+                            : 0,
+
+                        RevenuePercentage = totalRevenue > 0
+                            ? revenue / totalRevenue * 100
+                            : 0
                     };
                 })
                 .ToList();
