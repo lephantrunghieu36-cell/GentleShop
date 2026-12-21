@@ -79,7 +79,7 @@ namespace GentleShop.Controllers
             }
 
             int totalProducts = await query.CountAsync();
-            const int pageSize = 9;
+            const int pageSize = 6;
             int totalPages = (int)Math.Ceiling(totalProducts / (double)pageSize);
             pageNumber = Math.Clamp(pageNumber, 1, Math.Max(totalPages, 1));
 

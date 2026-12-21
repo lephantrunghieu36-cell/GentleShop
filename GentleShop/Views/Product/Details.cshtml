@@ -181,10 +181,6 @@
                     <i class="fa fa-star"></i>
                 </span>
 
-                <span class="text-slate-400">
-                    (@Model.RatingCount đánh giá)
-                </span>
-
                 <span class="text-slate-300">|</span>
 
                 <span class="text-slate-500">
@@ -358,20 +354,13 @@
 
             <div class="text-right">
                 <div class="text-2xl font-extrabold text-slate-900">
-                    @Model.RatingAvg.ToString("0.0")
-                    <span class="text-amber-400 text-lg">★</span>
-                </div>
-                <p class="text-xs text-slate-400">
                     @Model.RatingCount đánh giá
-                </p>
+                </div>
             </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-            <!-- DANH SÁCH BÌNH LUẬN -->
             <div class="bg-slate-50 rounded-2xl p-5">
-
                 <h3 class="font-bold text-slate-900 mb-4">
                     Bình luận của khách hàng
                 </h3>
@@ -421,7 +410,7 @@
                         <i class="fa fa-comments text-4xl text-slate-300 mb-3"></i>
 
                         <p class="text-sm text-slate-500">
-                            Chưa có bình luận nào cho sản phẩm này.
+                            Chưa có bình luận nào cho sản phẩm này
                         </p>
 
                         <p class="text-xs text-slate-400 mt-1">
@@ -433,8 +422,6 @@
 
             </div>
 
-
-            <!-- FORM GỬI BÌNH LUẬN -->
             <div>
 
                 <h3 class="font-bold text-slate-900 mb-4">

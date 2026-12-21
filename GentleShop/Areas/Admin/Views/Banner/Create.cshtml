@@ -1,0 +1,196 @@
+﻿@model GentleShop.Models.Banner
+
+@{
+    ViewData["Title"] = "Thêm Banner";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Thêm Banner</h4>
+                    </div>
+
+                    <nav aria-label="breadcrumb" role="navigation">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin"
+                                   asp-controller="Banner"
+                                   asp-action="Index">
+                                    Banner
+                                </a>
+                            </li>
+
+                            <li class="breadcrumb-item active" aria-current="page">
+                                Thêm Banner
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="pd-20 card-box mb-30">
+            <div class="pd-20">
+                <h4 class="text-blue h4">Thêm Banner mới</h4>
+                <p class="mb-0">
+                    Nhập thông tin Banner hiển thị trên website.
+                </p>
+            </div>
+
+            <div class="pb-20">
+                <form asp-area="Admin"
+                      asp-controller="Banner"
+                      asp-action="Create"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Title">
+                                    Tên Banner <span class="text-danger">*</span>
+                                </label>
+
+                                <input asp-for="Title"
+                                       class="form-control"
+                                       placeholder="Nhập tên Banner"
+                                       required />
+
+                                <span asp-validation-for="Title"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label asp-for="Subtitle">Mô tả Banner</label>
+
+                                <textarea asp-for="Subtitle"
+                                          class="form-control"
+                                          rows="4"
+                                          placeholder="Nhập mô tả Banner"></textarea>
+
+                                <span asp-validation-for="Subtitle"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="IsActive">Trạng thái</label>
+
+                                <select asp-for="IsActive" class="form-control">
+                                    <option value="true">Đang bật</option>
+                                    <option value="false">Đã tắt</option>
+                                </select>
+
+                                <span asp-validation-for="IsActive"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>
+                                    Ảnh Banner <span class="text-danger">*</span>
+                                </label>
+
+                                <input type="file"
+                                       name="imageFile"
+                                       class="form-control"
+                                       accept=".jpg,.jpeg,.png,.webp"
+                                       id="imageFile"
+                                       required />
+
+                                <small class="text-muted">
+                                    Định dạng JPG, JPEG, PNG, WEBP. Tối đa 5MB.
+                                </small>
+
+                                <span class="text-danger">
+                                    @Html.ValidationMessage("imageFile")
+                                </span>
+
+                                <div class="mt-3">
+                                    <img id="previewImage"
+                                         src="#"
+                                         alt="Ảnh xem trước"
+                                         style="display:none; max-width:400px; max-height:200px; object-fit:contain;" />
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="dw dw-diskette1"></i> Lưu
+                    </button>
+
+                    <a asp-area="Admin"
+                       asp-controller="Banner"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Quay lại
+                    </a>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    document.getElementById('imageFile')
+        .addEventListener('change', function (event) {
+
+            const file = event.target.files[0];
+            const preview = document.getElementById('previewImage');
+
+            if (file) {
+                const allowedTypes = [
+                    'image/jpeg',
+                    'image/png',
+                    'image/webp'
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Vui lòng chọn ảnh JPG, JPEG, PNG hoặc WEBP.');
+                    event.target.value = '';
+                    preview.style.display = 'none';
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Dung lượng ảnh không được vượt quá 5MB.');
+                    event.target.value = '';
+                    preview.style.display = 'none';
+                    return;
+                }
+
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+</script>

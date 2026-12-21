@@ -1,0 +1,439 @@
+﻿@model GentleShop.Models.Order
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+
+    var status = Model.Status?.ToLower() ?? "pending";
+    var paymentStatus = Model.PaymentStatus?.ToLower() ?? "pending";
+
+    var statusLabel = status switch
+    {
+        "confirmed" => "Đã xác nhận",
+        "shipping" => "Đang giao hàng",
+        "completed" or "delivered" => "Hoàn tất",
+        "cancelled" => "Đã hủy",
+        _ => "Chờ xử lý"
+    };
+
+    var statusClass = status switch
+    {
+        "confirmed" => "badge-info",
+        "shipping" => "badge-primary",
+        "completed" or "delivered" => "badge-success",
+        "cancelled" => "badge-danger",
+        _ => "badge-warning"
+    };
+
+    var paymentMethod = Model.PaymentMethod?.ToLower() switch
+    {
+        "momo" => "MoMo",
+        "vnpay" => "VNPay",
+        "cod" => "Thanh toán khi nhận hàng",
+        _ => "Không xác định"
+    };
+
+    var paymentLabel = paymentStatus switch
+    {
+        "paid" => "Đã thanh toán",
+        "failed" => "Thanh toán thất bại",
+        "refunded" => "Đã hoàn tiền",
+        _ => "Chưa thanh toán"
+    };
+
+    var paymentClass = paymentStatus switch
+    {
+        "paid" => "badge-success",
+        "failed" => "badge-danger",
+        "refunded" => "badge-secondary",
+        _ => "badge-warning"
+    };
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+
+        <!-- HEADER -->
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+
+                    <div class="title">
+                        <h4>Chi tiết đơn hàng</h4>
+                    </div>
+
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin"
+                                   asp-controller="Order"
+                                   asp-action="Index">
+                                    Đơn hàng
+                                </a>
+                            </li>
+
+                            <li class="breadcrumb-item active">
+                                Chi tiết đơn hàng
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <div class="col-md-6 col-sm-12 text-right">
+                    <a asp-area="Admin"
+                       asp-controller="Order"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        <i class="fa fa-arrow-left"></i>
+                        Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALERT -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="row">
+
+            <!-- LEFT -->
+            <div class="col-lg-8 col-md-12">
+
+                <!-- ORDER INFO -->
+                <div class="card-box mb-30">
+                    <div class="pd-20">
+                        <h4 class="text-blue h4">
+                            Thông tin đơn hàng
+                        </h4>
+                    </div>
+
+                    <div class="pd-20 pt-0">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted">
+                                    Mã đơn hàng
+                                </label>
+                                <h5 class="text-primary">
+                                    #@Model.Code
+                                </h5>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted">
+                                    Ngày đặt hàng
+                                </label>
+                                <h6>
+                                    @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                </h6>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted">
+                                    Trạng thái đơn hàng
+                                </label>
+                                <div>
+                                    <span class="badge @statusClass">
+                                        @statusLabel
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted">
+                                    Cập nhật gần nhất
+                                </label>
+                                <h6>
+                                    @Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")
+                                </h6>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CUSTOMER INFO -->
+                <div class="card-box mb-30">
+                    <div class="pd-20">
+                        <h4 class="text-blue h4">
+                            Thông tin người nhận
+                        </h4>
+                    </div>
+
+                    <div class="pd-20 pt-0">
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted">
+                                    Họ và tên
+                                </label>
+                                <h6>@Model.FullName</h6>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted">
+                                    Số điện thoại
+                                </label>
+                                <h6>@Model.Phone</h6>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="text-muted">
+                                    Địa chỉ giao hàng
+                                </label>
+                                <h6>
+                                    @(string.IsNullOrWhiteSpace(Model.Address)
+                                        ? "Chưa cập nhật"
+                                        : Model.Address)
+                                </h6>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="text-muted">
+                                    Ghi chú
+                                </label>
+                                <p class="mb-0">
+                                    @(string.IsNullOrWhiteSpace(Model.Note)
+                                        ? "Không có ghi chú."
+                                        : Model.Note)
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTS -->
+                <div class="card-box mb-30">
+                    <div class="pd-20">
+                        <h4 class="text-blue h4">
+                            Sản phẩm trong đơn hàng
+                        </h4>
+                    </div>
+
+                    <div class="pb-20">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Sản phẩm</th>
+                                    <th>IMEI</th>
+                                    <th>Bảo hành</th>
+                                    <th>Trạng thái</th>
+                                    <th class="text-right">Thành tiền</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @{
+                                    int index = 1;
+                                }
+
+                                @foreach (var detail in Model.OrderDetails)
+                                {
+                                    var variant = detail.ProductVariant;
+                                    var product = variant?.Product;
+
+                                    var variantStatus = variant?.Status?.ToLower();
+
+                                    <tr>
+                                        <td>@index</td>
+
+                                        <td>
+                                            <strong>
+                                                @(product?.Name ?? "Sản phẩm không tồn tại")
+                                            </strong>
+
+                                            @if (!string.IsNullOrWhiteSpace(variant?.Variant))
+                                            {
+                                                <div class="text-muted"
+                                                     style="font-size:12px;">
+                                                    @variant.Variant
+                                                </div>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @(detail.Imei ?? "-")
+                                        </td>
+
+                                        <td>
+                                            @if (detail.WarrantyStart.HasValue &&
+                                                 detail.WarrantyEnd.HasValue)
+                                            {
+                                                <span>
+                                                    @detail.WarrantyStart.Value.ToString("dd/MM/yyyy")
+                                                    -
+                                                    @detail.WarrantyEnd.Value.ToString("dd/MM/yyyy")
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">-</span>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @if (variantStatus == "sold")
+                                            {
+                                                <span class="badge badge-success">
+                                                    Đã bán
+                                                </span>
+                                            }
+                                            else if (variantStatus == "reserved")
+                                            {
+                                                <span class="badge badge-warning">
+                                                    Đang giữ
+                                                </span>
+                                            }
+                                            else if (variantStatus == "available")
+                                            {
+                                                <span class="badge badge-info">
+                                                    Có sẵn
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary">
+                                                    @(variant?.Status ?? "Không xác định")
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <td class="text-right">
+                                            <strong class="text-danger">
+                                                @detail.Subtotal.ToString("N0")đ
+                                            </strong>
+                                        </td>
+                                    </tr>
+
+                                    index++;
+                                }
+
+                                @if (!Model.OrderDetails.Any())
+                                {
+                                    <tr>
+                                        <td colspan="6"
+                                            class="text-center text-muted">
+                                            Không có sản phẩm trong đơn hàng.
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="text-right px-3">
+                            <h5>
+                                Tổng thanh toán:
+                                <strong class="text-danger">
+                                    @Model.TotalPrice.ToString("N0")đ
+                                </strong>
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-lg-4 col-md-12">
+
+                <div class="card-box mb-30">
+                    <div class="pd-20">
+                        <h4 class="text-blue h4">
+                            Thông tin thanh toán
+                        </h4>
+                    </div>
+
+                    <div class="pd-20 pt-0">
+
+                        <div class="mb-3">
+                            <label class="text-muted">
+                                Phương thức
+                            </label>
+                            <h6>@paymentMethod</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">
+                                Trạng thái thanh toán
+                            </label>
+                            <div>
+                                <span class="badge @paymentClass">
+                                    @paymentLabel
+                                </span>
+                            </div>
+                        </div>
+
+                        @if (Model.ReceivedAt.HasValue)
+                        {
+                            <div class="mb-3">
+                                <label class="text-muted">
+                                    Thời gian nhận hàng
+                                </label>
+                                <h6 class="text-success">
+                                    @Model.ReceivedAt.Value.ToString("dd/MM/yyyy HH:mm")
+                                </h6>
+                            </div>
+                        }
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <strong>Tổng tiền</strong>
+                            <strong class="text-danger">
+                                @Model.TotalPrice.ToString("N0")đ
+                            </strong>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-box mb-30">
+                    <div class="pd-20">
+                        <h4 class="text-blue h4">
+                           Thời gian
+                        </h4>
+                    </div>
+
+                    <div class="pd-20 pt-0">
+                        <p>
+                            <strong>Ngày tạo:</strong><br />
+                            @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm:ss")
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Cập nhật:</strong><br />
+                            @Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm:ss")
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

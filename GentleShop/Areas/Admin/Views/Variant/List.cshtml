@@ -1,0 +1,173 @@
+﻿@model IEnumerable<GentleShop.Models.Import>
+
+@{
+    ViewData["Title"] = "Danh sách phiếu nhập";
+}
+
+<div class="pd-ltr-20 xs-pd-20-10">
+    <div class="min-height-200px">
+
+        <div class="page-header">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="title">
+                        <h4>Danh sách phiếu nhập</h4>
+                    </div>
+
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Trang chủ
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a asp-area="Admin"
+                                   asp-controller="Variant"
+                                   asp-action="Index">
+                                    Quản lý biến thể
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active">
+                                Phiếu nhập
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <div class="col-md-6 col-sm-12 text-right">
+                    <a asp-area="Admin"
+                       asp-controller="Variant"
+                       asp-action="Create"
+                       class="btn btn-primary">
+                        <i class="dw dw-add"></i>
+                        Tạo phiếu nhập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["SuccessMessage"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="card-box mb-30">
+
+            <div class="pd-20">
+                <h4 class="text-blue h4">
+                    Quản lý phiếu nhập kho
+                </h4>
+            </div>
+
+            <div class="pb-20">
+                <table class="data-table table stripe hover nowrap">
+
+                    <thead>
+                        <tr>
+                            <th>Mã phiếu</th>
+                            <th>Nhà cung cấp</th>
+                            <th>Nhân viên nhập</th>
+                            <th>Tổng tiền</th> 
+                            <th>Ngày nhập</th>
+                            <th class="datatable-nosort">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@item.Code</strong>
+                                    </td>
+
+                                    <td>
+                                        @(item.Supplier?.Name ?? "Không xác định")
+                                    </td>
+
+                                    <td>
+                                        @(item.Employee?.FullName ?? "Không xác định")
+                                    </td>
+
+
+                                    <td class="text-danger font-weight-bold">
+                                        @item.TotalPrice.ToString("N0")đ
+                                    </td>
+
+
+                                    <td>
+                                        @item.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        <a asp-area="Admin"
+                                           asp-controller="Variant"
+                                           asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-info btn-sm"
+                                           title="Xem chi tiết">
+                                            <i class="dw dw-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center">
+                                    Chưa có phiếu nhập nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/vendors/scripts/core.js"></script>
+<script src="~/vendors/scripts/script.min.js"></script>
+<script src="~/vendors/scripts/process.js"></script>
+<script src="~/vendors/scripts/layout-settings.js"></script>
+
+<script src="~/src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+<script src="~/src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+<script src="~/src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        if ($.fn.dataTable.isDataTable('.data-table')) {
+            $('.data-table').DataTable().destroy();
+        }
+
+        $('.data-table').DataTable({
+            responsive: true,
+            autoWidth: false,
+            order: [[6, 'desc']]
+        });
+    });
+</script>

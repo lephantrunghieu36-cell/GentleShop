@@ -105,23 +105,18 @@
             Danh mục
         </p>
 
-        <a asp-controller="Product" asp-action="Index"
-           class="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 py-2 no-underline">
-            <i data-lucide="gamepad-2" class="w-4 h-4"></i>
-            Gaming
-        </a>
+        @foreach (var category in Model.Categories)
+        {
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-categoryId="@category.Id"
+               class="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 py-2 no-underline transition">
 
-        <a asp-controller="Product" asp-action="Index"
-           class="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 py-2 no-underline">
-            <i data-lucide="briefcase-business" class="w-4 h-4"></i>
-            Văn phòng
-        </a>
+                <i data-lucide="monitor" class="w-4 h-4"></i>
 
-        <a asp-controller="Product" asp-action="Index"
-           class="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 py-2 no-underline">
-            <i data-lucide="monitor" class="w-4 h-4"></i>
-            Đồ họa
-        </a>
+                @category.Name
+            </a>
+        }
     </div>
 </aside>
 

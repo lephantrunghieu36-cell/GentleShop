@@ -18,13 +18,6 @@ namespace GentleShop.Areas.Employee.Controllers
             _context = context;
         }
 
-        private bool IsEmployee()
-        {
-            return HttpContext.Session.GetInt32("UserId") != null
-                && HttpContext.Session.GetInt32("Role") == 1;
-        }
-
-
         [HttpGet]
         public async Task<IActionResult> Index(
             string? keyword,
@@ -32,10 +25,6 @@ namespace GentleShop.Areas.Employee.Controllers
             string? paymentMethod,
             string? paymentStatus)
         {
-            if (!IsEmployee())
-                return RedirectToAction("Login", "Auth",
-                    new { area = "" });
-
             var query = _context.Orders
                 .AsNoTracking()
                 .AsQueryable();
@@ -101,10 +90,6 @@ namespace GentleShop.Areas.Employee.Controllers
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
-            if (!IsEmployee())
-                return RedirectToAction("Login", "Auth",
-                    new { area = "" });
-
             var order = await _context.Orders
                 .AsNoTracking()
                 .Include(o => o.OrderDetails)
@@ -125,9 +110,6 @@ namespace GentleShop.Areas.Employee.Controllers
             int id,
             string status)
         {
-            if (!IsEmployee())
-                return Unauthorized();
-
             if (string.IsNullOrWhiteSpace(status))
             {
                 TempData["Error"] = "Trạng thái không hợp lệ.";

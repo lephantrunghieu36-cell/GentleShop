@@ -20,8 +20,7 @@ namespace GentleShop.Controllers
         {
             ViewBag.Banners = await _context.Banners
                 .AsNoTracking()
-                .Where(b =>
-                    b.IsActive)
+                .Where(b => b.IsActive)
                 .OrderBy(b => b.CreatedAt)
                 .ToListAsync();
 
@@ -48,6 +47,17 @@ namespace GentleShop.Controllers
                 Brands = await _context.Brands
                     .OrderBy(b => b.Name)
                     .Take(5)
+                    .ToListAsync(),
+
+                Categories = await _context.Categories
+                    .AsNoTracking()
+                    .Where(c => _context.Products.Any(p =>
+                        p.CategoryId == c.Id &&
+                        p.Status == "active" &&
+                        p.ProductVariants.Any(v =>
+                            v.Status == "available" &&
+                            !string.IsNullOrEmpty(v.Variant))))
+                    .OrderBy(c => c.Name)
                     .ToListAsync()
             };
 

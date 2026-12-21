@@ -26,7 +26,7 @@ namespace GentleShop.Filters
             if (!allowed)
             {
                 context.Result = new RedirectToActionResult(
-                    "Forbidden", "Account", new { area = "" });
+                    "Forbidden", "Auth", new { area = "" });
             }
         }
     }

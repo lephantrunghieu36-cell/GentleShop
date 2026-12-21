@@ -20,313 +20,413 @@ build_property.TargetFrameworkVersion = v10.0
 build_property.EntryPointFilePath = 
 build_property.RootNamespace = GentleShop
 build_property.RootNamespace = GentleShop
-build_property.ProjectDir = C:\Users\dayshift4.it\Documents\18_12\GentleShop\GentleShop\
+build_property.ProjectDir = D:\21_12_26\GentleShop\GentleShop\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\dayshift4.it\Documents\18_12\GentleShop\GentleShop
+build_property.MSBuildProjectDirectory = D:\21_12_26\GentleShop\GentleShop
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Home/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Banner/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQmFubmVyXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Banner/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQmFubmVyXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Banner/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQmFubmVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Blog/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQmxvZ1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Blog/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQmxvZ1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Blog/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQmxvZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Brand/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQnJhbmRcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Brand/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQnJhbmRcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Brand/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQnJhbmRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Category/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Category/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Category/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcnlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Home/Profile.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Home/Profile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSG9tZVxQcm9maWxlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Shared/Error.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Order/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcT3JkZXJcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Order/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcT3JkZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Product/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJvZHVjdFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Product/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJvZHVjdFxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Product/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJvZHVjdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Review/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUmV2aWV3XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Shared/_ValidationScriptsPartial.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Statistics/Orders.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Statistics/Orders.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3RhdGlzdGljc1xPcmRlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Statistics/Revenue.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Statistics/Revenue.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3RhdGlzdGljc1xSZXZlbnVlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Statistics/Users.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Statistics/Users.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3RhdGlzdGljc1xVc2Vycy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/User/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/User/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/User/Edit.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/User/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclxFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/User/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/User/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/User/Permissions.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/User/Permissions.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclxQZXJtaXNzaW9ucy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/_ViewImports.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Variant/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVmFyaWFudFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Variant/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVmFyaWFudFxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Variant/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVmFyaWFudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Variant/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVmFyaWFudFxMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Voucher/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm91Y2hlclxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Voucher/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm91Y2hlclxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Voucher/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm91Y2hlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/_ViewStart.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Banner/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Banner/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQmFubmVyXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Banner/Edit.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Banner/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQmFubmVyXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Banner/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Banner/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQmFubmVyXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Blog/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Blog/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQmxvZ1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Blog/Edit.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Blog/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQmxvZ1xFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Blog/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Blog/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQmxvZ1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Brand/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Brand/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQnJhbmRcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Brand/Edit.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Brand/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQnJhbmRcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Brand/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Brand/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQnJhbmRcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Category/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Category/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQ2F0ZWdvcnlcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Category/Edit.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Category/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQ2F0ZWdvcnlcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Category/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Category/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcQ2F0ZWdvcnlcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Home/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Home/Profile.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Home/Profile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcSG9tZVxQcm9maWxlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Order/Details.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Order/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcT3JkZXJcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Order/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Order/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcT3JkZXJcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Product/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Product/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcUHJvZHVjdFxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Product/Edit.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Product/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcUHJvZHVjdFxFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Product/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Product/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcUHJvZHVjdFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Review/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Review/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcUmV2aWV3XEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Shared/Error.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Shared/_ValidationScriptsPartial.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Statistics/Orders.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Statistics/Orders.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcU3RhdGlzdGljc1xPcmRlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Statistics/Revenue.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Statistics/Revenue.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcU3RhdGlzdGljc1xSZXZlbnVlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Statistics/Users.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Statistics/Users.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcU3RhdGlzdGljc1xVc2Vycy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Variant/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Variant/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcVmFyaWFudFxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Variant/Details.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Variant/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcVmFyaWFudFxEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Variant/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Variant/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcVmFyaWFudFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Variant/List.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Variant/List.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcVmFyaWFudFxMaXN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Voucher/Create.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Voucher/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcVm91Y2hlclxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Voucher/Edit.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Voucher/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcVm91Y2hlclxFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Voucher/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Voucher/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcVm91Y2hlclxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/_ViewImports.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/_ViewStart.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/Forbidden.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/Forbidden.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxGb3JiaWRkZW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/ForgotPassword.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/ForgotPassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/Login.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/Profile.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/Profile.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxQcm9maWxlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/Register.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/ResetPassword.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/ResetPassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/VerifyForgotOtp.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/VerifyForgotOtp.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxWZXJpZnlGb3Jnb3RPdHAuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Auth/VerifyOtp.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Auth/VerifyOtp.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxWZXJpZnlPdHAuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Blog/Details.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Blog/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmxvZ1xEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Blog/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Blog/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQmxvZ1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Cart/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Cart/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Home/About.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Home/About.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBYm91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Home/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Home/Privacy.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Home/Warranty.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Home/Warranty.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxXYXJyYW50eS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Order/Checkout.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Order/Checkout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJcQ2hlY2tvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Order/History.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Order/History.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJcSGlzdG9yeS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Order/Invoice.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Order/Invoice.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJcSW52b2ljZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Product/Details.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Product/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdFxEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Product/Favorites.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Product/Favorites.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdFxGYXZvcml0ZXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Product/Index.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Product/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Shared/Error.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Shared/_ValidationScriptsPartial.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/_ViewImports.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/_ViewStart.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Admin/Views/Shared/_Layout.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Admin/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-vzwwq74oc2
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Areas/Employee/Views/Shared/_Layout.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Areas/Employee/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRW1wbG95ZWVcVmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-etazayfkbd
 
-[C:/Users/dayshift4.it/Documents/18_12/GentleShop/GentleShop/Views/Shared/_Layout.cshtml]
+[D:/21_12_26/GentleShop/GentleShop/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-i4dyo61get
