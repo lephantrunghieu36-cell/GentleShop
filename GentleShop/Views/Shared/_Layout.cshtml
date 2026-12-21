@@ -38,16 +38,29 @@
                 </a>
 
                 <div class="hidden md:flex items-center flex-1 max-w-xl mx-8 relative">
-                    <input type="text" placeholder="Tìm kiếm sản phẩm, thương hiệu..."
-                           class="w-full pl-6 pr-12 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-full focus:bg-white text-slate-800 focus:border-red-500 outline-none transition-all duration-300" />
-                    <a href="products.html" title="Tìm kiếm sản phẩm"
-                       class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 transition-colors cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                             stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </a>
+                    <form asp-controller="Product"
+                          asp-action="Index"
+                          method="get"
+                          class="w-full relative">
+
+                        <input type="text"
+                               name="keyword"
+                               value="@Context.Request.Query["keyword"]"
+                               placeholder="Tìm kiếm sản phẩm, thương hiệu..."
+                               class="w-full pl-6 pr-12 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-full focus:bg-white text-slate-800 focus:border-red-500 outline-none transition-all duration-300" />
+
+                        <button type="submit"
+                                title="Tìm kiếm sản phẩm"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 transition-colors cursor-pointer">
+
+                            <svg class="w-4 h-4" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2.2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </form>
                 </div>
 
                 <div class="hidden md:flex items-center gap-8 shrink-0">

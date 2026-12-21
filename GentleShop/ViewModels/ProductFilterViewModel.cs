@@ -18,7 +18,7 @@ namespace GentleShop.ViewModels
         public List<ProductFilterOptionViewModel> Brands { get; set; } = new();
 
         public int? BrandId { get; set; }
-
+        public string? Keyword { get; set; }
         public int? CategoryId { get; set; }
 
         public string? PriceRange { get; set; }
@@ -27,6 +27,7 @@ namespace GentleShop.ViewModels
 
         public int TotalProducts { get; set; }
         public int CurrentPage { get; set; } = 1;
+
         public int TotalPages { get; set; }
     }
 }

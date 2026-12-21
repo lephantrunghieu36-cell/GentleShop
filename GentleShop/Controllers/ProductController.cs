@@ -18,6 +18,7 @@ namespace GentleShop.Controllers
             int? brandId,
             int? categoryId,
             string? priceRange,
+            string? keyword,
             string sort = "featured",
             int pageNumber = 1)
         {
@@ -51,6 +52,16 @@ namespace GentleShop.Controllers
                 .ToListAsync();
 
             IQueryable<Product> query = baseQuery;
+
+            if (!string.IsNullOrWhiteSpace(keyword))
+            {
+                keyword = keyword.Trim();
+
+                query = query.Where(p =>
+                    p.Name.Contains(keyword) ||
+                    p.Brand.Name.Contains(keyword) ||
+                    p.Category.Name.Contains(keyword));
+            }
 
             if (brandId.HasValue)
             {
@@ -134,6 +145,7 @@ namespace GentleShop.Controllers
                 Sort = sort,
                 TotalProducts = totalProducts,
                 CurrentPage = pageNumber,
+                Keyword = keyword,
                 TotalPages = totalPages
             };
 
