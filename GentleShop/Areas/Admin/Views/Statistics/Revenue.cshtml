@@ -3,40 +3,80 @@
 @{
     ViewData["Title"] = "Thống kê doanh thu";
     Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+
+    string growthClass = Model.RevenueDifference >= 0
+        ? "text-success"
+        : "text-danger";
+
+    string growthIcon = Model.RevenueDifference >= 0
+        ? "fa-arrow-up"
+        : "fa-arrow-down";
 }
 
 <div class="pd-20 card-box mb-30">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="text-blue h4">Thống kê doanh thu</h4>
+        <div>
+            <h4 class="text-blue h4">Thống kê doanh thu</h4>
+            <p class="text-muted mb-0">
+                Theo dõi tình hình kinh doanh GentleShop
+            </p>
+        </div>
+        <i class="fa fa-chart-line fa-2x text-primary"></i>
     </div>
 
-    <form method="get"
-          asp-action="Revenue"
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Bộ lọc -->
+    <form method="get" asp-action="Revenue"
           class="row align-items-end mb-4">
 
-        <div class="col-md-4 mb-2">
+        <div class="col-md-3 mb-2">
             <label class="font-weight-bold">Từ ngày</label>
-            <input type="date"
-                   name="fromDate"
+            <input type="date" name="fromDate"
                    class="form-control"
                    value="@Model.FromDate.ToString("yyyy-MM-dd")"
                    required />
         </div>
 
-        <div class="col-md-4 mb-2">
+        <div class="col-md-3 mb-2">
             <label class="font-weight-bold">Đến ngày</label>
-            <input type="date"
-                   name="toDate"
+            <input type="date" name="toDate"
                    class="form-control"
                    value="@Model.ToDate.ToString("yyyy-MM-dd")"
                    required />
         </div>
 
-        <div class="col-md-4 mb-2">
+        <div class="col-md-3 mb-2">
+            <label class="font-weight-bold">Thống kê theo</label>
+            <select name="groupBy" class="form-control">
+                <option value="day"
+                        selected="@(Model.GroupBy == "day")">
+                    Theo ngày
+                </option>
+                <option value="week"
+                        selected="@(Model.GroupBy == "week")">
+                    Theo tuần
+                </option>
+                <option value="month"
+                        selected="@(Model.GroupBy == "month")">
+                    Theo tháng
+                </option>
+                <option value="year"
+                        selected="@(Model.GroupBy == "year")">
+                    Theo năm
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-3 mb-2">
             <button type="submit" class="btn btn-primary">
-                <i class="fa fa-filter"></i>
-                Thống kê
+                <i class="fa fa-filter"></i> Thống kê
             </button>
 
             <a asp-action="Revenue"
@@ -47,51 +87,123 @@
     </form>
 
     <p class="text-muted">
-        Thống kê từ
+        Dữ liệu từ
         <strong>@Model.FromDate.ToString("dd/MM/yyyy")</strong>
         đến
         <strong>@Model.ToDate.ToString("dd/MM/yyyy")</strong>
     </p>
 
-    <!-- Thống kê tổng quan -->
+    <!-- Tổng quan -->
+    <h5 class="mb-3">Tổng quan kinh doanh</h5>
+
     <div class="row">
 
-        <div class="col-md-4 mb-3">
+        <div class="col-lg-4 col-md-6 mb-3">
             <div class="card-box pd-20 h-100">
-                <p class="text-muted">Tổng doanh thu</p>
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Tổng doanh thu</p>
+                        <h3 class="text-success">
+                            @Model.TotalRevenue.ToString("N0") đ
+                        </h3>
+                    </div>
+                    <i class="fa fa-money-bill-wave fa-2x text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card-box pd-20 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Đơn hàng đã thanh toán</p>
+                        <h3>@Model.PaidOrderCount</h3>
+                    </div>
+                    <i class="fa fa-shopping-cart fa-2x text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card-box pd-20 h-100">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <p class="text-muted mb-2">Giá trị đơn hàng trung bình</p>
+                        <h3>
+                            @Model.AverageOrderValue.ToString("N0") đ
+                        </h3>
+                    </div>
+                    <i class="fa fa-receipt fa-2x text-info"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card-box pd-20 h-100">
+                <p class="text-muted mb-2">Lợi nhuận gộp</p>
                 <h3 class="text-success">
-                    @Model.TotalRevenue.ToString("N0") đ
+                    @Model.GrossProfit.ToString("N0") đ
                 </h3>
+                <small class="text-muted">
+                    Doanh thu sản phẩm trừ giá vốn
+                </small>
             </div>
         </div>
 
-        <div class="col-md-4 mb-3">
+        <div class="col-lg-4 col-md-6 mb-3">
             <div class="card-box pd-20 h-100">
-                <p class="text-muted">Đơn hàng đã thanh toán</p>
-                <h3>@Model.PaidOrderCount</h3>
-            </div>
-        </div>
-
-        <div class="col-md-4 mb-3">
-            <div class="card-box pd-20 h-100">
-                <p class="text-muted">Giá trị đơn trung bình</p>
+                <p class="text-muted mb-2">Doanh thu kỳ trước</p>
                 <h3>
-                    @Model.AverageOrderValue.ToString("N0") đ
+                    @Model.PreviousRevenue.ToString("N0") đ
                 </h3>
+                <small class="text-muted">
+                    Kỳ có cùng số ngày
+                </small>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card-box pd-20 h-100">
+                <p class="text-muted mb-2">So sánh doanh thu</p>
+
+                <h3 class="@growthClass">
+                    <i class="fa @growthIcon"></i>
+                    @Math.Abs(Model.RevenueDifference).ToString("N0") đ
+                </h3>
+
+                @if (Model.PreviousRevenue > 0)
+                {
+                    <span class="@growthClass">
+                        @if (Model.RevenueDifference >= 0)
+                        {
+                            <text>+@Model.RevenueGrowthPercentage.ToString("N2")%</text>
+                        }
+                        else
+                        {
+                            <text>-@Math.Abs(Model.RevenueGrowthPercentage).ToString("N2")%</text>
+                        }
+                    </span>
+                }
+                else
+                {
+                    <small class="text-muted">
+                        Chưa có doanh thu kỳ trước để so sánh
+                    </small>
+                }
             </div>
         </div>
 
     </div>
 
-    <!-- Biểu đồ doanh thu -->
-    <h5 class="mt-4 mb-3">Biểu đồ doanh thu theo tháng</h5>
+    <!-- Biểu đồ -->
+    <h5 class="mt-4 mb-3">Biểu đồ doanh thu</h5>
 
     <div class="card-box pd-20">
         <canvas id="revenueChart" height="100"></canvas>
     </div>
 
-    <!-- Bảng chi tiết -->
-    <h5 class="mt-4 mb-3">Chi tiết doanh thu</h5>
+    <!-- Chi tiết doanh thu -->
+    <h5 class="mt-4 mb-3">Chi tiết doanh thu theo thời gian</h5>
 
     <div class="table-responsive">
         <table class="table table-bordered table-striped">
@@ -101,22 +213,22 @@
                     <th>Thời gian</th>
                     <th>Doanh thu</th>
                     <th>Số đơn hàng</th>
-                    <th>Giá trị đơn trung bình</th>
-                    <th>Tỷ trọng doanh thu</th>
+                    <th>Đơn trung bình</th>
+                    <th>Tỷ trọng</th>
                 </tr>
             </thead>
 
             <tbody>
-                @if (Model.MonthlyRevenue.Any())
+                @if (Model.RevenuePeriods.Any())
                 {
-                    @foreach (var item in Model.MonthlyRevenue)
+                    foreach (var item in Model.RevenuePeriods)
                     {
                         <tr>
                             <td class="text-center">
                                 @item.PeriodLabel
                             </td>
 
-                            <td class="text-right font-weight-bold">
+                            <td class="text-right font-weight-bold text-success">
                                 @item.Revenue.ToString("N0") đ
                             </td>
 
@@ -131,14 +243,13 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="progress flex-grow-1 mr-2"
-                                         style="height: 8px;">
+                                         style="height:8px;">
                                         <div class="progress-bar bg-success"
-                                             style="width: @item.RevenuePercentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)%">
+                                             style="width:@(item.RevenuePercentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%">
                                         </div>
                                     </div>
-
                                     <small>
-                                        @item.RevenuePercentage.ToString("N2")%
+                                        @item.RevenuePercentage.ToString("N1")%
                                     </small>
                                 </div>
                             </td>
@@ -149,7 +260,7 @@
                 {
                     <tr>
                         <td colspan="5" class="text-center text-muted">
-                            Không có đơn hàng đã thanh toán trong khoảng thời gian này.
+                            Không có dữ liệu doanh thu.
                         </td>
                     </tr>
                 }
@@ -157,23 +268,92 @@
 
             <tfoot>
                 <tr class="font-weight-bold">
-                    <td class="text-center">Tổng cộng</td>
-
+                    <td>Tổng cộng</td>
                     <td class="text-right text-success">
                         @Model.TotalRevenue.ToString("N0") đ
                     </td>
-
                     <td class="text-center">
                         @Model.PaidOrderCount
                     </td>
-
                     <td class="text-right">
                         @Model.AverageOrderValue.ToString("N0") đ
                     </td>
-
                     <td class="text-center">100%</td>
                 </tr>
             </tfoot>
+
+        </table>
+    </div>
+
+    <h5 class="mt-4 mb-3">
+        Top 10 sản phẩm bán chạy
+    </h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr class="text-center">
+                    <th>STT</th>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng bán</th>
+                    <th>Doanh thu</th>
+                    <th>Lợi nhuận gộp</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.BestSellingProducts.Any())
+                {
+                    int index = 1;
+
+                    foreach (var product in Model.BestSellingProducts)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                @index
+                            </td>
+
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    @if (!string.IsNullOrEmpty(product.Thumbnail))
+                                    {
+                                        <img src="@product.Thumbnail"
+                                             style="width:55px;height:55px;object-fit:contain;"
+                                             class="mr-2" />
+                                    }
+
+                                    <span class="font-weight-bold">
+                                        @product.ProductName
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td class="text-center">
+                                @product.SoldQuantity
+                            </td>
+
+                            <td class="text-right text-success">
+                                @product.Revenue.ToString("N0") đ
+                            </td>
+
+                            <td class="text-right">
+                                @product.GrossProfit.ToString("N0") đ
+                            </td>
+                        </tr>
+
+                        index++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            Chưa có dữ liệu sản phẩm bán ra.
+                        </td>
+                    </tr>
+                }
+            </tbody>
 
         </table>
     </div>
@@ -185,30 +365,29 @@
 <script>
     const revenueLabels = @Html.Raw(
         System.Text.Json.JsonSerializer.Serialize(
-            Model.MonthlyRevenue.Select(x => x.PeriodLabel)
+            Model.RevenuePeriods.Select(x => x.PeriodLabel)
         )
     );
 
     const revenueData = @Html.Raw(
         System.Text.Json.JsonSerializer.Serialize(
-            Model.MonthlyRevenue.Select(x => x.Revenue)
+            Model.RevenuePeriods.Select(x => x.Revenue)
         )
     );
 
     const orderData = @Html.Raw(
         System.Text.Json.JsonSerializer.Serialize(
-            Model.MonthlyRevenue.Select(x => x.OrderCount)
+            Model.RevenuePeriods.Select(x => x.OrderCount)
         )
     );
 
     new Chart(document.getElementById("revenueChart"), {
-        type: "bar",
-
         data: {
             labels: revenueLabels,
 
             datasets: [
                 {
+                    type: "bar",
                     label: "Doanh thu (VNĐ)",
                     data: revenueData,
                     backgroundColor: "rgba(40, 167, 69, 0.65)",
@@ -217,9 +396,9 @@
                     yAxisID: "y"
                 },
                 {
+                    type: "line",
                     label: "Số đơn hàng",
                     data: orderData,
-                    type: "line",
                     borderColor: "#007bff",
                     backgroundColor: "#007bff",
                     tension: 0.3,
@@ -240,6 +419,7 @@
                 y: {
                     beginAtZero: true,
                     position: "left",
+
                     ticks: {
                         callback: value =>
                             value.toLocaleString("vi-VN") + " đ"
@@ -249,9 +429,11 @@
                 y1: {
                     beginAtZero: true,
                     position: "right",
+
                     grid: {
                         drawOnChartArea: false
                     },
+
                     ticks: {
                         precision: 0
                     }

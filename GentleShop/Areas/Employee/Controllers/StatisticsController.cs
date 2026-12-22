@@ -28,7 +28,8 @@ namespace GentleShop.Areas.Employee.Controllers
         [HttpGet]
         public async Task<IActionResult> Revenue(
     DateTime? fromDate,
-    DateTime? toDate)
+    DateTime? toDate,
+    string groupBy = "day")
         {
             DateTime today = DateTime.Today;
 
@@ -39,10 +40,17 @@ namespace GentleShop.Areas.Employee.Controllers
 
             if (startDate > endDate)
             {
-                TempData["Error"] = "Ngày bắt đầu không được lớn hơn ngày kết thúc.";
+                TempData["Error"] =
+                    "Ngày bắt đầu không được lớn hơn ngày kết thúc.";
 
                 startDate = new DateTime(today.Year, today.Month, 1);
                 endDate = today;
+            }
+
+            if (!new[] { "day", "week", "month", "year" }
+                .Contains(groupBy))
+            {
+                groupBy = "day";
             }
 
             DateTime endExclusive = endDate.AddDays(1);
@@ -55,6 +63,7 @@ namespace GentleShop.Areas.Employee.Controllers
                     o.CreatedAt < endExclusive)
                 .Select(o => new
                 {
+                    o.Id,
                     o.TotalPrice,
                     o.CreatedAt
                 })
@@ -62,36 +71,143 @@ namespace GentleShop.Areas.Employee.Controllers
 
             decimal totalRevenue = paidOrders.Sum(o => o.TotalPrice);
 
-            var model = new RevenueStatisticsViewModel
-            {
-                FromDate = startDate,
-                ToDate = endDate,
+            int paidOrderCount = paidOrders.Count;
 
-                TotalRevenue = totalRevenue,
+            decimal averageOrderValue = paidOrderCount > 0
+                ? totalRevenue / paidOrderCount
+                : 0;
 
-                PaidOrderCount = paidOrders.Count,
+            int totalDays = (endDate - startDate).Days + 1;
 
-                AverageOrderValue = paidOrders.Count > 0
-                    ? totalRevenue / paidOrders.Count
-                    : 0
-            };
+            DateTime previousStart = startDate.AddDays(-totalDays);
+            DateTime previousEnd = startDate;
 
-            model.MonthlyRevenue = paidOrders
-                .GroupBy(o => new
+            decimal previousRevenue = await _context.Orders
+                .AsNoTracking()
+                .Where(o =>
+                    o.PaymentStatus == "paid" &&
+                    o.CreatedAt >= previousStart &&
+                    o.CreatedAt < previousEnd)
+                .SumAsync(o => (decimal?)o.TotalPrice) ?? 0;
+
+            decimal revenueDifference = totalRevenue - previousRevenue;
+
+            decimal revenueGrowthPercentage = previousRevenue > 0
+                ? revenueDifference / previousRevenue * 100
+                : 0;
+
+            var orderDetails = await _context.OrderDetails
+                .AsNoTracking()
+                .Where(d =>
+                    d.Order != null &&
+                    d.Order.PaymentStatus == "paid" &&
+                    d.Order.CreatedAt >= startDate &&
+                    d.Order.CreatedAt < endExclusive)
+                .Select(d => new
                 {
-                    o.CreatedAt.Year,
-                    o.CreatedAt.Month
+                    d.Subtotal,
+
+                    ImportPrice = d.ProductVariant != null
+                        ? d.ProductVariant.ImportPrice
+                        : 0,
+
+                    ProductId = d.ProductVariant != null
+                        ? d.ProductVariant.ProductId
+                        : 0,
+
+                    ProductName = d.ProductVariant != null &&
+                                  d.ProductVariant.Product != null
+                        ? d.ProductVariant.Product.Name
+                        : "Không xác định",
+
+                    Thumbnail = d.ProductVariant != null &&
+                                d.ProductVariant.Product != null
+                        ? d.ProductVariant.Product.Thumbnail
+                        : null
                 })
-                .OrderBy(g => g.Key.Year)
-                .ThenBy(g => g.Key.Month)
+                .ToListAsync();
+
+            decimal grossProfit = orderDetails.Sum(d =>
+                d.Subtotal - d.ImportPrice);
+
+            var bestSellingProducts = orderDetails
+                .Where(d => d.ProductId > 0)
+                .GroupBy(d => new
+                {
+                    d.ProductId,
+                    d.ProductName,
+                    d.Thumbnail
+                })
+                .Select(g => new BestSellingProductViewModel
+                {
+                    ProductId = g.Key.ProductId,
+
+                    ProductName = g.Key.ProductName,
+
+                    Thumbnail = g.Key.Thumbnail,
+
+                    SoldQuantity = g.Count(),
+
+                    Revenue = g.Sum(x => x.Subtotal),
+
+                    GrossProfit = g.Sum(x =>
+                        x.Subtotal - x.ImportPrice)
+                })
+                .OrderByDescending(x => x.SoldQuantity)
+                .ThenByDescending(x => x.Revenue)
+                .Take(10)
+                .ToList();
+
+            var monthlyRevenue = paidOrders
+                .GroupBy(o =>
+                {
+                    DateTime date = o.CreatedAt.Date;
+
+                    switch (groupBy)
+                    {
+                        case "week":
+                            int offset =
+                                ((int)date.DayOfWeek + 6) % 7;
+
+                            return date.AddDays(-offset);
+
+                        case "month":
+                            return new DateTime(
+                                date.Year, date.Month, 1);
+
+                        case "year":
+                            return new DateTime(
+                                date.Year, 1, 1);
+
+                        default:
+                            return date;
+                    }
+                })
+                .OrderBy(g => g.Key)
                 .Select(g =>
                 {
                     decimal revenue = g.Sum(o => o.TotalPrice);
+
                     int orderCount = g.Count();
+
+                    string label = groupBy switch
+                    {
+                        "week" =>
+                            $"Tuần từ {g.Key:dd/MM/yyyy}",
+
+                        "month" =>
+                            $"Tháng {g.Key:MM/yyyy}",
+
+                        "year" =>
+                            $"Năm {g.Key:yyyy}",
+
+                        _ =>
+                            g.Key.ToString("dd/MM/yyyy")
+                    };
 
                     return new MonthlyRevenueViewModel
                     {
-                        PeriodLabel = $"Tháng {g.Key.Month}/{g.Key.Year}",
+                        PeriodLabel = label,
 
                         Revenue = revenue,
 
@@ -107,6 +223,22 @@ namespace GentleShop.Areas.Employee.Controllers
                     };
                 })
                 .ToList();
+
+            var model = new RevenueStatisticsViewModel
+            {
+                FromDate = startDate,
+                ToDate = endDate,
+                GroupBy = groupBy,
+                TotalRevenue = totalRevenue,
+                PaidOrderCount = paidOrderCount,
+                AverageOrderValue = averageOrderValue,
+                PreviousRevenue = previousRevenue,
+                RevenueDifference = revenueDifference,
+                RevenueGrowthPercentage = revenueGrowthPercentage,
+                GrossProfit = grossProfit,
+                MonthlyRevenue = monthlyRevenue,
+                BestSellingProducts = bestSellingProducts
+            };
 
             return View(model);
         }

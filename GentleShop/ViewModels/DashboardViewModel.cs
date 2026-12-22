@@ -23,11 +23,4 @@
         public string ProductName { get; set; } = string.Empty;
         public int AvailableVariantCount { get; set; }
     }
-
-    public class BestSellingProductViewModel
-    {
-        public int ProductId { get; set; }
-        public string ProductName { get; set; } = string.Empty;
-        public int SoldQuantity { get; set; }
-    }
 }

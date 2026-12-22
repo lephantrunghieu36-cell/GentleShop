@@ -7,14 +7,33 @@ namespace GentleShop.ViewModels
 
         public DateTime ToDate { get; set; }
 
+        public string GroupBy { get; set; } = "day";
+
         public decimal TotalRevenue { get; set; }
 
         public int PaidOrderCount { get; set; }
 
         public decimal AverageOrderValue { get; set; }
 
+        public decimal PreviousRevenue { get; set; }
+
+        public decimal RevenueDifference { get; set; }
+
+        public decimal RevenueGrowthPercentage { get; set; }
+
+        public decimal GrossProfit { get; set; }
+
         public List<MonthlyRevenueViewModel> MonthlyRevenue { get; set; }
             = new();
+
+        public List<BestSellingProductViewModel> BestSellingProducts { get; set; }
+            = new();
+
+        public List<MonthlyRevenueViewModel> RevenuePeriods
+        {
+            get => MonthlyRevenue;
+            set => MonthlyRevenue = value;
+        }
     }
 
     public class MonthlyRevenueViewModel
@@ -28,6 +47,16 @@ namespace GentleShop.ViewModels
         public decimal AverageOrderValue { get; set; }
 
         public decimal RevenuePercentage { get; set; }
+    }
+
+    public class BestSellingProductViewModel
+    {
+        public int ProductId { get; set; }
+        public string ProductName { get; set; } = string.Empty;
+        public string? Thumbnail { get; set; }
+        public int SoldQuantity { get; set; }
+        public decimal Revenue { get; set; }
+        public decimal GrossProfit { get; set; }
     }
 
     public class OrderStatisticsViewModel
